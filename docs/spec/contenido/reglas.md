@@ -22,7 +22,7 @@ El `id` de un nivel, modalidad u objeto publicado no cambia. El orden de los niv
 - Motivo: se agregan niveles todos los días y el progreso guardado en cada teléfono tiene que seguir valiendo.
 
 ### CON-04 · Todo el contenido se verifica solo
-Cada nivel genera 1.000 rondas válidas con semillas distintas; responder bien da 1, no responder da 0 y marcar todo da 0.
+Cada nivel genera 1.000 rondas válidas con semillas distintas; responder bien da 1, no responder da 0 y marcar todo da 0. Salen por lo menos 20 rondas distintas, o todas las posibles si el nivel tiene menos.
 - Código: src/juegos/contratos.ts
 - Pruebas: pruebas/contenido/contenido.test.ts
 

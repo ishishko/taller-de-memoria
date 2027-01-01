@@ -23,6 +23,7 @@ Antes de modificar una ruta, leer sus reglas. En la tabla por ruta se lee la fil
 | [¿Qué pieza falta?](juegos/falta/reglas.md) | Reglas del juego |
 | [Control de calidad](juegos/control/reglas.md) | Reglas del juego |
 | [Engranajes](juegos/engranajes/reglas.md) | Reglas del juego |
+| [Juegos de armado](juegos/armado/reglas.md) | Motor en corte, Distribución y Embrague |
 
 ## Por ruta
 
@@ -37,6 +38,10 @@ Antes de modificar una ruta, leer sus reglas. En la tabla por ruta se lee la fil
 | src/juegos/falta/** | juegos/falta/reglas.md, contenido/reglas.md |
 | src/juegos/control/** | juegos/control/reglas.md, contenido/reglas.md |
 | src/juegos/engranajes/** | juegos/engranajes/reglas.md, contenido/reglas.md |
+| src/juegos/armado/** | juegos/armado/reglas.md, contenido/reglas.md |
+| src/juegos/corte/** | juegos/armado/reglas.md, contenido/reglas.md |
+| src/juegos/distribucion/** | juegos/armado/reglas.md, contenido/reglas.md |
+| src/juegos/embrague/** | juegos/armado/reglas.md, contenido/reglas.md |
 | src/catalogo/** | catalogo/reglas.md |
 | src/sesion/** | sesion/reglas.md |
 | src/componentes/** | contenido/reglas.md |

@@ -125,7 +125,9 @@ describe('contenido', () => {
         }
       }
 
-      if (distintas.size < 20) problemas.push(`sólo ${distintas.size} rondas distintas`)
+      // Con pocas piezas puede haber menos de 20 rondas posibles: entonces tienen que salir todas.
+      const esperadas = Math.min(20, motor.variantes?.(nivel.params) ?? 20)
+      if (distintas.size < esperadas) problemas.push(`sólo ${distintas.size} rondas distintas de ${esperadas}`)
       expect(problemas.slice(0, 20)).toEqual([])
     })
   }

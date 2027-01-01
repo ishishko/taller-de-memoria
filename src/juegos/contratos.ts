@@ -43,6 +43,8 @@ export interface Motor<P, R, A> {
   corregir(ronda: R, respuesta: A): Correccion
   /** Problemas de una ronda generada; vacío si es válida. Lo usa verificar:contenido. */
   validar(ronda: R, params: P): string[]
+  /** CON-04: cuántas rondas distintas existen, sólo si un nivel puede tener menos de 20. */
+  variantes?(params: P): number
   /** Marcar todo, sólo en juegos de selección múltiple: no tiene que dar ventaja. */
   respuestaTodo?(ronda: R): A
 }

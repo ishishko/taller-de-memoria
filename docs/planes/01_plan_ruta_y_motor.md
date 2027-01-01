@@ -1,6 +1,6 @@
 # Plan 01 — Taller de motores y estilo Ruta
 
-**Estado:** propuesto, falta aprobarlo
+**Estado:** aprobado, con D1 a D6 como están recomendadas; en curso
 **Forma de ejecución:** un solo goal y dos PR: primero los tres juegos de motor, después el rediseño
 
 ## 1. Objetivo
