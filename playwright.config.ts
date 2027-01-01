@@ -7,7 +7,7 @@ export default defineConfig({
   testMatch: '*.spec.ts',
   forbidOnly: !!process.env.CI,
   reporter: 'list',
-  use: { baseURL: 'http://localhost:4173', trace: 'retain-on-failure' },
+  use: { baseURL: 'http://localhost:4173', trace: 'retain-on-failure', actionTimeout: 10_000 },
   projects: [
     { name: 'chrome-celular', use: { browserName: 'chromium', ...celular } },
     { name: 'chrome-escritorio', use: { browserName: 'chromium', viewport: { width: 1280, height: 800 } } },

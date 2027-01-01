@@ -4,9 +4,11 @@ import PantallaAjustes from './pantallas/PantallaAjustes.vue'
 import PantallaEjercicio from './pantallas/PantallaEjercicio.vue'
 import PantallaEjercicios from './pantallas/PantallaEjercicios.vue'
 import PantallaHistorial from './pantallas/PantallaHistorial.vue'
+import PantallaHoy from './pantallas/PantallaHoy.vue'
 import PantallaInicio from './pantallas/PantallaInicio.vue'
 import PantallaJuego from './pantallas/PantallaJuego.vue'
 import PantallaPrivacidad from './pantallas/PantallaPrivacidad.vue'
+import PantallaRecuerdo from './pantallas/PantallaRecuerdo.vue'
 
 declare module 'vue-router' {
   interface RouteMeta {
@@ -20,6 +22,8 @@ export const rutas = createRouter({
   scrollBehavior: (_a, _de, guardada) => guardada ?? { top: 0 },
   routes: [
     { path: '/', name: 'inicio', component: PantallaInicio },
+    { path: '/hoy', component: PantallaHoy, meta: { titulo: 'Entrenar hoy' } },
+    { path: '/recuerdo', component: PantallaRecuerdo, meta: { titulo: '¿Te acordás del pedido?' } },
     { path: '/ejercicios', component: PantallaEjercicios, meta: { titulo: 'Elegir ejercicios' } },
     { path: '/ejercicios/:juego', component: PantallaEjercicio, props: true, meta: { titulo: 'Ejercicio' } },
     {

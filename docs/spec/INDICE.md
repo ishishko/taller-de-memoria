@@ -13,6 +13,7 @@ Antes de modificar una ruta, leer sus reglas. En la tabla por ruta se lee la fil
 | [Contenido](contenido/reglas.md) | Contratos de un juego, niveles, modalidades y verificación |
 | [Catálogo](catalogo/reglas.md) | Objetos, nombres, siluetas y créditos |
 | [Sesión](sesion/reglas.md) | Etapas, ayudas, pausa y Atrás |
+| [Progresión](progresion/reglas.md) | Niveles, Entrenar hoy y recuerdo diferido |
 | [Datos](datos/reglas.md) | Qué se guarda, fallas y copias |
 | [Banco de herramientas](juegos/banco/reglas.md) | Reglas del juego |
 | [Pedido de repuestos](juegos/pedido/reglas.md) | Reglas del juego |
@@ -40,6 +41,7 @@ Antes de modificar una ruta, leer sus reglas. En la tabla por ruta se lee la fil
 | src/sesion/** | sesion/reglas.md |
 | src/componentes/** | contenido/reglas.md |
 | src/estilos/** | contenido/reglas.md |
+| src/progresion/** | progresion/reglas.md |
 | src/datos/** | datos/reglas.md |
 | src/pantallas/PantallaJuego.vue | sesion/reglas.md |
 | src/** | _transversal/infraestructura/reglas.md |

@@ -3,9 +3,12 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, useTem
 import { onBeforeRouteLeave, RouterLink, useRouter } from 'vue-router'
 import Confirmacion from '../componentes/Confirmacion.vue'
 import { claveProgreso, useDatos } from '../datos/useDatos'
-import { azarDesde } from '../juegos/azar'
+import { azarNuevo } from '../juegos/azar'
 import type { Correccion } from '../juegos/contratos'
 import { buscarJuego, buscarModalidad, posicionNivel } from '../juegos/registro'
+import { aplicarRonda, bajar, quedarse as limpiarCuentas } from '../progresion/niveles'
+import { alTerminar } from '../progresion/recuerdo'
+import { useHoy } from '../progresion/useHoy'
 import * as sesion from '../sesion/maquina'
 import { sonar } from '../sesion/sonido'
 
@@ -19,6 +22,9 @@ if (!encontrado) throw new Error(`No existe el juego ${props.juego}`)
 const juego = encontrado
 const modalidad = buscarModalidad(juego, props.modalidad)
 const clave = claveProgreso(juego.id, modalidad.id)
+const idsNiveles = modalidad.niveles.map((nivel) => nivel.id)
+const hoy = useHoy()
+const enHoy = computed(() => hoy.ejercicios.value.some((ejercicio) => ejercicio.juego.id === juego.id))
 
 const estado = ref(sesion.crear({ practicado: store.datos.practicados.includes(juego.id), total: RONDAS }))
 const ronda = shallowRef<unknown>(null)
@@ -26,6 +32,7 @@ const respuesta = shallowRef<unknown>(null)
 const posicion = ref(0)
 const correccion = ref<Correccion | null>(null)
 const resultados = ref<Correccion[]>([])
+const avisoNivel = ref<'subio' | 'ofrecer-bajar' | null>(null)
 const saliendo = ref(false)
 const zona = useTemplateRef<HTMLElement>('zona')
 
@@ -84,9 +91,10 @@ function prepararRonda() {
   posicion.value = estado.value.practica ? 0 : posicionNivel(modalidad, store.datos.progreso[clave]?.nivel)
   const nivel = modalidad.niveles[posicion.value]
   if (!nivel) throw new Error(`${clave} no tiene niveles`)
-  ronda.value = juego.motor.generar(nivel.params, azarDesde(crypto.getRandomValues(new Uint32Array(1))[0] ?? 1))
+  ronda.value = juego.motor.generar(nivel.params, azarNuevo())
   respuesta.value = juego.motor.respuestaVacia(ronda.value)
   correccion.value = null
+  avisoNivel.value = null
   estado.value = sesion.empezarRonda(estado.value, juego.motor.pasos(ronda.value))
   numero.value = 0
   jugadoMs = 0
@@ -113,7 +121,10 @@ function terminarRonda() {
   medir()
   const resultado = juego.motor.corregir(ronda.value, respuesta.value)
   correccion.value = resultado
-  if (estado.value.practica) return store.practicado(juego.id)
+  if (estado.value.practica) {
+    store.practicado(juego.id)
+    return
+  }
   resultados.value.push(resultado)
   store.registrar({
     id: crypto.randomUUID(),
@@ -126,12 +137,31 @@ function terminarRonda() {
     duracionMs: jugadoMs,
     ...resultado,
   })
+  const progreso = aplicarRonda(store.datos.progreso[clave], idsNiveles, { ...resultado, ayudas: estado.value.ayudas })
+  store.guardarProgreso(clave, progreso.progreso)
+  avisoNivel.value = progreso.aviso
+}
+
+// PRO-02: bajar es siempre una decisión de la persona.
+function bajarNivel() {
+  store.guardarProgreso(clave, bajar(store.datos.progreso[clave], idsNiveles))
+  if (estado.value.pausada) repetir()
+  else seguirDespues()
+}
+
+function quedarseEnNivel() {
+  const progreso = store.datos.progreso[clave]
+  if (progreso) store.guardarProgreso(clave, limpiarCuentas(progreso))
+  avisoNivel.value = null
 }
 
 function seguirDespues() {
   estado.value = sesion.cerrarRevision(estado.value)
-  if (estado.value.etapa === 'preparar') prepararRonda()
-  else void enfocar()
+  if (estado.value.etapa === 'preparar') return prepararRonda()
+  // PRO-05: el pedido recién jugado espera a que se termine otro juego.
+  const nuevo = ronda.value && juego.recuerdo ? juego.recuerdo(ronda.value) : null
+  store.guardarRecuerdo(alTerminar(store.datos.recuerdo, nuevo))
+  void enfocar()
 }
 
 function pedirAyuda() {
@@ -222,6 +252,7 @@ const total = computed(() => ({
       <div v-else-if="estado.pausada" class="bloque">
         <h2>En pausa</h2>
         <p>La ronda queda como está.</p>
+        <button v-if="posicion > 0" class="boton" type="button" @click="bajarNivel">Bajar al nivel {{ posicion }}</button>
       </div>
 
       <template v-else-if="jugando">
@@ -243,6 +274,14 @@ const total = computed(() => ({
       <template v-else-if="estado.etapa === 'revisar' && correccion">
         <h2>{{ correccion.precision === 1 ? 'Bien hecho' : 'Revisemos las respuestas' }}</h2>
         <p>{{ correccion.aciertos }} de {{ correccion.objetivos }}</p>
+        <p v-if="avisoNivel === 'subio'" class="aviso" role="status">
+          <strong>Pasás al nivel {{ posicion + 2 }}.</strong>
+        </p>
+        <div v-if="avisoNivel === 'ofrecer-bajar'" class="aviso bloque" role="status">
+          <p>¿Preferís algo más tranquilo?</p>
+          <button class="boton" type="button" @click="bajarNivel">Bajar al nivel {{ posicion }}</button>
+          <button class="boton" type="button" @click="quedarseEnNivel">Seguir en este nivel</button>
+        </div>
         <component :is="juego.vista" :ronda="ronda" :respuesta="respuesta" :paso="null" :pista="false" />
       </template>
 
@@ -252,6 +291,10 @@ const total = computed(() => ({
         <ul class="juego__resumen">
           <li v-for="(r, i) in resultados" :key="i">Ronda {{ i + 1 }}: {{ r.aciertos }} de {{ r.objetivos }}</li>
         </ul>
+        <div v-if="hoy.hayRecuerdo.value" class="tarjeta bloque">
+          <p>Hace un rato leíste un pedido.</p>
+          <RouterLink class="boton" to="/recuerdo">¿Te acordás del pedido?</RouterLink>
+        </div>
       </div>
     </main>
 
@@ -273,8 +316,11 @@ const total = computed(() => ({
         Siguiente
       </button>
       <template v-else>
-        <RouterLink class="boton" to="/ejercicios">Otro ejercicio</RouterLink>
-        <button class="boton principal" type="button" data-principal @click="otraPartida">Jugar otra vez</button>
+        <button class="boton" :class="{ principal: !enHoy }" type="button" data-principal @click="otraPartida">
+          Jugar otra vez
+        </button>
+        <RouterLink v-if="enHoy" class="boton principal" to="/hoy">Volver a Entrenar hoy</RouterLink>
+        <RouterLink v-else class="boton" to="/ejercicios">Otro ejercicio</RouterLink>
       </template>
     </footer>
 

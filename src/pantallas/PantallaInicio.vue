@@ -18,7 +18,8 @@ const store = useDatos()
       </p>
       <p v-if="store.aviso" class="aviso" role="status">{{ store.aviso }}</p>
       <nav class="inicio__acciones" aria-label="Principal">
-        <RouterLink class="boton principal" to="/ejercicios">Elegir ejercicios</RouterLink>
+        <RouterLink class="boton principal" to="/hoy">Entrenar hoy</RouterLink>
+        <RouterLink class="boton" to="/ejercicios">Elegir ejercicios</RouterLink>
         <RouterLink class="boton" to="/historial">Historial</RouterLink>
       </nav>
     </main>
