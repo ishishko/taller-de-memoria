@@ -1,0 +1,40 @@
+:root {
+  --color-fondo: #f7f5ef;
+  --color-superficie: #ffffff;
+  --color-texto: #14202b;
+  --color-principal: #14324a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* En porcentaje, para respetar el tamaño de letra elegido en el teléfono: 125% son 20 px. */
+html {
+  font-size: 125%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: system-ui, Roboto, 'Segoe UI', Arial, sans-serif;
+  line-height: 1.5;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-principal);
+  outline-offset: 3px;
+}
