@@ -31,10 +31,10 @@ function congelar(estado: EstadoSesion): EstadoSesion {
   return Object.freeze(estado)
 }
 
-const nueva = (practicado = true) => congelar(crear({ practicado, total: 3 }))
-const preparada = (practicado = true) => congelar(comenzar(nueva(practicado)))
+const nueva = () => congelar(crear(3))
+const preparada = () => congelar(comenzar(nueva()))
 const empezar = (estado: EstadoSesion, forma = 'OR') => congelar(empezarRonda(estado, pasos(forma)))
-const jugando = (forma = 'OR', practicado = true) => empezar(preparada(practicado), forma)
+const jugando = (forma = 'OR') => empezar(preparada(), forma)
 const cerrar = (estado: EstadoSesion) => congelar(cerrarRevision(estado))
 const pedir = (estado: EstadoSesion, tipo: 'volver-a-mirar' | 'pista') => congelar(pedirAyuda(estado, tipo))
 
@@ -51,10 +51,9 @@ function esperarSinAyuda(estado: EstadoSesion, tipo: 'volver-a-mirar' | 'pista')
 }
 
 describe('etapas', () => {
-  test.each([false, true])('SES-01: arranca en la explicación (practicado: %s)', (practicado) => {
-    expect(nueva(practicado)).toMatchObject({
+  test('SES-01: arranca en la explicación', () => {
+    expect(nueva()).toMatchObject({
       etapa: 'explicacion',
-      practica: !practicado,
       actual: 0,
       volverA: null,
       pistaEn: null,
@@ -89,28 +88,21 @@ describe('etapas', () => {
     expect(avanzarVeces(estado, 1).etapa).toBe('revisar')
   })
 
-  test('SES-01: la práctica no cuenta entre las rondas y no se repite', () => {
-    const estado = jugando('OR', false)
-    expect(estado.practica).toBe(true)
-    expect(cerrar(aRevisar(estado))).toMatchObject({ etapa: 'preparar', practica: false, jugadas: 0 })
-  })
-
-  test.each([false, true])('SES-01: tras tres rondas con puntaje llega el resumen (practicado: %s)', (practicado) => {
-    let estado = preparada(practicado)
-    if (!practicado) estado = cerrar(aRevisar(empezar(estado)))
+  test('SES-01: tras tres rondas llega el resumen, y la primera ya cuenta', () => {
+    let estado = preparada()
     for (const jugadas of [1, 2]) {
       estado = cerrar(aRevisar(empezar(estado)))
-      expect(estado).toMatchObject({ etapa: 'preparar', practica: false, jugadas })
+      expect(estado).toMatchObject({ etapa: 'preparar', jugadas })
     }
     estado = cerrar(aRevisar(empezar(estado)))
     expect(estado).toMatchObject({ etapa: 'resumen', jugadas: 3 })
   })
 
-  test('SES-01: otra partida desde el resumen vuelve a contar desde cero, sin práctica', () => {
-    let estado = preparada(false)
-    for (let i = 0; i < 4; i++) estado = cerrar(aRevisar(empezar(estado)))
+  test('SES-01: otra partida desde el resumen vuelve a contar desde cero', () => {
+    let estado = preparada()
+    for (let i = 0; i < 3; i++) estado = cerrar(aRevisar(empezar(estado)))
     expect(estado.etapa).toBe('resumen')
-    expect(otraPartida(estado)).toMatchObject({ etapa: 'preparar', practica: false, jugadas: 0, total: 3 })
+    expect(otraPartida(estado)).toMatchObject({ etapa: 'preparar', jugadas: 0, total: 3 })
   })
 })
 
@@ -198,11 +190,7 @@ describe('repetir', () => {
     const segunda = empezar(cerrar(aRevisar(jugando())), 'OROR')
     let estado = avanzarVeces(segunda, 2)
     if (pausada) estado = congelar(pausar(estado))
-    expect(repetir(estado)).toMatchObject({ etapa: 'preparar', pausada: false, practica: false, jugadas: 1 })
-  })
-
-  test('SES-04: repetir la práctica sigue siendo práctica', () => {
-    expect(repetir(jugando('OR', false))).toMatchObject({ etapa: 'preparar', practica: true, jugadas: 0 })
+    expect(repetir(estado)).toMatchObject({ etapa: 'preparar', pausada: false, jugadas: 1 })
   })
 
   test('SES-04: la ronda nueva empieza de cero', () => {

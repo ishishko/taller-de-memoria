@@ -26,9 +26,9 @@ export function usePartida(juego: Juego, idModalidad: string) {
       cierre.value = null
     },
 
-    /** Toma el nivel guardado, o el primero si es práctica, y devuelve sus parámetros. */
-    abrir(practica = false): unknown {
-      posicion.value = practica ? 0 : posicionNivel(modalidad, store.datos.progreso[clave]?.nivel)
+    /** Toma el nivel guardado y devuelve sus parámetros. */
+    abrir(): unknown {
+      posicion.value = posicionNivel(modalidad, store.datos.progreso[clave]?.nivel)
       const nivel = modalidad.niveles[posicion.value]
       if (!nivel) throw new Error(`${clave} no tiene niveles`)
       return nivel.params

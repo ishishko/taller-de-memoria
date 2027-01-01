@@ -27,7 +27,7 @@ import type { Juego } from '../juegos/contratos'
 import { diaLocal } from '../progresion/hoy'
 import { alTerminar } from '../progresion/recuerdo'
 import { usePartida } from '../progresion/usePartida'
-import { useGuia } from '../sesion/guia'
+import { useGuia, type Guia } from '../sesion/guia'
 import { useSonido } from '../sonidos/sonidos'
 
 const props = defineProps<{ juego: Juego<ParamsArmado, RondaArmado, RespuestaArmado>; modalidad: string }>()
@@ -54,11 +54,11 @@ const intentos = ref(0)
 const conEjemplo = ref(store.datos.ejemplos?.[props.juego.id] !== diaLocal(new Date()))
 const saliendo = ref(false)
 const raiz = useTemplateRef<HTMLElement>('raiz')
-/** SES-08: señala dónde tocar. La primera vez, o cuando se acepta la ayuda. */
-const guiada = ref(!store.datos.practicados.includes(props.juego.id))
+/** SES-08: señala dónde tocar. */
+const guia = ref<Guia>(store.datos.practicados.includes(props.juego.id) ? null : 'primera')
 /** SES-09: veces que se explicó cada problema en este armado. */
 const repetidos = ref<Record<string, number>>({})
-const ofreceAyuda = computed(() => !guiada.value && (repetidos.value[explicacion.value?.problema ?? ''] ?? 0) >= 2)
+const ofreceAyuda = computed(() => !guia.value && (repetidos.value[explicacion.value?.problema ?? ''] ?? 0) >= 2)
 
 const pasos = computed(() => motor.pasos(ronda.value))
 const paso = computed(() => pasos.value[actual.value]!)
@@ -82,7 +82,7 @@ const consigna = computed(() => {
 
 /** El próximo toque que arma bien: la pieza, su lugar, el giro o el botón. */
 function proximoToque(): string | null {
-  if (!guiada.value || etapa.value !== 'armar') return null
+  if (!guia.value || etapa.value !== 'armar') return null
   if (listas.value && !malPuesta.value) return '[data-principal]'
   if (actual.value === 1) return `[data-girar="${respuesta.value.giro < 0 ? 1 : -1}"]`
   if (elegida.value)
@@ -130,7 +130,7 @@ function empezar() {
   elegida.value = null
   fallidas.value = []
   explicacion.value = null
-  guiada.value = false
+  guia.value = null
   repetidos.value = {}
   jugadoMs = 0
   desde = Date.now()
@@ -182,7 +182,7 @@ function probar() {
 
 // SES-09: la ayuda se ofrece, nunca se da sola.
 function aceptarAyuda() {
-  guiada.value = true
+  guia.value = 'ayuda'
   arreglar()
 }
 
@@ -203,7 +203,8 @@ function arrancar() {
   const correccion = motor.corregir(ronda.value, primerIntento(ronda.value, fallidas.value))
   resultado.value = correccion
   store.practicado(props.juego.id)
-  nivel.registrar(correccion, Number(guiada.value), jugadoMs)
+  // SES-08: la guía de la primera vez suma como cualquier armado; SES-09: la que se pidió, no.
+  nivel.registrar(correccion, Number(guia.value === 'ayuda'), jugadoMs)
   nivel.terminar()
   store.guardarRecuerdo(alTerminar(store.datos.recuerdo, null))
   sonar('burro')
@@ -249,7 +250,7 @@ function cerrarEjemplo() {
       <p v-if="store.aviso" class="aviso" role="status">{{ store.aviso }}</p>
 
       <Consigna v-if="etapa !== 'explicar' && etapa !== 'festejo'" :texto="consigna">
-        Nivel {{ posicion + 1 }} de {{ nivel.total }}{{ guiada && jugando ? '. Tocá lo marcado.' : '' }}
+        Nivel {{ posicion + 1 }} de {{ nivel.total }}{{ guia && jugando ? '. Tocá lo marcado.' : '' }}
       </Consigna>
 
       <component
@@ -261,7 +262,7 @@ function cerrarEjemplo() {
         :ronda="ronda"
         :respuesta="respuesta"
         :paso="etapa === 'armar' ? paso : null"
-        :pista="guiada"
+        :pista="!!guia"
         :elegida="elegida"
         :andando="!jugando"
         :fallas="fallas"

@@ -17,7 +17,7 @@ import { diaLocal } from '../progresion/hoy'
 import { alTerminar } from '../progresion/recuerdo'
 import { useHoy } from '../progresion/useHoy'
 import { usePartida } from '../progresion/usePartida'
-import { useGuia } from '../sesion/guia'
+import { useGuia, type Guia } from '../sesion/guia'
 import * as sesion from '../sesion/maquina'
 import { useSonido } from '../sonidos/sonidos'
 
@@ -32,15 +32,15 @@ const { posicion, cierre } = nivel
 const { sonar, alternar } = useSonido(['tomar', 'poner', 'casi', 'festejo'])
 const hoy = useHoy()
 
-const estado = ref(sesion.crear({ practicado: store.datos.practicados.includes(juego.id), total: RONDAS }))
+const estado = ref(sesion.crear(RONDAS))
 const ronda = shallowRef<unknown>(null)
 const respuesta = shallowRef<unknown>(null)
 const correccion = ref<Correccion | null>(null)
 const resultados = ref<Correccion[]>([])
 const saliendo = ref(false)
 const conEjemplo = ref(store.datos.ejemplos?.[juego.id] !== diaLocal(new Date()))
-/** SES-08: la ronda señala dónde tocar. Es la de práctica o la que se pidió con ayuda. */
-const guiada = ref(false)
+/** SES-08: la ronda señala dónde tocar. */
+const guia = ref<Guia>(store.datos.practicados.includes(juego.id) ? null : 'primera')
 /** SES-09: rondas seguidas con algún error, sin haber pedido ayuda. */
 const conErrores = ref(0)
 const raiz = useTemplateRef<HTMLElement>('raiz')
@@ -55,13 +55,10 @@ const listo = computed(
 const boton = computed(() => paso.value?.boton ?? (paso.value?.tipo === 'observar' ? 'Estoy listo' : 'Confirmar'))
 const conPista = computed(() => estado.value.pistaEn === estado.value.actual)
 const puedeAyuda = computed(() => sesion.puedePedirAyuda(estado.value, juego.ayuda))
-const momento = computed(() => {
-  if (estado.value.practica) return 'Práctica, sin puntaje. Tocá lo marcado.'
-  return `Nivel ${posicion.value + 1}${guiada.value ? '. Tocá lo marcado.' : ''}`
-})
+const momento = computed(() => `Nivel ${posicion.value + 1}${guia.value ? '. Tocá lo marcado.' : ''}`)
 
 useGuia(raiz, () => {
-  if (!guiada.value || !jugando.value || estado.value.pausada || !paso.value) return null
+  if (!guia.value || !jugando.value || estado.value.pausada || !paso.value) return null
   const opcion =
     paso.value.tipo === 'responder' ? (juego.guia?.(ronda.value, respuesta.value, paso.value) ?? null) : null
   return opcion === null ? '[data-principal]' : `[data-opcion="${opcion}"]`
@@ -76,7 +73,7 @@ let jugadoMs = 0
 let desde = 0
 
 watch(
-  () => [estado.value.etapa, estado.value.actual, estado.value.jugadas, estado.value.practica] as const,
+  () => [estado.value.etapa, estado.value.actual, estado.value.jugadas] as const,
   () => {
     clearInterval(reloj)
     restan.value = 0
@@ -103,9 +100,7 @@ async function enfocar() {
 }
 
 function prepararRonda() {
-  if (estado.value.practica) guiada.value = true
-  // La práctica es siempre del primer nivel (SES-01).
-  ronda.value = juego.motor.generar(nivel.abrir(estado.value.practica), azarNuevo())
+  ronda.value = juego.motor.generar(nivel.abrir(), azarNuevo())
   respuesta.value = juego.motor.respuestaVacia(ronda.value)
   correccion.value = null
   estado.value = sesion.empezarRonda(estado.value, juego.motor.pasos(ronda.value))
@@ -152,13 +147,10 @@ function terminarRonda() {
   const resultado = juego.motor.corregir(ronda.value, respuesta.value)
   correccion.value = resultado
   sonar(resultado.precision === 1 ? 'poner' : 'casi')
-  if (estado.value.practica) {
-    store.practicado(juego.id)
-    return
-  }
+  store.practicado(juego.id)
   resultados.value.push(resultado)
-  // SES-08: una ronda guiada se guarda como hecha con ayuda, así no sube de nivel sola.
-  const ayudas = estado.value.ayudas + Number(guiada.value)
+  // SES-08: la guía de la primera vez suma como cualquier ronda; SES-09: la que se pidió, no.
+  const ayudas = estado.value.ayudas + Number(guia.value === 'ayuda')
   conErrores.value = resultado.precision === 1 || ayudas ? 0 : conErrores.value + 1
   nivel.registrar(resultado, ayudas, jugadoMs)
 }
@@ -175,14 +167,14 @@ function bajarNivel() {
 }
 
 function seguirDespues() {
-  guiada.value = false
+  guia.value = null
   seguirAhora()
 }
 
 // SES-09: la ayuda se ofrece, nunca se da sola.
 function seguirConAyuda() {
   conErrores.value = 0
-  guiada.value = true
+  guia.value = 'ayuda'
   seguirAhora()
 }
 
@@ -277,11 +269,11 @@ const total = computed(() => ({
         <Consigna :texto="consigna" :data-paso="paso?.tipo" :data-numero="numero">
           <span>{{ momento }}</span>
           <span v-if="restan" aria-hidden="true">{{ restan }} s</span>
-          <Avance v-if="!estado.practica" :ronda="estado.jugadas + 1" :total="estado.total" />
+          <Avance :ronda="estado.jugadas + 1" :total="estado.total" />
         </Consigna>
         <component
           :is="juego.vista"
-          :key="`${estado.jugadas}-${estado.practica}`"
+          :key="estado.jugadas"
           :ronda="ronda"
           :respuesta="respuesta"
           :paso="paso"

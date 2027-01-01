@@ -46,7 +46,7 @@ for (const juego of juegos) {
 }
 
 for (const juego of juegos) {
-  test(`PRU-02, PRU-03, SES-08: ${juego}, el ejemplo y la práctica, sin errores de axe ni cortes al 200%`, async ({ page }) => {
+  test(`PRU-02, PRU-03, SES-08: ${juego}, el ejemplo y la primera ronda guiada, sin errores de axe ni cortes al 200%`, async ({ page }) => {
     await conDatos(page, { practicados: [] })
     await page.goto(`/jugar/${juego}/clasico`)
     const problemas: string[] = []
@@ -62,7 +62,7 @@ for (const juego of juegos) {
     await mirar('ejemplo')
     await page.getByRole('button', { name: 'Empezar' }).click()
     await expect(page.locator('[data-guia]')).toHaveCount(1)
-    await mirar('práctica')
+    await mirar('guiada')
     expect(problemas).toEqual([])
   })
 }
