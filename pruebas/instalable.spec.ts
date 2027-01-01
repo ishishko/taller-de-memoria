@@ -23,7 +23,7 @@ test('INF-05, SON-01: los 11 juegos y las pantallas y los sonidos funcionan sin 
   await page.goto('/')
   await instalado(page)
   // La licencia es un archivo suelto: el service worker no la reemplaza por el sitio.
-  await page.goto('/licencias/inter.txt')
+  await page.goto('/licencias/overpass.txt')
   await expect(page.getByText('SIL Open Font License').first()).toBeVisible()
   await page.goto('/')
   await context.setOffline(true)

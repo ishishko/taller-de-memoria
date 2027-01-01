@@ -59,10 +59,10 @@ const sentidos = [
   place-items: center;
   min-height: 76px;
   padding: 0;
-  border: 3px solid var(--ruta-tinta);
+  border: 3px solid var(--color-texto);
   border-radius: 12px;
   background: #fff;
-  color: var(--ruta-tinta);
+  color: var(--color-texto);
   cursor: pointer;
   touch-action: manipulation;
 }

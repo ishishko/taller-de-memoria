@@ -48,7 +48,7 @@ test('INF-04: una dirección desconocida lleva a Inicio', async ({ page }) => {
 
 test('INF-04: un juego desconocido lleva a la lista de ejercicios', async ({ page }) => {
   await page.goto('/jugar/no-existe/clasico')
-  await expect(page.getByRole('heading', { name: 'Elegir ejercicios' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Elegir un juego' })).toBeVisible()
 })
 
 test('INF-01, INF-02: todo el recorrido, sin errores, pedidos a otros dominios ni cookies', async ({ page, baseURL }) => {
@@ -83,7 +83,7 @@ test('CON-05: cada pantalla usa su letra propia, ya cargada', async ({ page }) =
       return [letra, ...estados]
     }, selector)
   await page.goto('/')
-  expect(await usada('body')).toEqual(['Inter', 'loaded'])
+  expect(await usada('body')).toEqual(['Overpass', 'loaded'])
   await page.goto('/jugar/corte/clasico')
   expect(await usada('.ejemplo')).toEqual(['Overpass', 'loaded'])
 })

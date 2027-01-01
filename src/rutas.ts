@@ -26,8 +26,8 @@ export const rutas = createRouter({
     { path: '/', name: 'inicio', component: PantallaInicio },
     { path: '/hoy', component: PantallaHoy, meta: { titulo: 'Entrenar hoy' } },
     { path: '/recuerdo', component: PantallaRecuerdo, meta: { titulo: '¿Te acordás del pedido?' } },
-    { path: '/ejercicios', component: PantallaEjercicios, meta: { titulo: 'Elegir ejercicios' } },
-    { path: '/ejercicios/:juego', component: PantallaEjercicio, props: true, meta: { titulo: 'Ejercicio' } },
+    { path: '/ejercicios', component: PantallaEjercicios, meta: { titulo: 'Elegir un juego' } },
+    { path: '/ejercicios/:juego', component: PantallaEjercicio, props: true, meta: { titulo: 'Juego' } },
     {
       path: '/jugar/:juego/:modalidad',
       component: PantallaJuego,

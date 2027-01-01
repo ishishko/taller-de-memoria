@@ -8,6 +8,7 @@ export default {
   orden: 7,
   nombre: 'Control de calidad',
   capacidad: 'Encontrar entre parecidas',
+  dibujo: 'llave',
   grupo: 'atencion',
   descripcion: 'Compará las piezas y marcá todas las iguales al modelo.',
   explicacion: [

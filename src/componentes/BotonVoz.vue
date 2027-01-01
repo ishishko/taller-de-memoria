@@ -24,7 +24,7 @@ const { hay, leer } = useVoz()
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--ruta-cartel);
+  background: var(--color-principal);
   color: #fff;
   cursor: pointer;
 }

@@ -1,4 +1,5 @@
 import type { Component } from 'vue'
+import type { IdObjeto } from '../catalogo/objetos'
 import type { DibujoArmado } from './armado/dibujo'
 import type { Seccion } from './armado/motor'
 import type { Azar } from './azar'
@@ -96,6 +97,8 @@ export interface Juego<P = any, R = any, A = any> {
   orden: number
   nombre: string
   capacidad: string
+  /** Objeto del catálogo que lo representa en las listas. */
+  dibujo: IdObjeto
   grupo: 'memoria' | 'atencion' | 'razonamiento'
   descripcion: string
   explicacion: readonly string[]

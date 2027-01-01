@@ -8,6 +8,7 @@ export default {
   orden: 8,
   nombre: 'Engranajes',
   capacidad: 'Razonar paso a paso',
+  dibujo: 'engranaje',
   grupo: 'razonamiento',
   descripcion: 'Mirá cómo gira el primero y deducí cómo gira el último.',
   explicacion: [

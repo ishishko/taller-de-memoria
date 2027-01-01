@@ -10,6 +10,7 @@ export default {
   orden: 10,
   nombre: 'Distribución',
   capacidad: 'Armar un mecanismo',
+  dibujo: 'correa',
   grupo: 'razonamiento',
   descripcion: 'Poné los engranajes y la correa para que el motor gire a tiempo.',
   explicacion: ['Poné cada pieza en su lugar.', 'Tocá Encender para probar.'],

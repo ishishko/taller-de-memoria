@@ -6,6 +6,12 @@ const tonos: Record<string, string> = {
   osc: '#1f272d,#56626b 25%,#8a969f 40%,#4a555d 68%,#1d2429',
   bie: '#3f4a52,#8b979f 22%,#c6ced4 42%,#7c8890 70%,#39434a',
   bro: '#7a4e16,#d79a3f 30%,#ffdf9a 45%,#c28229 70%,#6d4310',
+  mad: '#7a4518,#b8692a 25%,#dd9650 42%,#a85c20 72%,#6d3c12',
+  roj: '#8a1410,#d8271c 25%,#f4634f 42%,#c8281e 70%,#7c120b',
+  azu: '#123a63,#2f6fb0 25%,#6ea8dd 42%,#265d96 70%,#0f2f50',
+  ama: '#a87200,#f0b400 25%,#ffe07a 42%,#e0a200 70%,#946200',
+  ver: '#06492c,#0c8350 25%,#4dbb88 42%,#0a7045 70%,#043a22',
+  neg: '#0e1113,#323b41 25%,#6b767e 40%,#2b343a 65%,#0e1113',
   cer: '#b9c2c8,#ffffff 35%,#eef2f4 60%,#a5afb6',
 }
 
@@ -23,7 +29,7 @@ const metales = Object.entries(tonos)
 /** Se dibujan una sola vez, en App.vue; los identificadores llevan prefijo para no chocar con otros. */
 export const degradados = `${metales}
 <pattern id="m-cor" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0h7v7H0z" fill="#c23a2a"/><path d="M0 0h2v7H0z" fill="#d8594a"/></pattern>
-<linearGradient id="m-agu" x2="0" y2="1"><stop stop-color="#bfeaff"/><stop offset="1" stop-color="#4ba6d6"/></linearGradient><linearGradient id="m-oil" x2="0" y2="1"><stop stop-color="#f0b43c"/><stop offset="1" stop-color="#8a5208"/></linearGradient>
+<linearGradient id="m-cie" x2="0" y2="1"><stop offset=".6" stop-color="#62b8e8"/><stop offset="1" stop-color="#d9f2fd"/></linearGradient><linearGradient id="m-agu" x2="0" y2="1"><stop stop-color="#bfeaff"/><stop offset="1" stop-color="#4ba6d6"/></linearGradient><linearGradient id="m-oil" x2="0" y2="1"><stop stop-color="#f0b43c"/><stop offset="1" stop-color="#8a5208"/></linearGradient>
 <linearGradient id="m-int" x2="0" y2="1"><stop stop-color="#c9d3da"/><stop offset="1" stop-color="#eef2f5"/></linearGradient><linearGradient id="m-blo" x2="1" y2="1"><stop stop-color="#8fa0ad"/><stop offset=".5" stop-color="#647582"/><stop offset="1" stop-color="#3f4d58"/></linearGradient>
 <radialGradient id="m-cig" cx=".38" cy=".3" r=".8"><stop stop-color="#b9c8d4"/><stop offset=".45" stop-color="#6b8296"/><stop offset="1" stop-color="#2f4252"/></radialGradient><radialGradient id="m-bol" cx=".35" cy=".3" r=".8"><stop stop-color="#fff"/><stop offset=".5" stop-color="#9ba7b0"/><stop offset="1" stop-color="#3d474e"/></radialGradient><radialGradient id="m-dis"><stop stop-color="#8a959d"/><stop offset=".55" stop-color="#d3dae0"/><stop offset=".8" stop-color="#a5b0b8"/><stop offset="1" stop-color="#5a656d"/></radialGradient><radialGradient id="m-tap"><stop stop-color="#4b565e"/><stop offset=".7" stop-color="#74818b"/><stop offset="1" stop-color="#333c43"/></radialGradient>`
 

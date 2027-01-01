@@ -10,8 +10,8 @@ const resultado = (id: string) => {
   const correcta = props.correctas?.includes(id)
   const elegida = props.elegidas.includes(id)
   if (correcta && elegida) return { clase: 'bien', texto: '✓ bien' }
-  if (correcta) return { clase: 'mal', texto: '✗ faltó' }
-  if (elegida) return { clase: 'mal', texto: '✗ no iba' }
+  if (correcta) return { clase: 'casi', texto: '✗ faltó' }
+  if (elegida) return { clase: 'casi', texto: '✗ no iba' }
   return { clase: '', texto: '' }
 }
 </script>

@@ -34,6 +34,6 @@ const ofrecerActualizar = computed(() => needRefresh.value && !ruta.meta.partida
   margin: 0 auto;
   padding: 0.6rem 0.8rem;
   border-bottom: 2px solid var(--color-borde);
-  background: var(--color-aviso);
+  background: #fff;
 }
 </style>

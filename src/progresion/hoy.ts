@@ -39,6 +39,13 @@ export function proponer(
   return elegidos.map((j) => j.id)
 }
 
+/** PRO-06: terminada la propuesta, sigue el que hace más que no se juega, contando lo de hoy. */
+export function despues(juegos: readonly JuegoProponible[], rondas: readonly RegistroRonda[]): string | undefined {
+  const ultima = (id: string) =>
+    Math.max(0, ...rondas.filter((r) => r.juego === id && !r.diferido).map((r) => new Date(r.fecha).getTime()))
+  return [...juegos].sort((a, b) => ultima(a.id) - ultima(b.id) || a.orden - b.orden)[0]?.id
+}
+
 /** Si el juego ya tiene las rondas de una partida ese día, sin contar el recuerdo diferido. */
 export function hecho(
   juego: string,

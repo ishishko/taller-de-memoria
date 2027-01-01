@@ -51,7 +51,7 @@ const elegir = (anden: number) =>
           sale: movimiento?.desde === anden,
           llega: movimiento?.hasta === anden,
           bien: !paso && camionEn(anden)?.bien,
-          mal: !paso && camionEn(anden) && !camionEn(anden)?.bien,
+          casi: !paso && camionEn(anden) && !camionEn(anden)?.bien,
         }"
         :type="respondiendo ? 'button' : undefined"
         :disabled="respondiendo && deOtro(anden) ? true : undefined"

@@ -1,8 +1,9 @@
 import { describe, expect, test } from 'vitest'
-import { dibujos, type Dibujo } from './dibujos'
+import { dibujos } from './dibujos'
+import { degradados } from '../juegos/armado/metal'
 import { objeto, objetos, type Categoria } from './objetos'
 
-const siluetas = Object.entries(dibujos) as [string, Dibujo][]
+const siluetas = Object.entries(dibujos) as [string, string][]
 const deCategoria = (categoria: Categoria) => objetos.filter((o) => o.categoria === categoria)
 
 describe('catálogo', () => {
@@ -26,34 +27,22 @@ describe('catálogo', () => {
     expect(deCategoria('camion').length).toBeGreaterThanOrEqual(5)
   })
 
-  test('CAT-01: cada silueta declara una caja de cuatro números', () => {
-    const malas = siluetas.filter(([, { caja }]) => {
-      const numeros = caja.trim().split(/\s+/).map(Number)
-      return numeros.length !== 4 || !numeros.every(Number.isFinite)
-    })
+  test('CAT-02: los dibujos no traen estilos, identificadores, scripts ni referencias externas', () => {
+    const malas = siluetas.filter(([, cuerpo]) => /style=|\sid=|<script|<style|<image|href|url\((?!#m-)/i.test(cuerpo))
     expect(malas.map(([id]) => id)).toEqual([])
   })
 
-  test('CAT-01: las siluetas no traen estilos, scripts ni referencias externas', () => {
-    const malas = siluetas.filter(([, { cuerpo }]) => /style=|<script|href|url\(/i.test(cuerpo))
-    expect(malas.map(([id]) => id)).toEqual([])
+  test('CAT-02: los dibujos son a color y sólo usan tonos que existen', () => {
+    const tonos = new Set([...degradados.matchAll(/id="(m-\w+)"/g)].map(([, id]) => id))
+    for (const [id, cuerpo] of siluetas) {
+      const usados = [...cuerpo.matchAll(/url\(#([\w-]+)\)/g)].map(([, tono]) => tono)
+      expect(usados.length, id).toBeGreaterThan(0)
+      expect(usados.filter((tono) => !tonos.has(tono!)), id).toEqual([])
+      expect(cuerpo, id).not.toMatch(/NaN|undefined/)
+    }
   })
 
   test('CAT-01: pedir un objeto que no existe es un error', () => {
     expect(() => objeto('no-existe')).toThrow()
-  })
-})
-
-describe('origen de las siluetas', () => {
-  test('CAT-02: cada silueta declara un origen conocido', () => {
-    const malas = siluetas.filter(([, { fuente }]) => !['propio', 'game-icons', 'mdi'].includes(fuente))
-    expect(malas.map(([id]) => id)).toEqual([])
-  })
-
-  test('CAT-02: las de Game Icons nombran a su autor y las demás no llevan autor', () => {
-    const malas = siluetas.filter(([, { fuente, autor }]) =>
-      fuente === 'game-icons' ? !autor?.trim() : autor !== undefined,
-    )
-    expect(malas.map(([id]) => id)).toEqual([])
   })
 })

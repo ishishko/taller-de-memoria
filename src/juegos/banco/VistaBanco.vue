@@ -39,7 +39,7 @@ const elegir = (casillero: number) =>
     <li v-for="c in casilleros" :key="c">
       <div
         class="casillero"
-        :class="{ hueco: !piezaEn(c), bien: !paso && piezaEn(c) && bien(c), mal: !paso && piezaEn(c) && !bien(c) }"
+        :class="{ hueco: !piezaEn(c), bien: !paso && piezaEn(c) && bien(c), casi: !paso && piezaEn(c) && !bien(c) }"
       >
         <span class="solo-lector">{{ lugar(c) }}: {{ piezaEn(c) ? '' : 'vacío' }}</span>
         <ObjetoConNombre v-if="piezaEn(c)" :id="piezaEn(c)!.id" />

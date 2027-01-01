@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest'
 import type { RegistroRonda } from '../datos/modelo'
-import { hecho, proponer, type JuegoProponible } from './hoy'
+import { despues, hecho, proponer, type JuegoProponible } from './hoy'
 
 // Huso al oeste de UTC: así contar el día en UTC en vez del local hace fallar las pruebas.
 beforeAll(() => {
@@ -134,5 +134,15 @@ describe('juego hecho', () => {
   test('PRO-04: no cuenta las rondas diferidas ni las de otro juego', () => {
     expect(estaHecho([...dos(), ronda('m1', dia(5, 9, 45), true)])).toBe(false)
     expect(estaHecho([...dos(), ronda('m2', dia(5, 9, 45))])).toBe(false)
+  })
+})
+
+describe('después de la propuesta', () => {
+  test('PRO-06: sigue el que hace más que no se juega, contando lo de hoy', () => {
+    const tres = catalogo.slice(0, 3)
+    const ids = tres.map((j) => j.id)
+    expect(despues(tres, [])).toBe(ids[0])
+    expect(despues(tres, [ronda(ids[0]!, dia(5, 9))])).toBe(ids[1])
+    expect(despues(tres, [ronda(ids[0]!, dia(5, 9)), ronda(ids[1]!, dia(4)), ronda(ids[2]!, dia(5, 8))])).toBe(ids[1])
   })
 })

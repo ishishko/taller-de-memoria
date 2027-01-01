@@ -217,7 +217,7 @@ function mover(sentido: 1 | -1) {
   border: 0;
   border-radius: 10px;
   background: none;
-  color: var(--ruta-tinta);
+  color: var(--color-texto);
   font: inherit;
   font-size: min(1.3rem, 26px);
   font-weight: 900;
@@ -226,7 +226,7 @@ function mover(sentido: 1 | -1) {
 }
 
 .lugar.libre {
-  border: 2.5px dashed var(--ruta-tinta);
+  border: 2.5px dashed var(--color-texto);
   background: rgb(255 255 255 / 85%);
 }
 
@@ -244,12 +244,12 @@ function mover(sentido: 1 | -1) {
 }
 
 .motor .lugar.cerca {
-  outline: 5px solid var(--ruta-cartel);
-  background: var(--ruta-amarillo);
+  outline: 5px solid var(--color-principal);
+  background: var(--color-luz);
 }
 
 .lugar.falla {
-  border: 5px dashed var(--ruta-rojo);
+  border: 5px dashed var(--color-rojo);
 }
 
 @keyframes late {
@@ -283,10 +283,10 @@ function mover(sentido: 1 | -1) {
   height: 100%;
   min-height: 48px;
   padding: 4px 1px 3px;
-  border: 3px solid var(--ruta-tinta);
+  border: 3px solid var(--color-texto);
   border-radius: 12px;
   background: #fff;
-  color: var(--ruta-tinta);
+  color: var(--color-texto);
   font: inherit;
   overflow-wrap: normal;
   font-size: min(0.95rem, 19px);
@@ -305,8 +305,8 @@ function mover(sentido: 1 | -1) {
 }
 
 .pieza.elegida {
-  background: var(--ruta-amarillo);
-  box-shadow: 0 0 0 4px var(--ruta-cartel);
+  background: var(--color-luz);
+  box-shadow: 0 0 0 4px var(--color-principal);
 }
 
 .pieza.tomada {

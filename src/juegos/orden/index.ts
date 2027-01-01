@@ -8,6 +8,7 @@ export default {
   orden: 5,
   nombre: 'Orden de trabajo',
   capacidad: 'Recordar una secuencia',
+  dibujo: 'aceitera',
   grupo: 'memoria',
   descripcion: 'Leé una lista de tareas y después armala en el mismo orden.',
   explicacion: [

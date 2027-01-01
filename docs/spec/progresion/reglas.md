@@ -29,3 +29,8 @@ Propone tres juegos distintos, de al menos dos grupos, con prioridad para los qu
 Al terminar una partida de un juego con recuerdo queda guardado el último pedido. Después de terminar otro juego distinto se ofrecen seis opciones: tres de ese pedido y tres que no aparecieron en él. Es opcional, se ofrece una sola vez, se guarda aparte y no mueve el nivel.
 - Código: src/progresion/recuerdo.ts, src/pantallas/PantallaRecuerdo.vue
 - Pruebas: src/progresion/recuerdo.test.ts, pruebas/recorrido.spec.ts
+
+### PRO-06 · Un solo botón para empezar
+«Jugar», en la portada, abre el próximo juego de Entrenar hoy en su modalidad y nivel, sin elegir nada. Terminados los tres, sigue con el que hace más que no se juega. Al final de cada juego se pasa al siguiente con un toque.
+- Código: src/progresion/hoy.ts, src/progresion/useHoy.ts, src/pantallas/PantallaInicio.vue
+- Pruebas: src/progresion/hoy.test.ts, pruebas/recorrido.spec.ts

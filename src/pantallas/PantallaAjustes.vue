@@ -131,22 +131,6 @@ function borrar() {
   min-height: 48px;
 }
 
-.opcion input {
-  width: 26px;
-  height: 26px;
-  accent-color: var(--color-principal);
-}
-
-select {
-  min-height: 56px;
-  padding: 0 0.6rem;
-  border: 2px solid var(--color-principal);
-  border-radius: 10px;
-  background: var(--color-superficie);
-  color: inherit;
-  font: inherit;
-}
-
 .mensaje {
   font-weight: 700;
 }
@@ -167,7 +151,7 @@ select {
 }
 
 .archivo:focus-within {
-  outline: 3px solid var(--color-principal);
+  outline: 4px solid var(--color-texto);
   outline-offset: 3px;
 }
 </style>

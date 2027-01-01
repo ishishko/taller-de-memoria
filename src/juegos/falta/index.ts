@@ -8,6 +8,7 @@ export default {
   orden: 6,
   nombre: '¿Qué pieza falta?',
   capacidad: 'Notar qué cambió',
+  dibujo: 'tuerca',
   grupo: 'memoria',
   descripcion: 'Mirá el tablero y descubrí qué pieza desapareció.',
   explicacion: [

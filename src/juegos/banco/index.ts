@@ -8,6 +8,7 @@ export default {
   orden: 1,
   nombre: 'Banco de herramientas',
   capacidad: 'Recordar posiciones',
+  dibujo: 'martillo',
   grupo: 'memoria',
   descripcion: 'Mirá dónde está cada herramienta y después ubicalas de memoria.',
   explicacion: [

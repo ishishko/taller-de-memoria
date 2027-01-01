@@ -37,10 +37,10 @@ button {
   min-width: 48px;
   min-height: 48px;
   padding: 0 13px;
-  border: 3px solid var(--ruta-tinta);
+  border: 3px solid var(--color-texto);
   border-radius: 12px;
   background: #fff;
-  color: var(--ruta-tinta);
+  color: var(--color-texto);
   font: inherit;
   font-size: 0.95rem;
   cursor: pointer;

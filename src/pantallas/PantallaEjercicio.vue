@@ -21,7 +21,7 @@ const nivelActual = () => modalidad.value?.niveles[posicion.value]?.id ?? ''
 </script>
 
 <template>
-  <Pagina :titulo="juego?.nombre ?? 'No encontramos ese ejercicio'" volver="/ejercicios">
+  <Pagina :titulo="juego?.nombre ?? 'No encontramos ese juego'" volver="/ejercicios">
     <template v-if="juego && modalidad">
       <p>{{ juego.descripcion }}</p>
 
@@ -74,23 +74,6 @@ const nivelActual = () => modalidad.value?.niveles[posicion.value]?.id ?? ''
   align-items: center;
   gap: 0.6rem;
   min-height: 48px;
-}
-
-.opcion input {
-  flex: none;
-  width: 26px;
-  height: 26px;
-  accent-color: var(--color-principal);
-}
-
-select {
-  min-height: 56px;
-  padding: 0 0.6rem;
-  border: 2px solid var(--color-principal);
-  border-radius: 10px;
-  background: var(--color-superficie);
-  color: inherit;
-  font: inherit;
 }
 
 .jugar {

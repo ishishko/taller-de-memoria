@@ -75,7 +75,7 @@ const banco = '/jugar/banco/clasico'
 test('SES-05: Atrás pausa, pregunta y no pierde la partida', async ({ page }) => {
   await conDatos(page, {})
   await page.goto('/')
-  await page.getByRole('link', { name: 'Elegir ejercicios' }).click()
+  await page.getByRole('link', { name: 'Elegir un juego' }).click()
   await page.getByRole('link', { name: /Banco de herramientas/ }).click()
   await page.getByRole('link', { name: 'Jugar' }).click()
   await page.locator(principal).click()
@@ -90,7 +90,7 @@ test('SES-05: Atrás pausa, pregunta y no pierde la partida', async ({ page }) =
 
   await page.goBack()
   await dialogo.getByRole('button', { name: 'Salir' }).click()
-  await expect(page.getByRole('heading', { name: 'Elegir ejercicios' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Elegir un juego' })).toBeVisible()
 })
 
 test('SES-05: entrando directo a un juego, Atrás lleva a Inicio', async ({ page }) => {

@@ -26,7 +26,7 @@ const elegir = (id: string) =>
     <li v-for="caja in enOrden" :key="caja.numero">
       <div
         class="casillero caja"
-        :class="{ bien: !paso && caja.elegida === caja.id, mal: !paso && caja.elegida !== caja.id }"
+        :class="{ bien: !paso && caja.elegida === caja.id, casi: !paso && caja.elegida !== caja.id }"
       >
         <span class="caja__numero"><span class="solo-lector">Caja </span>{{ caja.numero }}</span>
         <ObjetoConNombre :id="caja.id" />

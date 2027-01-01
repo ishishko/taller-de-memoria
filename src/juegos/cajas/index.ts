@@ -8,6 +8,7 @@ export default {
   orden: 3,
   nombre: 'Cajas del taller',
   capacidad: 'Recordar parejas',
+  dibujo: 'filtro',
   grupo: 'memoria',
   descripcion: 'Mirá qué hay en cada caja y después recordalo.',
   explicacion: [

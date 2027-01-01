@@ -11,7 +11,7 @@ Antes de modificar una ruta, leer sus reglas. En la tabla por ruta se lee la fil
 | [Infraestructura](_transversal/infraestructura/reglas.md) | Versiones, publicación, CSP e indexación |
 | [Pruebas](_transversal/pruebas/reglas.md) | Navegadores, medidas y accesibilidad |
 | [Contenido](contenido/reglas.md) | Contratos de un juego, niveles, modalidades y verificación |
-| [Catálogo](catalogo/reglas.md) | Objetos, nombres, siluetas y créditos |
+| [Catálogo](catalogo/reglas.md) | Objetos, nombres, dibujoss y créditos |
 | [Sesión](sesion/reglas.md) | Etapas, ayudas, pausa y Atrás |
 | [Progresión](progresion/reglas.md) | Niveles, Entrenar hoy y recuerdo diferido |
 | [Sonido](sonido/reglas.md) | Grabaciones, botón de sonido y voz |

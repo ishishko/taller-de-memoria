@@ -8,6 +8,7 @@ export default {
   orden: 4,
   nombre: 'Camiones en el depósito',
   capacidad: 'Seguir cambios de memoria',
+  dibujo: 'volcador',
   grupo: 'memoria',
   descripcion: 'Seguí los camiones cuando cambian de andén.',
   explicacion: [

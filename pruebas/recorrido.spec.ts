@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { conDatos, leerDatos } from './apoyo'
+import { CLAVE, conDatos, leerDatos } from './apoyo'
 import { jugarRonda } from './jugadores'
 
 const principal = '[data-principal]:enabled'
@@ -74,7 +74,7 @@ test('PRO-04: Entrenar hoy se completa con tres juegos distintos de dos grupos',
   test.slow()
   await conDatos(page, {})
   await page.goto('/')
-  await page.getByRole('link', { name: 'Entrenar hoy' }).click()
+  await page.getByRole('link', { name: /^Hoy:/ }).click()
   const enlaces = page.locator('main li a')
   await expect(enlaces).toHaveCount(3)
   const ids = await enlaces.evaluateAll((lista) => lista.map((a) => a.getAttribute('href')!.split('/')[2]!))
@@ -87,6 +87,34 @@ test('PRO-04: Entrenar hoy se completa con tres juegos distintos de dos grupos',
   expect(await enlaces.evaluateAll((lista) => lista.map((a) => a.getAttribute('href')!.split('/')[2]!))).toEqual(
     expect.arrayContaining(ids),
   )
+})
+
+test('PRO-06: «Jugar» sigue con los juegos de hoy y, cuando se terminan, con otro', async ({ page }) => {
+  await conDatos(page, {})
+  await page.goto('/hoy')
+  const propuestos = await page.locator('main li a').evaluateAll((l) => l.map((a) => a.getAttribute('href')))
+  const ahora = new Date().toISOString()
+  const rondas = (ruta: string) =>
+    [1, 2, 3].map((n) => ({
+      id: `${ruta}${n}`, fecha: ahora, juego: ruta.split('/')[2], modalidad: 'clasico', nivel: 'n1', diferido: false, ayudas: 0, objetivos: 1, aciertos: 1, errores: 0, precision: 1,
+    }))
+  const jugar = page.getByRole('link', { name: 'Jugar', exact: true })
+  for (let hechos = 0; hechos <= 3; hechos++) {
+    await page.evaluate(
+      ([clave, lista]) => {
+        const datos = JSON.parse(localStorage.getItem(clave as string)!)
+        localStorage.setItem(clave as string, JSON.stringify({ ...datos, rondas: lista }))
+      },
+      [CLAVE, propuestos.slice(0, hechos).flatMap((r) => rondas(r!))] as const,
+    )
+    await page.goto('/')
+    const destino = await jugar.getAttribute('href')
+    if (hechos < 3) expect(destino).toBe(propuestos[hechos])
+    else expect(propuestos).not.toContain(destino)
+  }
+  await expect(page.getByText('¡Listo por hoy!')).toBeVisible()
+  await jugar.click()
+  await expect(page.locator('[data-principal]')).toBeVisible()
 })
 
 test('PRO-05: el recuerdo aparece después de Pedido y otro juego, y no mueve el nivel', async ({ page }) => {

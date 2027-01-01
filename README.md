@@ -28,11 +28,7 @@ Para sumar niveles o modalidades: [docs/contenido.md](docs/contenido.md). Las re
 
 ## Créditos
 
-Dibujos de [Game Icons](https://game-icons.net), por Lorc y Delapouite
-([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/deed.es)), y de
-[Material Design Icons](https://pictogrammers.com) (Apache 2.0). El detalle está en la pantalla Acerca de.
-
-Letras [Inter](https://rsms.me/inter/) y [Overpass](https://overpassfont.org), con licencia SIL Open Font 1.1.
+Dibujos propios. Letra [Overpass](https://overpassfont.org), con licencia SIL Open Font 1.1.
 
 Sonidos CC0 de fastson, AlaskaRobotics y kangaroovindaloo (Freesound), Kenney, bart (OpenGameArt) y VSCO 2 Community
 Edition, mezclados con `scripts/sonidos.py`.

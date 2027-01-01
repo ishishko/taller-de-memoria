@@ -8,6 +8,7 @@ export default {
   orden: 2,
   nombre: 'Pedido de repuestos',
   capacidad: 'Recordar palabras',
+  dibujo: 'bateria',
   grupo: 'memoria',
   descripcion: 'Leé el pedido y después marcá los repuestos que estaban.',
   explicacion: [

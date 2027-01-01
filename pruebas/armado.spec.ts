@@ -178,7 +178,7 @@ test('SES-05: Atrás pregunta sólo si hay algo armado, y no lo pierde', async (
   await expect(page.locator('[data-lugar="piston"]')).not.toHaveClass(/libre/)
   await page.goBack()
   await dialogo.getByRole('button', { name: 'Salir' }).click()
-  await expect(page.getByRole('heading', { name: 'Elegir ejercicios' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Elegir un juego' })).toBeVisible()
 })
 
 test('SES-07, DAT-06: «No mostrar más hoy» vale por juego y vence al otro día', async ({ page }) => {

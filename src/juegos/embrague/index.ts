@@ -10,6 +10,7 @@ export default {
   orden: 11,
   nombre: 'Embrague y puesta a punto',
   capacidad: 'Armar un mecanismo',
+  dibujo: 'disco',
   grupo: 'razonamiento',
   descripcion: 'Montá el embrague y juntá las marcas del volante.',
   explicacion: ['Poné cada pieza en su lugar.', 'Tocá Montar para probar.'],

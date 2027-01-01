@@ -47,7 +47,7 @@ function mover(i: number, hacia: number) {
   </template>
 
   <ol v-else class="lista">
-    <li v-for="(tarea, i) in ronda.orden" :key="tarea" class="revisada" :class="respuesta[i] === tarea ? 'bien' : 'mal'">
+    <li v-for="(tarea, i) in ronda.orden" :key="tarea" class="revisada" :class="respuesta[i] === tarea ? 'bien' : 'casi'">
       <span><strong>{{ respuesta[i] === tarea ? '✓' : '✗' }} {{ i + 1 }}.</strong> {{ tarea }}</span>
       <span v-if="respuesta[i] !== tarea">Pusiste: {{ respuesta[i] ?? 'nada' }}</span>
     </li>
@@ -125,8 +125,8 @@ function mover(i: number, hacia: number) {
   background: var(--color-bien-fondo);
 }
 
-.revisada.mal {
-  border-color: var(--color-mal);
-  background: var(--color-mal-fondo);
+.revisada.casi {
+  border-color: var(--color-casi);
+  background: var(--color-casi-fondo);
 }
 </style>

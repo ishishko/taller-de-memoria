@@ -19,8 +19,8 @@ const marcada = (i: number) => props.respuesta.includes(i)
 const alternar = (i: number) =>
   emit('cambiar', marcada(i) ? props.respuesta.filter((r) => r !== i) : [...props.respuesta, i])
 const resultado = (i: number) => {
-  if (igual(i)) return marcada(i) ? { clase: 'bien', signo: '✓', texto: 'bien' } : { clase: 'mal', signo: '○', texto: 'faltó marcarla' }
-  return marcada(i) ? { clase: 'mal', signo: '✗', texto: 'no era igual' } : { clase: '', signo: '', texto: '' }
+  if (igual(i)) return marcada(i) ? { clase: 'bien', signo: '✓', texto: 'bien' } : { clase: 'casi', signo: '○', texto: 'faltó marcarla' }
+  return marcada(i) ? { clase: 'casi', signo: '✗', texto: 'no era igual' } : { clase: '', signo: '', texto: '' }
 }
 </script>
 
@@ -89,8 +89,8 @@ const resultado = (i: number) => {
   --fondo-pieza: var(--color-bien-fondo);
 }
 
-.mal {
-  --fondo-pieza: var(--color-mal-fondo);
+.casi {
+  --fondo-pieza: var(--color-casi-fondo);
 }
 
 .signo {

@@ -10,6 +10,7 @@ export default {
   orden: 9,
   nombre: 'Motor en corte',
   capacidad: 'Armar un mecanismo',
+  dibujo: 'piston',
   grupo: 'razonamiento',
   descripcion: 'Armá un motor por dentro y encendelo.',
   explicacion: ['Poné cada pieza en su lugar.', 'Tocá Encender para probar.'],

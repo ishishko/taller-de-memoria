@@ -252,7 +252,7 @@ function cerrarEjemplo() {
         </div>
         <BotonVoz :texto="`Casi. ${explicacion.problema} ${explicacion.va}`" />
       </div>
-      <button class="boton-ruta" type="button" data-principal @click="arreglar">{{ explicacion.boton }}</button>
+      <button class="boton principal" type="button" data-principal @click="arreglar">{{ explicacion.boton }}</button>
     </div>
 
     <div v-else-if="etapa === 'festejo'" class="cartel bien" role="alertdialog" aria-labelledby="festejo">
@@ -260,19 +260,19 @@ function cerrarEjemplo() {
       <h2 id="festejo">¡Arrancó! ¡Sos un gran mecánico!</h2>
       <p>{{ resultado.aciertos }} de {{ resultado.objetivos }} piezas bien de primera.</p>
       <p v-if="aviso === 'subio'" role="status"><strong>Pasás al nivel {{ posicion + 2 }}.</strong></p>
-      <RouterLink v-if="enHoy" class="boton-ruta" to="/hoy" data-principal>Volver a Entrenar hoy</RouterLink>
-      <button class="boton-ruta" :class="{ claro: enHoy }" type="button" :data-principal="enHoy ? undefined : ''" @click="empezar">
+      <RouterLink v-if="enHoy" class="boton principal" to="/hoy" data-principal>Volver a Entrenar hoy</RouterLink>
+      <button class="boton" :class="{ principal: !enHoy }" type="button" :data-principal="enHoy ? undefined : ''" @click="empezar">
         {{ aviso === 'subio' ? `Seguir: nivel ${posicion + 2}` : 'Armar otra vez' }}
       </button>
-      <button v-if="aviso === 'ofrecer-bajar'" class="boton-ruta claro" type="button" @click="bajar">
+      <button v-if="aviso === 'ofrecer-bajar'" class="boton" type="button" @click="bajar">
         Algo más tranquilo: nivel {{ posicion }}
       </button>
-      <RouterLink v-if="!enHoy" class="boton-ruta claro" to="/ejercicios">Otro ejercicio</RouterLink>
+      <RouterLink v-if="!enHoy" class="boton" to="/ejercicios">Otro ejercicio</RouterLink>
     </div>
 
     <footer v-else class="pie">
       <button
-        class="boton-ruta rojo"
+        class="boton principal rojo"
         :class="{ lista: listas && jugando }"
         type="button"
         :data-principal="conEjemplo ? undefined : ''"
@@ -300,9 +300,8 @@ function cerrarEjemplo() {
   max-width: 30rem;
   min-height: 100dvh;
   margin: 0 auto;
-  background: var(--ruta-cielo);
-  color: var(--ruta-tinta);
-  font-family: var(--ruta-letra);
+  background: var(--color-fondo);
+  color: var(--color-texto);
   font-weight: 700;
   line-height: 1.2;
 }
@@ -353,8 +352,8 @@ function cerrarEjemplo() {
 @keyframes titila {
   to {
     box-shadow:
-      inset 0 0 0 3px var(--fondo),
-      inset 0 0 0 8px var(--ruta-amarillo);
+      inset 0 0 0 3px var(--cartel),
+      inset 0 0 0 8px var(--color-luz);
   }
 }
 
@@ -363,13 +362,13 @@ function cerrarEjemplo() {
   display: grid;
   gap: 8px;
   padding: 10px 14px 12px;
-  border-top: 8px solid var(--ruta-amarillo);
+  border-top: 8px solid var(--color-luz);
   background: #fff;
   text-align: center;
 }
 
 .cartel.bien {
-  border-color: var(--ruta-cartel);
+  border-color: var(--color-principal);
 }
 
 .cartel__texto {
@@ -395,7 +394,7 @@ function cerrarEjemplo() {
   height: 60px;
   overflow: hidden;
   margin: -10px -14px 0;
-  background: linear-gradient(var(--ruta-cielo) 60%, #56616a 60%);
+  background: linear-gradient(var(--color-fondo) 60%, #56616a 60%);
 }
 
 .pista svg {

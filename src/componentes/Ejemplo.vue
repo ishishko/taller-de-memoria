@@ -102,7 +102,7 @@ function cerrar() {
     <ol :class="quieto ? 'pasos' : 'solo-lector'">
       <li v-for="paso in ejemplo.pasos" :key="paso.dice">{{ paso.dice }}</li>
     </ol>
-    <button class="boton-ruta" type="button" data-principal autofocus @click="cerrar">Empezar</button>
+    <button class="boton principal" type="button" data-principal autofocus @click="cerrar">Empezar</button>
     <button v-if="!quieto" class="otra" type="button" @click="mostrar">Ver otra vez</button>
     <label><input v-model="ocultar" type="checkbox" /> No mostrar más hoy</label>
   </dialog>
@@ -114,11 +114,10 @@ function cerrar() {
   max-height: calc(100dvh - 12px);
   overflow: auto;
   padding: 10px 14px;
-  border: 5px solid var(--ruta-tinta);
+  border: 5px solid var(--color-texto);
   border-radius: 12px;
   background: #fff;
-  color: var(--ruta-tinta);
-  font-family: var(--ruta-letra);
+  color: var(--color-texto);
   font-weight: 700;
   text-align: center;
 }
@@ -145,7 +144,7 @@ h2 {
   overflow: hidden;
   padding: 8px;
   border-radius: 10px;
-  background: var(--ruta-cielo);
+  background: var(--color-fondo);
 }
 
 .demo__boton {
@@ -154,7 +153,7 @@ h2 {
   bottom: 8px;
   padding: 8px 10px;
   border-radius: 8px;
-  background: var(--ruta-rojo);
+  background: var(--color-rojo);
   color: #fff;
   font-size: 17px;
 }
@@ -235,6 +234,6 @@ input {
   flex: none;
   width: 28px;
   height: 28px;
-  accent-color: var(--ruta-cartel);
+  accent-color: var(--color-principal);
 }
 </style>
