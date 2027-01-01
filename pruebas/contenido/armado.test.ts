@@ -15,10 +15,10 @@ test('ARM-06: están las tres secciones del Taller de motores', () => {
   expect(secciones.map((s) => s.id)).toEqual(expect.arrayContaining(['corte', 'distribucion', 'embrague']))
 })
 
-test('ARM-08: en las tres secciones cada nivel suma: 3, 5, 5 y 2 que no van, 5 y 4, 6 y 6', () => {
+test('ARM-08: en las tres secciones cada nivel suma: 3, 5, 5 y 2 que no van, 5 y 5, 6 y 6', () => {
   for (const { id, modalidades } of secciones) {
     const escalada = modalidades[0]!.niveles.map(({ params: p }) => [p.piezas.length, p.ajenas?.length ?? 0, p.silueta])
-    expect(escalada, id).toEqual([[3, 0, true], [5, 0, true], [5, 2, false], [5, 4, false], [6, 6, false]])
+    expect(escalada, id).toEqual([[3, 0, true], [5, 0, true], [5, 2, false], [5, 5, false], [6, 6, false]])
   }
 })
 
@@ -26,6 +26,14 @@ test('ARM-08: entre todos los niveles se ponen todas las piezas de la sección',
   for (const { id, seccion, modalidades } of secciones) {
     const usadas = new Set(modalidades.flatMap((m) => m.niveles.flatMap((n) => n.params.piezas)))
     expect([...usadas].sort(), id).toEqual([...seccion.orden].sort())
+  }
+})
+
+test('ARM-08: la sexta pieza se pide recién en el último nivel', () => {
+  for (const { id, modalidades } of secciones) {
+    const pedidas = modalidades[0]!.niveles.map((n) => n.params.piezas)
+    const antes = new Set(pedidas.slice(0, -1).flat())
+    expect(pedidas.at(-1)!.filter((pieza) => !antes.has(pieza)), id).toHaveLength(1)
   }
 })
 

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { girar } from '../../catalogo/movimiento'
 import { engranaje } from '../armado/metal'
 import { giroDe, type Caso } from './motor'
 
@@ -42,13 +43,16 @@ const correas = computed(() =>
   }),
 )
 const pieza = engranaje(RADIO, DIENTES, { centro: 5 })
+/** CAT-03: giran sólo cuando ya se ve para qué lado va cada uno; antes sería dar la respuesta. */
+const resuelta = computed(() => puntos.value.every((_, i) => props.mostrar.includes(i)))
+const girando = (i: number) => (resuelta.value ? girar(0, 0, pieza, giroDe(props.caso, i) === 'izquierda' ? -1 : 1) : pieza)
 </script>
 
 <template>
-  <svg :viewBox="caja" aria-hidden="true" focusable="false">
+  <svg :data-vivo="resuelta || undefined" :viewBox="caja" aria-hidden="true" focusable="false">
     <g v-for="(p, i) in puntos" :key="i" :transform="`translate(${p.x} ${p.y})`">
       <circle v-if="i === puntos.length - 1" :r="RADIO + 2.5" class="ultimo" />
-      <g v-html="pieza" />
+      <g v-html="girando(i)" />
     </g>
     <path v-for="d in correas" :key="d" :d="d" class="correa" />
     <g v-for="(p, i) in puntos" :key="`giro-${i}`" :transform="`translate(${p.x} ${p.y})`">

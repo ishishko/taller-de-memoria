@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { useHoy } from '../progresion/useHoy'
 
-/** Qué hacer al terminar: seguir con los juegos de hoy o repetir (PRO-06). El texto de repetir va en el contenido. */
+/** Al terminar se sigue en el mismo juego; cambiar queda a un toque (PRO-06). */
 defineEmits<{ otra: [] }>()
 const ruta = useRoute()
 const { ejercicios, siguiente } = useHoy()
@@ -11,13 +11,8 @@ const enHoy = computed(() => ejercicios.value.some((e) => e.juego.id === ruta.pa
 </script>
 
 <template>
-  <template v-if="enHoy">
-    <RouterLink v-if="siguiente" class="boton principal" :to="siguiente.ruta" data-principal>Siguiente juego</RouterLink>
-    <RouterLink v-else class="boton principal" to="/hoy" data-principal>Terminar por hoy</RouterLink>
-    <button class="boton" type="button" @click="$emit('otra')"><slot /></button>
-  </template>
-  <template v-else>
-    <button class="boton principal" type="button" data-principal @click="$emit('otra')"><slot /></button>
-    <RouterLink class="boton" to="/ejercicios">Otro juego</RouterLink>
-  </template>
+  <button class="boton principal" type="button" data-principal @click="$emit('otra')">Seguir jugando</button>
+  <RouterLink v-if="!enHoy" class="boton" to="/ejercicios">Otro juego</RouterLink>
+  <RouterLink v-else-if="siguiente" class="boton" :to="siguiente.ruta">Siguiente juego</RouterLink>
+  <RouterLink v-else class="boton" to="/hoy">Terminar por hoy</RouterLink>
 </template>

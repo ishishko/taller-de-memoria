@@ -4,6 +4,7 @@ import { onBeforeRouteLeave, useRouter } from 'vue-router'
 import BarraJuego from '../componentes/BarraJuego.vue'
 import BotonesFinal from '../componentes/BotonesFinal.vue'
 import BotonVoz from '../componentes/BotonVoz.vue'
+import CierreNivel from '../componentes/CierreNivel.vue'
 import Camion from '../componentes/Camion.vue'
 import Confirmacion from '../componentes/Confirmacion.vue'
 import Consigna from '../componentes/Consigna.vue'
@@ -35,7 +36,7 @@ const { motor } = props.juego
 const store = useDatos()
 const router = useRouter()
 const nivel = usePartida(props.juego, props.modalidad)
-const { posicion, aviso } = nivel
+const { posicion, cierre } = nivel
 const { sonar, alternar } = useSonido(['tomar', 'poner', 'girar', 'burro', 'casi', 'motor', 'festejo', 'bocina'])
 
 /** `probando` es lo que tarda el burro en saberse si arranca. */
@@ -121,6 +122,7 @@ async function enfocar(selector: string) {
 
 function empezar() {
   frenar()
+  nivel.empezar()
   ronda.value = motor.generar(nivel.abrir() as ParamsArmado, azarNuevo())
   respuesta.value = motor.respuestaVacia(ronda.value)
   etapa.value = 'armar'
@@ -202,6 +204,7 @@ function arrancar() {
   resultado.value = correccion
   store.practicado(props.juego.id)
   nivel.registrar(correccion, Number(guiada.value), jugadoMs)
+  nivel.terminar()
   store.guardarRecuerdo(alTerminar(store.datos.recuerdo, null))
   sonar('burro')
   sonar('motor', TIEMPOS.motor)
@@ -252,6 +255,7 @@ function cerrarEjemplo() {
       <component
         :is="juego.vista"
         v-bind="juego.armado"
+        :class="{ festeja: etapa === 'festejo' }"
         :data-paso="jugando ? 'responder' : undefined"
         :data-numero="jugando ? intentos : undefined"
         :ronda="ronda"
@@ -284,11 +288,8 @@ function cerrarEjemplo() {
       <div class="pista"><Camion /></div>
       <h2 id="festejo">¡Arrancó! ¡Sos un gran mecánico!</h2>
       <p>{{ resultado.aciertos }} de {{ resultado.objetivos }} piezas bien de primera.</p>
-      <p v-if="aviso === 'subio'" role="status"><strong>Pasás al nivel {{ posicion + 2 }}.</strong></p>
-      <BotonesFinal @otra="empezar">{{ aviso === 'subio' ? `Seguir: nivel ${posicion + 2}` : 'Armar otra vez' }}</BotonesFinal>
-      <button v-if="aviso === 'ofrecer-bajar'" class="boton" type="button" @click="bajar">
-        Algo más tranquilo: nivel {{ posicion }}
-      </button>
+      <CierreNivel v-if="cierre" :cierre="cierre" :posicion="posicion" :total="nivel.total" />
+      <BotonesFinal @otra="empezar" />
     </div>
 
     <footer v-else class="partida__pie">
@@ -323,6 +324,12 @@ function cerrarEjemplo() {
 </template>
 
 <style scoped>
+/* El motor andando deja lugar para el cartel y los dos botones. */
+.partida .festeja {
+  flex-basis: 8rem;
+  min-height: 8rem;
+}
+
 .lista {
   animation: titila 0.7s infinite alternate;
 }

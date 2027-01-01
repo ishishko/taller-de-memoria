@@ -153,16 +153,35 @@ async function porArrastreTodo(page: Page) {
   for (const lugar of lugares) await arrastrar(page, lugar, lugar)
 }
 
-test('PRO-01: dos armados bien suben de nivel', async ({ page }) => {
+test('PRO-01: tres armados bien suben de nivel, sin salir del juego', async ({ page }) => {
   await conDatos(page, {})
   await page.goto('/jugar/corte/clasico')
   await page.locator(principal).click()
-  await jugarRonda(page, 'corte', clic(page))
-  await page.locator(principal).click()
-  await jugarRonda(page, 'corte', clic(page))
-  await expect(page.getByText('Pasás al nivel 2.')).toBeVisible()
-  await page.getByRole('button', { name: 'Seguir: nivel 2' }).click()
+  for (const dice of ['Te faltan 2 partidas bien para el nivel 2.', 'Te falta una partida bien para el nivel 2.', '¡Pasás al nivel 2!']) {
+    await jugarRonda(page, 'corte', clic(page))
+    await expect(page.getByText(dice)).toBeVisible()
+    await page.getByRole('button', { name: 'Seguir jugando' }).click()
+  }
   await expect(page.getByText('Nivel 2 de 5')).toBeVisible()
+})
+
+test('CAT-03: los dibujos se mueven de a poco, y quedan quietos con «reducir movimiento»', async ({ page }) => {
+  await page.addInitScript(() => {
+    ;(window as any).movidos = []
+    const empezar = SVGAnimationElement.prototype.beginElement
+    SVGAnimationElement.prototype.beginElement = function () {
+      const pieza = this.closest('[data-pieza]')?.getAttribute('data-pieza')
+      if (pieza && !(window as any).movidos.includes(pieza)) (window as any).movidos.push(pieza)
+      return empezar.call(this)
+    }
+  })
+  const movidos = () => page.evaluate(() => (window as any).movidos.length as number)
+  await abrirNivel(page, nivelDe('corte', 'n1'))
+  await expect.poll(movidos, { timeout: 8_000 }).toBe(3)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.reload()
+  await page.waitForTimeout(3_000)
+  expect(await movidos()).toBe(0)
 })
 
 test('PRO-04: un armado alcanza para dar por hecho el juego en Entrenar hoy', async ({ page }) => {
@@ -175,7 +194,8 @@ test('PRO-04: un armado alcanza para dar por hecho el juego en Entrenar hoy', as
   await page.goto('/jugar/corte/clasico')
   await page.locator(principal).click()
   await jugarRonda(page, 'corte', clic(page))
-  // PRO-06: quedan otros dos, así que sigue con el próximo.
+  // PRO-06: se sigue en el mismo juego, y el próximo de hoy queda a un toque.
+  await expect(page.getByRole('button', { name: 'Seguir jugando' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Siguiente juego' })).toHaveAttribute('href', /^\/jugar\/(?!corte)/)
   await page.goto('/hoy')
   await expect(page.getByText('✓ Hecho')).toHaveCount(1)

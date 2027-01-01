@@ -10,7 +10,8 @@ no da lo esperado, anotar el número de paso, el juego y el nivel.
 3. Jugar la práctica tocando sólo lo que tiene el borde amarillo. **Esperado:** dice "sin puntaje" y termina en "¡Bien
    hecho!".
 4. Terminar las tres rondas. **Esperado:** el camión de arriba avanza en cada una; al final, "¡Terminaste las 3 rondas!" y
-   el botón **Siguiente juego**. Con los tres juegos del día hechos dice **Terminar por hoy**.
+   cuántas partidas faltan para subir de nivel. **Seguir jugando** sigue en el mismo juego; el botón de abajo lleva al
+   siguiente o, con los tres del día hechos, dice **Terminar por hoy**.
 
 ## Botón Atrás y pausa
 
@@ -34,8 +35,9 @@ no da lo esperado, anotar el número de paso, el juego y el nivel.
 12. Abrir **Motor en corte** y tocar **Jugar**. **Esperado:** una mano muestra cómo se hace. Marcar **No mostrar más hoy** y
     tocar **Empezar**.
 13. Arrastrar una pieza a un lugar equivocado y tocar **Encender**. **Esperado:** suena el burro, no arranca, dice qué pasa y
-    dónde va; la pieza vuelve y las que estaban bien quedan. Repetir el mismo error: ofrece **Mostrame dónde va**.
-14. Poner las demás tocando la pieza y después su lugar, y tocar **Encender**. **Esperado:** arranca, se mueve y festeja, con
+    dónde va; mientras tanto, cada pieza suelta se mueve cada tanto, sin trabarse. La pieza vuelve y las que estaban bien quedan. Repetir el mismo error: ofrece **Mostrame dónde va**.
+14. Poner las demás tocando la pieza y después su lugar, y tocar **Encender**. **Esperado:** arranca, entra aire, explota, sale humo,
+    salpica el aceite y festeja, con
     motor, aplausos y bocina. Escuchar si el volumen es cómodo y si suena a motor.
 15. Mientras suena, bloquear el teléfono. **Esperado:** se corta.
 16. Tocar la nota musical. **Esperado:** queda tachada y no suena nada más, tampoco al volver a entrar.

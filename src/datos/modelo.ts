@@ -16,10 +16,12 @@ export interface Progreso {
   /** Id del nivel actual. */
   nivel: string
   fijo: boolean
-  /** Rondas seguidas de 0,8 o más sin ayudas. */
+  /** Partidas buenas juntadas en este nivel (PRO-01). */
   bien: number
-  /** Rondas seguidas bajo 0,5. */
+  /** Sin uso desde que se cuenta por partidas: queda en 0 para que las copias sigan sirviendo. */
   mal: number
+  /** PRO-02: partidas que faltan para volver al nivel de arriba. Falta si no se está de repaso. */
+  repaso?: number
 }
 
 export interface RecuerdoPendiente {

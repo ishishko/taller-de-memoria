@@ -226,6 +226,10 @@ El detalle está en el [walkthrough](01_Walkthrough_ruta_y_motor.md).
 | N.º | Devolución | Qué se hizo |
 |---|---|---|
 | 1 | La dificultad del Taller de motores sube muy despacio | Escalera nueva en los tres juegos: 3 piezas; 5; 5 sin silueta y 2 que no van; 5 y 4; 6 y 6 (ARM-08). Reemplaza la tabla de niveles de la sección 2. Piezas nuevas: rodillo guía en Distribución y rulemán piloto en Embrague. Motor en corte conserva sus 8 piezas, repartidas entre los niveles |
+| 2 | El nivel sube solo con el 90 %, y bajo el 60 % repasa el anterior | Sube con tres partidas buenas; bajo el 60 % pasa al nivel anterior por tres partidas y vuelve (PRO-01 y PRO-02, que antes contaban rondas y sólo ofrecían bajar). «Seguir jugando» es el botón principal del final y se ve cuánto falta |
+| 3 | Dibujos más vivos en todos los juegos | Cada objeto y cada pieza tiene su movimiento (CAT-03). Al arrancar Motor en corte entra aire, explota más grande, sale humo y salpica el aceite |
+| 4 | Más objetos | De 41 a 61: 8 herramientas, 9 repuestos y 3 camiones nuevos |
+| 5 | Nivel 4 con 5 que van y 5 que no; sexta pieza sólo en el último nivel | ARM-08. La sexta es la tapa de válvulas en Motor en corte, el rodillo guía en Distribución y la carcasa en Embrague, en lugar del rulemán piloto |
 
 ## 11. Fuera de alcance
 

@@ -1,5 +1,6 @@
 import { ajena, type DibujoArmado } from '../armado/dibujo'
 import { anillo, bulon, engranaje } from '../armado/metal'
+import { avanzar, girar, hamacar, vibrar } from '../../catalogo/movimiento'
 
 /** Ruedas por las que pasa la correa, en orden: x, y, radio y de qué lado la toca (1 por dentro, -1 por fuera). */
 type Rueda = readonly [x: number, y: number, radio: number, lado: 1 | -1]
@@ -40,7 +41,7 @@ function recorrido(): string {
 }
 
 const correa = (d: string) =>
-  `<path d="${d}" fill="none" stroke="#0f1316" stroke-width="10" stroke-linejoin="round"/><path data-g="dientes" d="${d}" fill="none" stroke="#7d8992" stroke-width="6" stroke-dasharray="3.2 3.8"/><path d="${d}" fill="none" stroke="#2b343a" stroke-width="2"/>`
+  `<path d="${d}" fill="none" stroke="#0f1316" stroke-width="10" stroke-linejoin="round"/><path data-g="dientes" d="${d}" fill="none" stroke="#7d8992" stroke-width="6" stroke-dasharray="3.2 3.8">${avanzar(70)}</path><path d="${d}" fill="none" stroke="#2b343a" stroke-width="2"/>`
 const correaLisa = (d: string) =>
   `<path d="${d}" fill="none" stroke="#0f1316" stroke-width="10" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#56626b" stroke-width="6"/><path d="${d}" fill="none" stroke="#14181b" stroke-width="3.5"/><path d="${d}" fill="none" stroke="#56626b" stroke-width="1"/>`
 const suelta = 'M0-38C20-38 24-24 20-8S12 14 14 26-4 42-12 30-8 10-18-6-20-38 0-38z'
@@ -52,13 +53,13 @@ export const dibujo: DibujoArmado = {
   velocidad: 0.3,
   orden: ['grande', 'bomba', 'chico', 'tensor', 'rodillo', 'correa'],
   piezas: {
-    grande: { caja: [-48, -48, 96, 96], d: engranaje(46,40,{rayos:5,centro:13}) },
-    chico: { caja: [-25, -25, 50, 50], d: engranaje(23,20,{centro:10}) },
-    bomba: { caja: [-25, -25, 50, 50], d: `<circle r="23" fill="url(#m-dis)" stroke="#2b343a" stroke-width="1.2"/><circle r="19" fill="url(#m-agu)" stroke="#39434a"/>${anillo(6,a=>`<path d="M0-5Q9-9 7-18" transform="rotate(${a})" stroke="#2f5f7a" stroke-width="3.5" fill="none"/>`)}<circle r="7" fill="url(#m-bol)" stroke="#2b343a"/>` },
-    tensor: { caja: [-22, -22, 44, 56], d: `<path d="M-6 0L-9 30q0 4 9 4t9-4L6 0z" fill="url(#m-osc)"/>${bulon(0,27,4)}<circle r="18" fill="url(#m-ace)" stroke="#2b343a" stroke-width="1.2"/><circle r="13" fill="url(#m-osc)"/><circle r="9" fill="url(#m-ace)"/>${bulon(0,0,5)}` },
-    rodillo: { caja: [-16, -16, 32, 32], d: `<circle r="12" fill="url(#m-ace)" stroke="#2b343a" stroke-width="1.2"/><circle r="8.5" fill="url(#m-osc)"/>${bulon(0,0,5)}` },
+    grande: { caja: [-48, -48, 96, 96], d: girar(0, 0, engranaje(46,40,{rayos:5,centro:13})) },
+    chico: { caja: [-25, -25, 50, 50], d: girar(0, 0, engranaje(23,20,{centro:10})) },
+    bomba: { caja: [-25, -25, 50, 50], d: girar(0, 0, `<circle r="23" fill="url(#m-dis)" stroke="#2b343a" stroke-width="1.2"/><circle r="19" fill="url(#m-agu)" stroke="#39434a"/>${anillo(6,a=>`<path d="M0-5Q9-9 7-18" transform="rotate(${a})" stroke="#2f5f7a" stroke-width="3.5" fill="none"/>`)}<circle r="7" fill="url(#m-bol)" stroke="#2b343a"/>`, 2) },
+    tensor: { caja: [-22, -22, 44, 56], d: hamacar(0, 27, 14, `<path d="M-6 0L-9 30q0 4 9 4t9-4L6 0z" fill="url(#m-osc)"/>${bulon(0,27,4)}<circle r="18" fill="url(#m-ace)" stroke="#2b343a" stroke-width="1.2"/><circle r="13" fill="url(#m-osc)"/><circle r="9" fill="url(#m-ace)"/>${bulon(0,0,5)}`) },
+    rodillo: { caja: [-16, -16, 32, 32], d: girar(0, 0, `<circle r="12" fill="url(#m-ace)" stroke="#2b343a" stroke-width="1.2"/><circle r="8.5" fill="url(#m-osc)"/>${bulon(0,0,5)}`, 3) },
     correa: { caja: [-28, -45, 56, 88], d: correa(suelta) },
-    lisa: { caja: [-28, -45, 56, 88], d: correaLisa(suelta) },
+    lisa: { caja: [-28, -45, 56, 88], d: vibrar(correaLisa(suelta)) },
     bujia: ajena('bujia'),
     filtro: ajena('filtro'),
     freno: ajena('disco'),

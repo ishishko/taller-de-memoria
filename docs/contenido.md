@@ -57,7 +57,8 @@ Son una guía: la que decide es la verificación.
   orden deducible y sin ser una instrucción de reparación.
 - **Herramienta, repuesto o camión:** el dibujo en `src/catalogo/dibujos.ts`, propio, a color y sobre una
   caja de 100×100, con los metales de `src/juegos/armado/metal.ts` (CAT-02); y el nombre en
-  `src/catalogo/objetos.ts`. Hasta 10 letras; las herramientas, hasta 8. Aparece en los juegos que usan esa categoría.
+  `src/catalogo/objetos.ts`. Lleva su movimiento (CAT-03): se envuelve la parte que se mueve con `girar`, `hamacar`,
+  `correr`, `gota`, `humo` o `chispa`, de `src/catalogo/movimiento.ts`. Hasta 10 letras; las herramientas, hasta 8. Aparece en los juegos que usan esa categoría.
 
 ## Una sección de armado
 
@@ -84,7 +85,7 @@ y el ejemplo ya están: una sección es una carpeta con datos y dibujos.
    ```
 
    Cada nivel dice qué `piezas` se ponen, si hay `silueta` y qué `ajenas` se mezclan. Las que no pide ya están puestas.
-   La escalera es la de ARM-08: 3; 5; 5 más 2 que no van; 5 más 4; 6 más 6. Con más de 6 conviene un nombre de una palabra.
+   La escalera es la de ARM-08: 3; 5; 5 más 2 que no van; 5 más 5; 6 más 6. La sexta pieza, recién en el último. Con más de 6 conviene un nombre de una palabra.
 3. **`dibujos.ts`**, un `DibujoArmado` (`src/juegos/armado/dibujo.ts`): la `caja` del dibujo, `piezas` centradas en 0,0,
    `lugares` donde se sueltan, `donde` para el lector de pantalla, el `fondo` y `pose`, que da la posición de cada pieza
    según los grados. Los metales y bulones están en `src/juegos/armado/metal.ts`. Dibujos propios, sin marcas. Las

@@ -43,13 +43,19 @@ export const seccion = {
       nombre: 'Levas',
       con: 'el árbol de levas',
       mal: 'Así como está, las válvulas no se abren.',
-      va: 'El árbol de levas va arriba de todo y empuja las válvulas.',
+      va: 'El árbol de levas va arriba, sobre las válvulas, y las empuja.',
     },
     carter: {
       nombre: 'Cárter',
       con: 'el cárter',
       mal: 'Así como está, se pierde todo el aceite.',
       va: 'El cárter va abajo de todo y guarda el aceite.',
+    },
+    tapa: {
+      nombre: 'Tapa',
+      con: 'la tapa de válvulas',
+      mal: 'Así como está, salta aceite para todos lados.',
+      va: 'La tapa de válvulas va arriba de todo y cubre las levas.',
     },
     filtro: {
       nombre: 'Filtro',
@@ -88,17 +94,17 @@ export const seccion = {
       va: 'Va afuera, en el frente del motor. Dejala a un costado.',
     },
   },
-  orden: ['biela', 'piston', 'ciguenal', 'bujia', 'admision', 'escape', 'levas', 'carter'],
+  orden: ['biela', 'piston', 'ciguenal', 'bujia', 'admision', 'escape', 'levas', 'carter', 'tapa'],
   punto: false,
   boton: 'Encender',
 } satisfies Seccion
 
 const primeras = ['piston', 'biela', 'ciguenal']
-// Entre el 2 y el 5 se ponen las ocho; las que un nivel no pide ya están puestas.
+// Entre todos los niveles se ponen las nueve; las que un nivel no pide ya están puestas. La tapa, recién en el último.
 const conCarter = [...primeras, 'bujia', 'carter']
 const conValvulas = [...primeras, 'admision', 'escape']
 const conLevas = ['biela', 'ciguenal', 'bujia', 'levas', 'carter']
-const completo = [...conValvulas, 'levas']
+const completo = [...conValvulas, 'tapa']
 const ajenas = ['filtro', 'fusible', 'espiral', 'freno', 'turbo', 'correa']
 
 export const modalidades: readonly Modalidad<ParamsArmado>[] = [
@@ -111,7 +117,7 @@ export const modalidades: readonly Modalidad<ParamsArmado>[] = [
       { id: 'n1', params: { piezas: primeras, silueta: true } },
       { id: 'n2', params: { piezas: conCarter, silueta: true } },
       { id: 'n3', params: { piezas: conValvulas, silueta: false, ajenas: ajenas.slice(0, 2) } },
-      { id: 'n4', params: { piezas: conLevas, silueta: false, ajenas: ajenas.slice(0, 4) } },
+      { id: 'n4', params: { piezas: conLevas, silueta: false, ajenas: ajenas.slice(0, 5) } },
       { id: 'n5', params: { piezas: completo, silueta: false, ajenas } },
     ],
   },

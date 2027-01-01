@@ -4,6 +4,7 @@ import { onBeforeRouteLeave, RouterLink, useRouter } from 'vue-router'
 import Avance from '../componentes/Avance.vue'
 import BarraJuego from '../componentes/BarraJuego.vue'
 import BotonesFinal from '../componentes/BotonesFinal.vue'
+import CierreNivel from '../componentes/CierreNivel.vue'
 import Confirmacion from '../componentes/Confirmacion.vue'
 import Consigna from '../componentes/Consigna.vue'
 import Ejemplo from '../componentes/Ejemplo.vue'
@@ -27,7 +28,7 @@ const store = useDatos()
 
 const juego = props.juego
 const nivel = usePartida(juego, props.modalidad)
-const { posicion, aviso: avisoNivel } = nivel
+const { posicion, cierre } = nivel
 const { sonar, alternar } = useSonido(['tomar', 'poner', 'casi', 'festejo'])
 const hoy = useHoy()
 
@@ -162,12 +163,15 @@ function terminarRonda() {
   nivel.registrar(resultado, ayudas, jugadoMs)
 }
 
-// PRO-02: bajar es siempre una decisión de la persona.
+/** Lo elige la persona al salir: empieza otra partida en el nivel anterior. */
 function bajarNivel() {
   nivel.bajar()
   conErrores.value = 0
-  if (jugando.value) repetir()
-  else seguirDespues()
+  saliendo.value = false
+  nivel.empezar()
+  resultados.value = []
+  estado.value = { ...sesion.repetir(estado.value), jugadas: 0 }
+  prepararRonda()
 }
 
 function seguirDespues() {
@@ -188,6 +192,7 @@ function seguirAhora() {
   // PRO-05: el pedido recién jugado espera a que se termine otro juego.
   const nuevo = ronda.value && juego.recuerdo ? juego.recuerdo(ronda.value) : null
   store.guardarRecuerdo(alTerminar(store.datos.recuerdo, nuevo))
+  nivel.terminar()
   sonar('festejo')
   void enfocar()
 }
@@ -204,6 +209,7 @@ function repetir() {
 }
 
 function otraPartida() {
+  nivel.empezar()
   resultados.value = []
   estado.value = sesion.otraPartida(estado.value)
   prepararRonda()
@@ -288,16 +294,10 @@ const total = computed(() => ({
         <Consigna :texto="correccion.precision === 1 ? '¡Bien hecho!' : 'Casi. Mirá cómo era.'">
           <span>{{ correccion.aciertos }} de {{ correccion.objetivos }}</span>
         </Consigna>
-        <p v-if="avisoNivel === 'subio'" class="aviso" role="status">
-          <strong>Pasás al nivel {{ posicion + 2 }}.</strong>
-        </p>
-        <!-- SES-09, PRO-02: se ofrece ayuda o un nivel menos; seguir igual es el botón de siempre. -->
-        <div v-if="conErrores >= 2 || avisoNivel === 'ofrecer-bajar'" class="aviso ofertas" role="status">
+        <!-- SES-09: se ofrece ayuda; seguir igual es el botón de siempre. -->
+        <div v-if="conErrores >= 2" class="aviso ofertas" role="status">
           <p>¿Te ayudo en la próxima?</p>
           <button class="boton" type="button" @click="seguirConAyuda">Sí, mostrame dónde tocar</button>
-          <button v-if="avisoNivel === 'ofrecer-bajar'" class="boton" type="button" @click="bajarNivel">
-            Bajar al nivel {{ posicion }}
-          </button>
         </div>
         <component :is="juego.vista" :ronda="ronda" :respuesta="respuesta" :paso="null" :pista="false" />
       </template>
@@ -307,6 +307,7 @@ const total = computed(() => ({
         <div class="resumen">
           <h2>¡Terminaste las {{ estado.total }} rondas!</h2>
           <p>{{ total.aciertos }} de {{ total.objetivos }} respuestas bien.</p>
+          <CierreNivel v-if="cierre" :cierre="cierre" :posicion="posicion" :total="nivel.total" />
           <RouterLink v-if="hoy.hayRecuerdo.value" class="boton" to="/recuerdo">¿Te acordás del pedido?</RouterLink>
         </div>
         <Papelitos />
@@ -334,7 +335,7 @@ const total = computed(() => ({
       <button v-else-if="estado.etapa === 'revisar'" class="boton principal" type="button" data-principal @click="seguirDespues">
         Siguiente
       </button>
-      <BotonesFinal v-else @otra="otraPartida">Jugar otra vez</BotonesFinal>
+      <BotonesFinal v-else @otra="otraPartida" />
     </footer>
 
     <Ejemplo v-if="conEjemplo" :juego="juego" @cerrar="cerrarEjemplo" />

@@ -31,13 +31,13 @@ export const seccion = {
       nombre: 'Horquilla',
       con: 'la horquilla',
       mal: 'Así como está, el pedal no mueve nada.',
-      va: 'La horquilla va al lado de la caja y empuja la crapodina.',
+      va: 'La horquilla va al final y empuja la crapodina.',
     },
-    piloto: {
-      nombre: 'Rulemán',
-      con: 'el rulemán piloto',
-      mal: 'Así como está, la punta del eje queda sin apoyo y vibra.',
-      va: 'El rulemán piloto va entre el motor y el volante.',
+    carcasa: {
+      nombre: 'Carcasa',
+      con: 'la carcasa',
+      mal: 'Así como está, el embrague queda sin protección.',
+      va: 'La carcasa va contra la caja y cubre todo el embrague.',
     },
     bujia: {
       nombre: 'Bujía',
@@ -76,14 +76,15 @@ export const seccion = {
       va: 'Va en el frente del motor. Dejala a un costado.',
     },
   },
-  orden: ['volante', 'disco', 'plato', 'crapodina', 'horquilla', 'piloto'],
+  orden: ['volante', 'disco', 'plato', 'crapodina', 'horquilla', 'carcasa'],
   punto: true,
   boton: 'Montar',
 } satisfies Seccion
 
 const primeras = ['volante', 'disco', 'plato']
 const varias = [...primeras, 'crapodina', 'horquilla']
-const completo = [...varias, 'piloto']
+// La sexta pieza se pide recién en el último nivel.
+const completo = [...varias, 'carcasa']
 const ajenas = ['bujia', 'espiral', 'freno', 'filtro', 'piston', 'correa']
 
 export const modalidades: readonly Modalidad<ParamsArmado>[] = [
@@ -96,7 +97,7 @@ export const modalidades: readonly Modalidad<ParamsArmado>[] = [
       { id: 'n1', params: { piezas: primeras, silueta: true } },
       { id: 'n2', params: { piezas: varias, silueta: true } },
       { id: 'n3', params: { piezas: varias, silueta: false, ajenas: ajenas.slice(0, 2) } },
-      { id: 'n4', params: { piezas: varias, silueta: false, ajenas: ajenas.slice(0, 4) } },
+      { id: 'n4', params: { piezas: varias, silueta: false, ajenas: ajenas.slice(0, 5) } },
       { id: 'n5', params: { piezas: completo, silueta: false, ajenas } },
     ],
   },

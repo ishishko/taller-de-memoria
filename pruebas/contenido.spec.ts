@@ -1,3 +1,4 @@
+import { objetos } from '../src/catalogo/objetos'
 import { expect, test } from '@playwright/test'
 import { abrirNivel, cortados, deArmado, FINAL, niveles, sobrante } from './apoyo'
 import { jugarRonda } from './jugadores'
@@ -29,3 +30,16 @@ for (const nivel of niveles) {
     expect([...new Set(problemas)]).toEqual([])
   })
 }
+
+// Las rondas son al azar: sin esto, un nombre ancho falla sólo cuando sale sorteado.
+test('CAT-01: todos los nombres del catálogo entran en el casillero más chico', async ({ page }) => {
+  await page.goto('/')
+  const anchos = await page.evaluate(async (nombres) => {
+    const letra = `700 100px ${getComputedStyle(document.body).fontFamily}`
+    await document.fonts.load(letra)
+    const lienzo = document.createElement('canvas').getContext('2d')!
+    lienzo.font = letra
+    return nombres.map((nombre) => ({ nombre, ancho: lienzo.measureText(nombre).width / 100 }))
+  }, objetos.map((o) => o.nombre))
+  expect(anchos.filter(({ ancho }) => ancho > 4.8)).toEqual([])
+})

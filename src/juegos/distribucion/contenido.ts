@@ -83,6 +83,7 @@ export const seccion = {
 
 const primeras = ['grande', 'chico', 'correa']
 const varias = [...primeras, 'tensor', 'bomba']
+// La sexta pieza se pide recién en el último nivel.
 const completo = [...varias, 'rodillo']
 const ajenas = ['lisa', 'bujia', 'filtro', 'freno', 'espiral', 'caja']
 
@@ -96,7 +97,7 @@ export const modalidades: readonly Modalidad<ParamsArmado>[] = [
       { id: 'n1', params: { piezas: primeras, silueta: true } },
       { id: 'n2', params: { piezas: varias, silueta: true } },
       { id: 'n3', params: { piezas: varias, silueta: false, ajenas: ajenas.slice(0, 2) } },
-      { id: 'n4', params: { piezas: varias, silueta: false, ajenas: ajenas.slice(0, 4) } },
+      { id: 'n4', params: { piezas: varias, silueta: false, ajenas: ajenas.slice(0, 5) } },
       { id: 'n5', params: { piezas: completo, silueta: false, ajenas } },
     ],
   },

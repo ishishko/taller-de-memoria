@@ -30,31 +30,43 @@ async function rondaMal(page: Page) {
   }
 }
 
-test('PRO-01: dos rondas bien suben de nivel y la siguiente ya es del nuevo', async ({ page }) => {
-  await conDatos(page, { progreso: progreso('n1') })
-  await page.goto('/jugar/banco/clasico')
-  for (let i = 0; i < 2; i++) {
-    await clic(page)(principal)
+test('PRO-01: con tres partidas buenas sube, y se ve cuántas faltan', async ({ page }) => {
+  await conDatos(page, { progreso: progreso('n1', { bien: 1 }) })
+  await partida(page, 'banco')
+  await expect(page.getByText('Te falta una partida bien para el nivel 2.')).toBeVisible()
+  await page.getByRole('button', { name: 'Seguir jugando' }).click()
+  await expect(page.locator('.partida')).toContainText('Nivel 1')
+  for (let i = 0; i < 3; i++) {
     await jugarRonda(page, 'banco', clic(page))
+    await clic(page)(principal)
   }
-  await expect(page.getByText('Pasás al nivel 2')).toBeVisible()
-  await clic(page)(principal)
+  await expect(page.getByText('¡Pasás al nivel 2!')).toBeVisible()
+  await page.getByRole('button', { name: 'Seguir jugando' }).click()
   await expect(page.locator('.partida')).toContainText('Nivel 2')
-  await expect(page.getByRole('img', { name: 'Ronda 3 de 3' })).toBeVisible()
   expect((await leerDatos(page)).progreso['banco/clasico'].nivel).toBe('n2')
 })
 
-test('PRO-02: dos rondas mal ofrecen bajar, y baja sólo si se acepta', async ({ page }) => {
+test('PRO-02: bajo el 60 % repasa el nivel anterior y a las tres partidas vuelve', async ({ page }) => {
   await conDatos(page, { progreso: progreso('n3') })
   await page.goto('/jugar/banco/clasico')
-  for (let i = 0; i < 2; i++) {
+  for (let i = 0; i < 3; i++) {
     await clic(page)(principal)
     await rondaMal(page)
   }
-  expect((await leerDatos(page)).progreso['banco/clasico'].nivel).toBe('n3')
-  await page.getByRole('button', { name: 'Bajar al nivel 2' }).click()
+  await clic(page)(principal)
+  await expect(page.getByText('Ahora 3 partidas en el nivel 2 y volvés al 3.')).toBeVisible()
+  expect((await leerDatos(page)).progreso['banco/clasico']).toMatchObject({ nivel: 'n2', repaso: 3 })
+  await page.getByRole('button', { name: 'Seguir jugando' }).click()
   await expect(page.locator('.partida')).toContainText('Nivel 2')
-  await expect(page.getByRole('img', { name: 'Ronda 3 de 3' })).toBeVisible()
+  for (const dice of ['Te faltan 2 partidas para volver al nivel 3.', 'Te falta una partida para volver al nivel 3.', '¡Volvés al nivel 3!']) {
+    for (let i = 0; i < 3; i++) {
+      await jugarRonda(page, 'banco', clic(page))
+      await clic(page)(principal)
+    }
+    await expect(page.getByText(dice)).toBeVisible()
+    await page.getByRole('button', { name: 'Seguir jugando' }).click()
+  }
+  await expect(page.locator('.partida')).toContainText('Nivel 3')
 })
 
 test('PRO-02: al tocar Volver siempre se puede bajar de nivel', async ({ page }) => {
@@ -149,10 +161,13 @@ test('CON-01: una modalidad nueva se elige, se juega y tiene progreso e historia
   await page.getByRole('radio', { name: /Ojo fino/ }).check()
   await page.getByRole('link', { name: 'Jugar' }).click()
   await clic(page)(principal)
-  await jugarRonda(page, 'control', clic(page))
-  await expect(page.getByRole('heading', { name: '¡Bien hecho!' })).toBeVisible()
+  for (let i = 0; i < 3; i++) {
+    await jugarRonda(page, 'control', clic(page))
+    await expect(page.getByRole('heading', { name: '¡Bien hecho!' })).toBeVisible()
+    await clic(page)(principal)
+  }
   const { progreso: guardado } = await leerDatos(page)
   expect(Object.keys(guardado)).toEqual(['control/ojo-fino'])
   await page.goto('/historial')
-  await expect(page.getByText('Ojo fino, nivel 1')).toBeVisible()
+  await expect(page.getByText('Ojo fino, nivel 1').first()).toBeVisible()
 })

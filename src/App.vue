@@ -1,13 +1,18 @@
 <script setup lang="ts">
 import { useRegisterSW } from 'virtual:pwa-register/vue'
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, onMounted } from 'vue'
 import { RouterView, useRoute } from 'vue-router'
+import { darVida } from './componentes/vida'
 import { degradados } from './juegos/armado/metal'
 
 const ruta = useRoute()
 const { needRefresh, updateServiceWorker } = useRegisterSW()
 // INF-06: una actualización nunca aparece ni recarga en medio de una partida.
 const ofrecerActualizar = computed(() => needRefresh.value && !ruta.meta.partida)
+
+let apagar = () => {}
+onMounted(() => (apagar = darVida()))
+onBeforeUnmount(() => apagar())
 </script>
 
 <template>

@@ -251,7 +251,7 @@ test('SES-09: tras dos rondas con errores se ofrece ayuda, y sólo se da si se a
   await jugarRonda(page, 'banco', (s) => page.locator(s).click())
   expect((await leerDatos(page)).rondas.map((r: { ayudas: number }) => r.ayudas)).toEqual([0, 0, 1])
   await page.locator(principal).click()
-  await page.getByRole('button', { name: 'Jugar otra vez' }).click()
+  await page.getByRole('button', { name: 'Seguir jugando' }).click()
   await expect(page.locator('[data-paso]')).toBeVisible()
   await expect(page.locator('[data-guia]')).toHaveCount(0)
 })

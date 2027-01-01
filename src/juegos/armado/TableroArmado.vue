@@ -171,7 +171,7 @@ function mover(sentido: 1 | -1) {
             @pointerdown="tomar($event, pieza)"
             @click="elegir(pieza)"
           >
-            <svg :viewBox="dibujo.piezas[pieza]!.caja.join(' ')" aria-hidden="true" v-html="dibujo.piezas[pieza]!.d" />
+            <svg data-vivo :viewBox="dibujo.piezas[pieza]!.caja.join(' ')" aria-hidden="true" v-html="dibujo.piezas[pieza]!.d" />
             <span>{{ seccion.piezas[pieza]!.nombre }}</span>
           </button>
         </li>

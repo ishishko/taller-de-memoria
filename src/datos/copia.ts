@@ -69,7 +69,12 @@ const registro: Validador<RegistroRonda> = (v) => {
   return duracionMs === undefined ? ronda(v) : { ...ronda(v), duracionMs: numero(duracionMs) }
 }
 
-const progreso = objeto<Progreso>({ nivel: texto, fijo: booleano, bien: cantidad, mal: cantidad })
+const nivel = objeto<Omit<Progreso, 'repaso'>>({ nivel: texto, fijo: booleano, bien: cantidad, mal: cantidad })
+// DAT-06: el repaso es opcional: los datos de antes no lo tienen.
+const progreso: Validador<Progreso> = (v) => {
+  const { repaso } = campos(v)
+  return repaso === undefined ? nivel(v) : { ...nivel(v), repaso: cantidad(repaso) }
+}
 const ajustes = objeto<Ajustes>({ sonido: booleano, limiteObservar: limite })
 const recuerdo = objeto<RecuerdoPendiente>({ objetivos: lista(texto), vistos: lista(texto), listo: booleano })
 

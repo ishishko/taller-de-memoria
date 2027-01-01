@@ -30,8 +30,8 @@ ejemplo de cada juego. El sonido viene prendido sólo para quien no tenía datos
 
 | Qué | Resultado |
 |---|---|
-| Trazabilidad (`check-spec`) | 71 reglas, 0 errores |
-| Motores, datos y contenido (Vitest) | 967 de 967 |
+| Trazabilidad (`check-spec`) | 72 reglas, 0 errores |
+| Motores, datos y contenido (Vitest) | 1.079 de 1.079 |
 | `verificar:contenido` | 65 niveles; 1.000 rondas por nivel, y 1.000 armados con errores en cada uno de los 15 nuevos |
 | Navegador, en Chrome | 337 bien; 119 no aplican en escritorio |
 | Niveles de armado jugados en 360×560 | 15 por arrastre, 15 por toque y 15 por teclado |
@@ -53,7 +53,11 @@ ejemplo de cada juego. El sonido viene prendido sólo para quien no tenía datos
 - **F6 · Guía y cierre.** La guía marca un elemento por vez en la pantalla, sin que cada tablero sepa de ella. Lo hecho con
   ayuda se guarda como tal y no sube de nivel.
 - **Devolución 1.** La dificultad de los tres juegos de armado sube más rápido: 3 piezas; 5; 5 sin silueta y 2 que no van;
-  5 y 4; 6 y 6 (ARM-08).
+  5 y 5; 6 y 6, con la sexta pieza recién en el último (ARM-08).
+- **Devolución 2.** El nivel sube solo con tres partidas buenas, y bajo el 60 % repasa tres en el anterior y vuelve (PRO-01,
+  PRO-02). «Seguir jugando» es el botón principal del final.
+- **Devoluciones 3 a 5.** 61 objetos, 20 más, y cada uno con su movimiento (CAT-03). Motor en corte muestra aire, explosión,
+  humo y aceite al arrancar.
 
 ### Estado de cierre
 
@@ -66,7 +70,7 @@ Falta lo que depende de la persona: P01 y P04 a P07 en [pendientes](00_pendiente
 
 1. En la portada, tocar Jugar. Una mano muestra cómo se hace. Tocar Empezar.
 2. Jugar la práctica tocando lo marcado con borde amarillo. No lleva puntaje ni se guarda.
-3. Jugar las tres rondas. El camión avanza en cada una y al final hay festejo y «Siguiente juego».
+3. Jugar las tres rondas. El camión avanza en cada una y al final hay festejo y «Seguir jugando», con lo que falta para subir.
 4. Responder mal dos rondas seguidas. Muestra cómo era y ofrece «Sí, mostrame dónde tocar».
 5. Tocar Volver en medio de una ronda. Pregunta antes de salir y permite seguir, empezar otra ronda o bajar de nivel.
 6. En Elegir un juego, abrir Motor en corte y tocar Jugar.

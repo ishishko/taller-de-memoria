@@ -48,7 +48,7 @@ La primera vez que se abre un juego, lo que hay que tocar se marca de a una cosa
 - Pruebas: pruebas/partida.spec.ts, pruebas/contenido/contenido.test.ts
 
 ### SES-09 · La ayuda se ofrece
-Tras dos rondas seguidas con errores se ofrece una ronda guiada. En los de armado, cuando se repite el mismo error, se ofrece mostrar dónde va. Nunca se da sola, y lo hecho con ayuda no sube de nivel.
+Tras dos rondas seguidas con errores se ofrece una ronda guiada. En los de armado, cuando se repite el mismo error, se ofrece mostrar dónde va. Nunca se da sola, y lo hecho con ayuda no suma para subir de nivel.
 - Código: src/pantallas/RondasJuego.vue, src/pantallas/ArmadoJuego.vue
 - Pruebas: pruebas/partida.spec.ts, pruebas/armado.spec.ts
 - Motivo: que se pueda seguir jugando sin que nadie tenga que explicar.
