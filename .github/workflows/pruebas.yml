@@ -19,6 +19,7 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - run: npm ci
+      - run: node scripts/check-spec.mjs
       - run: npm run build
       - run: npx playwright install --with-deps chromium webkit
       - run: npm run prueba:web

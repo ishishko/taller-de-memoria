@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vite'
 
-// La vista previa local usa las mismas cabeceras que Cloudflare Pages,
+// INF-01: la vista previa local usa las mismas cabeceras que Cloudflare Pages,
 // así las pruebas detectan si la CSP bloquea algo.
 function leerCabeceras(): Record<string, string> {
   const lineas = readFileSync(new URL('./public/_headers', import.meta.url), 'utf8').split('\n')

@@ -1,7 +1,7 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-test('Inicio carga con la CSP, sin errores ni pedidos a otros dominios', async ({ page, baseURL }) => {
+test('INF-01, INF-02: Inicio carga con la CSP, sin errores ni pedidos a otros dominios', async ({ page, baseURL }) => {
   const errores: string[] = []
   const ajenos: string[] = []
   page.on('console', (mensaje) => {
@@ -21,7 +21,7 @@ test('Inicio carga con la CSP, sin errores ni pedidos a otros dominios', async (
   expect(ajenos).toEqual([])
 })
 
-test('Inicio usa texto de 20 px y no se desplaza de costado', async ({ page }) => {
+test('PRU-02: Inicio usa texto de 20 px y no se desplaza de costado', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   const medidas = await page.evaluate(() => ({
@@ -31,14 +31,14 @@ test('Inicio usa texto de 20 px y no se desplaza de costado', async ({ page }) =
   expect(medidas).toEqual({ letra: '20px', sobraAncho: 0 })
 })
 
-test('Inicio no tiene errores de accesibilidad', async ({ page }) => {
+test('PRU-02: Inicio no tiene errores de accesibilidad', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   const { violations } = await new AxeBuilder({ page }).analyze()
   expect(violations).toEqual([])
 })
 
-test('Una dirección desconocida lleva a Inicio', async ({ page }) => {
+test('INF-04: una dirección desconocida lleva a Inicio', async ({ page }) => {
   await page.goto('/no-existe')
   await expect(page).toHaveURL('/')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
