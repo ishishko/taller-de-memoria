@@ -36,7 +36,7 @@ function mover(i: number, hacia: number) {
         >
           ▼
         </button>
-        <button type="button" :aria-label="`Quitar ${tarea}`" @click="quitar(tarea)">✕</button>
+        <button type="button" :data-opcion="`Quitar ${tarea}`" :aria-label="`Quitar ${tarea}`" @click="quitar(tarea)">✕</button>
       </li>
     </ol>
     <ul v-if="respuesta.length < ronda.opciones.length" class="lista" aria-label="Tareas para ordenar">
@@ -48,7 +48,7 @@ function mover(i: number, hacia: number) {
 
   <ol v-else class="lista">
     <li v-for="(tarea, i) in ronda.orden" :key="tarea" class="revisada" :class="respuesta[i] === tarea ? 'bien' : 'casi'">
-      <span><strong>{{ respuesta[i] === tarea ? '✓' : '✗' }} {{ i + 1 }}.</strong> {{ tarea }}</span>
+      <span><strong>{{ respuesta[i] === tarea ? '✓' : '○' }} {{ i + 1 }}.</strong> {{ tarea }}</span>
       <span v-if="respuesta[i] !== tarea">Pusiste: {{ respuesta[i] ?? 'nada' }}</span>
     </li>
   </ol>

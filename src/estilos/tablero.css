@@ -5,6 +5,7 @@
   display: grid;
   grid-template-columns: repeat(var(--columnas), minmax(0, var(--casillero, 104px)));
   gap: var(--separacion);
+  justify-content: center;
   margin: 0;
   padding: 0;
   list-style: none;

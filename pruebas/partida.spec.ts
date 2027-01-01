@@ -1,6 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
-import { conDatos, deRondas, leerDatos, niveles } from './apoyo'
+import { conDatos, deArmado, deRondas, FINAL, juegos, leerDatos, niveles } from './apoyo'
 import { jugarRonda, porTeclado, porToque } from './jugadores'
 
 const principal = '[data-principal]:enabled'
@@ -20,12 +20,12 @@ for (const juego of deRondas) {
     expect((await leerDatos(page)).rondas).toHaveLength(0)
     for (let ronda = 1; ronda <= 3; ronda++) {
       await tocar(principal)
-      await expect(page.getByText(`Ronda ${ronda} de 3`)).toBeVisible()
+      await expect(page.getByRole('img', { name: `Ronda ${ronda} de 3` })).toBeVisible()
       await jugarRonda(page, juego, tocar)
-      await expect(page.getByRole('heading', { name: 'Bien hecho' })).toBeVisible()
+      await expect(page.getByRole('heading', { name: '¡Bien hecho!' })).toBeVisible()
     }
     await tocar(principal)
-    await expect(page.getByRole('heading', { name: 'Terminaste las 3 rondas' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: '¡Terminaste las 3 rondas!' })).toBeVisible()
     const { rondas, practicados } = await leerDatos(page)
     expect(rondas.map((r: { precision: number }) => r.precision)).toEqual([1, 1, 1])
     expect(practicados).toEqual([juego])
@@ -37,12 +37,12 @@ for (const juego of deRondas) {
     const tocar = porTeclado(page)
     for (let ronda = 1; ronda <= 3; ronda++) {
       await tocar(principal)
-      await expect(page.getByText(`Ronda ${ronda} de 3`)).toBeVisible()
+      await expect(page.getByRole('img', { name: `Ronda ${ronda} de 3` })).toBeVisible()
       await jugarRonda(page, juego, tocar)
-      await expect(page.getByRole('heading', { name: 'Bien hecho' })).toBeVisible()
+      await expect(page.getByRole('heading', { name: '¡Bien hecho!' })).toBeVisible()
     }
     await tocar(principal)
-    await expect(page.getByRole('heading', { name: 'Terminaste las 3 rondas' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: '¡Terminaste las 3 rondas!' })).toBeVisible()
   })
 
   test(`SES-01, PRU-02: ${juego} no tiene errores de accesibilidad en ningún paso`, async ({ page }) => {
@@ -82,10 +82,10 @@ test('SES-05: Atrás pausa, pregunta y no pierde la partida', async ({ page }) =
   const antes = await page.locator('[data-tablero]').innerText()
 
   await page.goBack()
-  const dialogo = page.getByRole('dialog', { name: '¿Salir del ejercicio?' })
+  const dialogo = page.getByRole('dialog', { name: '¿Salir del juego?' })
   await expect(dialogo).toBeVisible()
   await expect(page.locator('[data-tablero]')).toHaveCount(0)
-  await dialogo.getByRole('button', { name: 'Cancelar' }).click()
+  await dialogo.getByRole('button', { name: 'Seguir jugando' }).click()
   expect(await page.locator('[data-tablero]').innerText()).toBe(antes)
 
   await page.goBack()
@@ -96,7 +96,7 @@ test('SES-05: Atrás pausa, pregunta y no pierde la partida', async ({ page }) =
 test('SES-05: entrando directo a un juego, Atrás lleva a Inicio', async ({ page }) => {
   await conDatos(page, {})
   await page.goto(banco)
-  await expect(page.getByRole('heading', { name: 'Cómo se juega' })).toBeVisible()
+  await expect(page.locator('dialog.ejemplo')).toBeVisible()
   await page.goBack()
   await expect(page.getByRole('heading', { name: 'Taller de Memoria' })).toBeVisible()
 })
@@ -120,10 +120,18 @@ test('SES-06: con límite el paso avanza solo y la pausa detiene la cuenta', asy
   await conDatos(page, { ajustes: { sonido: false, limiteObservar: 10 } })
   await page.goto(banco)
   await page.locator(principal).click()
-  await page.clock.runFor(5_000)
-  await page.getByRole('button', { name: 'Pausa' }).click()
+  await page.clock.runFor(3_000)
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { value: true, configurable: true })
+    document.dispatchEvent(new Event('visibilitychange'))
+  })
   await page.clock.runFor(30_000)
   await page.getByRole('button', { name: 'Seguir' }).click()
+  // La ayuda abierta también la detiene.
+  await page.clock.runFor(2_000)
+  await page.getByRole('button', { name: 'Ayuda' }).click()
+  await page.clock.runFor(30_000)
+  await page.getByRole('button', { name: 'Empezar' }).click()
   await expect(page.locator('[data-paso]')).toHaveAttribute('data-paso', 'observar')
   await page.clock.runFor(5_500)
   await expect(page.locator('[data-paso]')).toHaveAttribute('data-paso', 'responder')
@@ -145,7 +153,7 @@ test('SES-02: volver a mirar regresa a la misma pregunta y queda registrado', as
     await page.locator(`[data-opcion="${casillero}"]`).click()
     await page.locator(principal).click()
   }
-  await expect(page.getByRole('heading', { name: /Bien hecho|Revisemos las respuestas/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /Bien hecho|Casi/ })).toBeVisible()
   expect((await leerDatos(page)).rondas[0].ayudas).toBe(1)
 })
 
@@ -171,7 +179,7 @@ test('DAT-02: si el navegador no deja guardar, avisa y se juega igual', async ({
   await expect(page.getByRole('status')).toContainText('Podés jugar igual')
   await page.locator(principal).click()
   await jugarRonda(page, 'banco', (s) => page.locator(s).click())
-  await expect(page.getByRole('heading', { name: 'Bien hecho' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '¡Bien hecho!' })).toBeVisible()
 })
 
 test('CTR-02, SES-02: la pista de Control dice cuántas hay y se registra como ayuda', async ({ page }) => {
@@ -194,4 +202,56 @@ test('ENG-03: la pista de Engranajes muestra el segundo sólo en ese caso', asyn
   await page.locator('[data-opcion="derecha"]').click()
   await page.locator(principal).click()
   await expect(page.getByText(/Pista: el segundo gira a la/)).toHaveCount(0)
+})
+
+for (const juego of juegos)
+  test(`SES-08: la práctica de ${juego} se resuelve tocando sólo lo marcado`, async ({ page }) => {
+    await conDatos(page, { practicados: [] })
+    await page.goto(`/jugar/${juego}/clasico`)
+    await page.locator(principal).click()
+    await expect(page.getByText('Tocá lo marcado.')).toBeVisible()
+    const marca = page.locator('[data-guia]')
+    for (let i = 0; i < 40 && (await page.locator('[data-paso]').count()); i++) {
+      await expect(marca).toHaveCount(1)
+      await expect(marca).toHaveAccessibleDescription('Tocá acá')
+      const antes = await page.locator('.partida').innerHTML()
+      await marca.click()
+      await expect.poll(() => page.locator('.partida').innerHTML()).not.toBe(antes)
+      await page.waitForTimeout(50)
+    }
+    await expect(page.getByRole('heading', { name: FINAL })).toBeVisible()
+    await expect(marca).toHaveCount(0)
+    const { rondas, practicados } = await leerDatos(page)
+    expect(practicados).toEqual([juego])
+    // En los de armado queda guardado como hecho con ayuda; en los de rondas la práctica no se guarda.
+    if (deArmado.includes(juego)) expect(rondas[0]).toMatchObject({ ayudas: 1, precision: 1 })
+    else expect(rondas).toEqual([])
+  })
+
+test('SES-09: tras dos rondas con errores se ofrece ayuda, y sólo se da si se acepta', async ({ page }) => {
+  await conDatos(page, { progreso: { 'banco/clasico': { nivel: 'n1', fijo: true, bien: 0, mal: 0 } } })
+  await page.goto(banco)
+  const ayuda = page.getByRole('button', { name: 'Sí, mostrame dónde tocar' })
+  for (let ronda = 1; ronda <= 2; ronda++) {
+    await expect(ayuda).toHaveCount(0)
+    await page.locator(principal).click()
+    const vacios = await page.locator('[data-tablero] > li').evaluateAll((l) =>
+      l.flatMap((li, i) => (li.textContent?.includes('vacío') ? [i] : [])),
+    )
+    await page.locator(principal).click()
+    await expect(page.locator('[data-guia]')).toHaveCount(0)
+    for (const i of [0, 1]) {
+      await page.locator(`[data-opcion="${vacios[i]}"]`).click()
+      await page.locator(principal).click()
+    }
+    await expect(page.getByRole('heading', { name: 'Casi. Mirá cómo era.' })).toBeVisible()
+  }
+  await ayuda.click()
+  await expect(page.locator('[data-guia]')).toHaveCount(1)
+  await jugarRonda(page, 'banco', (s) => page.locator(s).click())
+  expect((await leerDatos(page)).rondas.map((r: { ayudas: number }) => r.ayudas)).toEqual([0, 0, 1])
+  await page.locator(principal).click()
+  await page.getByRole('button', { name: 'Jugar otra vez' }).click()
+  await expect(page.locator('[data-paso]')).toBeVisible()
+  await expect(page.locator('[data-guia]')).toHaveCount(0)
 })

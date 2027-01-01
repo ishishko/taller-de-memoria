@@ -5,6 +5,7 @@ import { prepararInstalacion } from './instalacion'
 import { rutas } from './rutas'
 import './estilos/base.css'
 import './estilos/tablero.css'
+import './estilos/partida.css'
 
 prepararInstalacion()
 const app = createApp(App).use(createPinia()).use(rutas)

@@ -6,7 +6,7 @@ prefijo: SES
 # Sesión de juego
 
 ### SES-01 · Etapas
-Una partida tiene explicación, tres rondas y resumen. Cada ronda recorre sus pasos de observar y responder, y termina en la revisión. La práctica, sólo la primera vez, es una ronda del primer nivel: no cuenta entre las tres ni se guarda. En los juegos de armado la partida es un solo armado, que se reintenta hasta que arranca.
+Una partida tiene ejemplo, tres rondas y final. Cada ronda recorre sus pasos de observar y responder, y termina en la revisión. La práctica, sólo la primera vez, es una ronda guiada del primer nivel: no cuenta entre las tres ni se guarda. En los juegos de armado la partida es un solo armado, que se reintenta hasta que arranca.
 - Código: src/sesion/maquina.ts
 - Pruebas: src/sesion/maquina.test.ts
 
@@ -16,7 +16,7 @@ Una partida tiene explicación, tres rondas y resumen. Cada ronda recorre sus pa
 - Pruebas: src/sesion/maquina.test.ts
 
 ### SES-03 · Pausa
-Pausar oculta el contenido del juego. Se pausa sola al cambiar de aplicación o bloquear el teléfono. Sólo se pausa mientras se juega una ronda. En los de armado no hay nada que ocultar ni cuenta que frenar: se corta el sonido y deja de contar la duración.
+Pausar oculta el contenido del juego. Se pausa sola al cambiar de aplicación o bloquear el teléfono. Con la ayuda abierta también se frena la cuenta. Sólo se pausa mientras se juega una ronda. En los de armado no hay nada que ocultar ni cuenta que frenar: se corta el sonido y deja de contar la duración.
 - Código: src/sesion/maquina.ts, src/pantallas/RondasJuego.vue
 - Pruebas: src/sesion/maquina.test.ts, pruebas/partida.spec.ts
 
@@ -27,7 +27,7 @@ Repetir descarta la ronda en curso sin guardarla y genera otra del mismo nivel.
 - Motivo: volver a ver el mismo tablero sería una ayuda sin registrar.
 
 ### SES-05 · Atrás no pierde la partida
-Con una ronda en curso, Atrás pausa y pregunta antes de salir. Si la persona sigue, la ronda está como la dejó. En los de armado pregunta sólo si ya hay piezas puestas.
+Con una ronda en curso, Atrás pausa y pregunta antes de salir. Ahí también se puede empezar otra ronda o bajar de nivel. Si la persona sigue, la ronda está como la dejó. En los de armado pregunta sólo si ya hay piezas puestas.
 - Código: src/pantallas/RondasJuego.vue, src/pantallas/ArmadoJuego.vue
 - Pruebas: pruebas/partida.spec.ts, pruebas/armado.spec.ts
 
@@ -37,7 +37,18 @@ Se observa sin límite hasta tocar el botón. Con un límite elegido en Ajustes,
 - Pruebas: pruebas/partida.spec.ts
 
 ### SES-07 · Ejemplo animado
-Antes de jugar, una mano resuelve una ronda fija en el mismo tablero del juego, con «Empezar», «Ver otra vez» y «No mostrar más hoy». Ayuda lo abre cuando se quiera. Con «reducir movimiento» en el teléfono, se leen los pasos sin animar. Por ahora lo tienen los juegos de armado.
-- Código: src/componentes/Ejemplo.vue, src/juegos/armado/ejemplo.ts
-- Pruebas: pruebas/armado.spec.ts
+Antes de jugar, una mano resuelve una ronda fija en el mismo tablero del juego, con «Empezar», «Ver otra vez» y «No mostrar más hoy». Ayuda lo abre cuando se quiera. Con «reducir movimiento» en el teléfono, se leen los pasos sin animar.
+- Código: src/componentes/Ejemplo.vue, src/juegos/ejemplo.ts, src/juegos/armado/ejemplo.ts
+- Pruebas: pruebas/armado.spec.ts, pruebas/contenido/contenido.test.ts
 - Motivo: ver cómo se hace se entiende sin ayuda; leer instrucciones, no siempre.
+
+### SES-08 · Práctica guiada
+La primera vez que se abre un juego, lo que hay que tocar se marca de a una cosa por vez, también para el lector de pantalla. Si se toca otra cosa no pasa nada: la guía señala cómo corregirlo. En los de armado la primera vez guiada se guarda como hecha con ayuda.
+- Código: src/sesion/guia.ts, src/juegos/contratos.ts, src/pantallas/RondasJuego.vue, src/pantallas/ArmadoJuego.vue
+- Pruebas: pruebas/partida.spec.ts, pruebas/contenido/contenido.test.ts
+
+### SES-09 · La ayuda se ofrece
+Tras dos rondas seguidas con errores se ofrece una ronda guiada. En los de armado, cuando se repite el mismo error, se ofrece mostrar dónde va. Nunca se da sola, y lo hecho con ayuda no sube de nivel.
+- Código: src/pantallas/RondasJuego.vue, src/pantallas/ArmadoJuego.vue
+- Pruebas: pruebas/partida.spec.ts, pruebas/armado.spec.ts
+- Motivo: que se pueda seguir jugando sin que nadie tenga que explicar.

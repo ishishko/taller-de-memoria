@@ -30,7 +30,8 @@ describe('contenido', () => {
       [
         !juego.modalidades.length && 'sin modalidades',
         juego.modalidades.some((m) => !m.niveles.length) && 'con una modalidad sin niveles',
-        !juego.explicacion.length && 'sin explicación',
+        !juego.ejemplo.pasos.length && 'sin ejemplo',
+        !juego.armado && !juego.guia && 'sin guía',
         !juego.descripcion.trim() && 'sin descripción',
         !juego.vista && 'sin vista',
       ]
@@ -38,6 +39,15 @@ describe('contenido', () => {
         .map((problema) => `${juego.id}: ${problema}`),
     )
     expect(problemas).toEqual([])
+  })
+
+  test('SES-07: cada ejemplo termina con la respuesta correcta y toca algo en cada paso', () => {
+    for (const { id, motor, ejemplo } of juegos) {
+      const ultimo = ejemplo.pasos.at(-1)!
+      expect(ultimo.toca, id).toBe('boton')
+      expect(motor.corregir(ejemplo.ronda, ultimo.luego.respuesta).precision, id).toBe(1)
+      expect(ejemplo.pasos.every((paso) => paso.dice && paso.toca), id).toBe(true)
+    }
   })
 
   test('CON-03: los ids de modalidades y niveles son válidos y no se repiten', () => {
@@ -92,7 +102,7 @@ describe('contenido', () => {
   })
 
   for (const { juego, nivel, ruta } of niveles) {
-    test(`CON-04: ${ruta}: 1.000 rondas válidas`, () => {
+    test(`CON-04, SES-08: ${ruta}: 1.000 rondas válidas`, () => {
       const { motor } = juego
       const problemas: string[] = []
       const distintas = new Set<string>()
@@ -122,6 +132,11 @@ describe('contenido', () => {
           const donde = `paso ${paso.tipo} ${paso.indice}`
           if (!motor.listo(ronda, correcta, paso)) anotar(`${donde}: no se puede confirmar`)
           if (!motor.consigna(ronda, paso).trim()) anotar(`${donde}: consigna vacía`)
+          // SES-08: la guía se queda sin nada que señalar sólo cuando está bien.
+          if (paso.tipo === 'responder' && juego.guia) {
+            if (juego.guia(ronda, correcta, paso) !== null) anotar(`${donde}: la guía corrige una respuesta correcta`)
+            if (juego.guia(ronda, motor.respuestaVacia(ronda), paso) === null) anotar(`${donde}: la guía no señala nada`)
+          }
         }
       }
 

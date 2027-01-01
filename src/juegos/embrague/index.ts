@@ -13,7 +13,6 @@ export default {
   dibujo: 'disco',
   grupo: 'razonamiento',
   descripcion: 'Montá el embrague y juntá las marcas del volante.',
-  explicacion: ['Poné cada pieza en su lugar.', 'Tocá Montar para probar.'],
   ayuda: 'pista',
   responderSinDesplazar: true,
   motor: crearMotor(seccion),

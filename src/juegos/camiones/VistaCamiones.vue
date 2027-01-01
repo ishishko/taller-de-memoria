@@ -69,7 +69,7 @@ const elegir = (anden: number) =>
   <template v-if="!paso">
     <ul v-if="fallas.length" class="lista">
       <li v-for="falla in fallas" :key="falla.id">
-        ✗ {{ objeto(falla.id).nombre }}: elegiste {{ falla.puesto ? `el andén ${falla.puesto}` : 'nada' }}.
+        {{ objeto(falla.id).nombre }}: elegiste {{ falla.puesto ? `el andén ${falla.puesto}` : 'nada' }}.
       </li>
     </ul>
     <p>Salieron así: {{ ronda.camiones.map((c) => `${objeto(c.id).nombre} en el ${c.inicio}`).join(', ') }}.</p>

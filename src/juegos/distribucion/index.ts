@@ -13,7 +13,6 @@ export default {
   dibujo: 'correa',
   grupo: 'razonamiento',
   descripcion: 'Poné los engranajes y la correa para que el motor gire a tiempo.',
-  explicacion: ['Poné cada pieza en su lugar.', 'Tocá Encender para probar.'],
   ayuda: 'pista',
   responderSinDesplazar: true,
   motor: crearMotor(seccion),

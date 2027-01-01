@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, useTemplateRef } from 'vue'
-import { onBeforeRouteLeave, RouterLink, useRouter } from 'vue-router'
+import { onBeforeRouteLeave, useRouter } from 'vue-router'
 import BarraJuego from '../componentes/BarraJuego.vue'
+import BotonesFinal from '../componentes/BotonesFinal.vue'
 import BotonVoz from '../componentes/BotonVoz.vue'
 import Camion from '../componentes/Camion.vue'
 import Confirmacion from '../componentes/Confirmacion.vue'
+import Consigna from '../componentes/Consigna.vue'
 import Ejemplo from '../componentes/Ejemplo.vue'
 import Papelitos from '../componentes/Papelitos.vue'
 import { useDatos } from '../datos/useDatos'
@@ -23,8 +25,8 @@ import { azarNuevo } from '../juegos/azar'
 import type { Juego } from '../juegos/contratos'
 import { diaLocal } from '../progresion/hoy'
 import { alTerminar } from '../progresion/recuerdo'
-import { useHoy } from '../progresion/useHoy'
 import { usePartida } from '../progresion/usePartida'
+import { useGuia } from '../sesion/guia'
 import { useSonido } from '../sonidos/sonidos'
 
 const props = defineProps<{ juego: Juego<ParamsArmado, RondaArmado, RespuestaArmado>; modalidad: string }>()
@@ -32,7 +34,6 @@ const { seccion } = props.juego.armado!
 const { motor } = props.juego
 const store = useDatos()
 const router = useRouter()
-const hoy = useHoy()
 const nivel = usePartida(props.juego, props.modalidad)
 const { posicion, aviso } = nivel
 const { sonar, alternar } = useSonido(['tomar', 'poner', 'girar', 'burro', 'casi', 'motor', 'festejo', 'bocina'])
@@ -52,6 +53,11 @@ const intentos = ref(0)
 const conEjemplo = ref(store.datos.ejemplos?.[props.juego.id] !== diaLocal(new Date()))
 const saliendo = ref(false)
 const raiz = useTemplateRef<HTMLElement>('raiz')
+/** SES-08: señala dónde tocar. La primera vez, o cuando se acepta la ayuda. */
+const guiada = ref(!store.datos.practicados.includes(props.juego.id))
+/** SES-09: veces que se explicó cada problema en este armado. */
+const repetidos = ref<Record<string, number>>({})
+const ofreceAyuda = computed(() => !guiada.value && (repetidos.value[explicacion.value?.problema ?? ''] ?? 0) >= 2)
 
 const pasos = computed(() => motor.pasos(ronda.value))
 const paso = computed(() => pasos.value[actual.value]!)
@@ -63,7 +69,6 @@ const fallas = computed(() =>
     ? Object.entries(respuesta.value.puestas).flatMap(([lugar, pieza]) => (lugar === pieza ? [] : [lugar]))
     : [],
 )
-const enHoy = computed(() => hoy.ejercicios.value.some((e) => e.juego.id === props.juego.id))
 
 const consigna = computed(() => {
   if (!jugando.value) return '¡Arrancó!'
@@ -73,6 +78,20 @@ const consigna = computed(() => {
   const nada = enBandeja(ronda.value, respuesta.value).length === ronda.value.bandeja.length
   return nada ? motor.consigna(ronda.value, paso.value) : 'Elegí otra pieza.'
 })
+
+/** El próximo toque que arma bien: la pieza, su lugar, el giro o el botón. */
+function proximoToque(): string | null {
+  if (!guiada.value || etapa.value !== 'armar') return null
+  if (listas.value && !malPuesta.value) return '[data-principal]'
+  if (actual.value === 1) return `[data-girar="${respuesta.value.giro < 0 ? 1 : -1}"]`
+  if (elegida.value)
+    return ronda.value.piezas.includes(elegida.value) ? `[data-lugar="${elegida.value}"]` : `[data-pieza="${elegida.value}"]`
+  if (malPuesta.value) return `[data-lugar="${malPuesta.value}"]`
+  const pieza = enBandeja(ronda.value, respuesta.value).find((id) => ronda.value.piezas.includes(id))
+  return pieza ? `[data-pieza="${pieza}"]` : '[data-principal]'
+}
+const malPuesta = computed(() => Object.entries(respuesta.value.puestas).find(([lugar, pieza]) => lugar !== pieza)?.[0])
+useGuia(raiz, proximoToque)
 
 let relojes: ReturnType<typeof setTimeout>[] = []
 const en = (ms: number, hacer: () => void) => relojes.push(setTimeout(hacer, ms))
@@ -109,6 +128,8 @@ function empezar() {
   elegida.value = null
   fallidas.value = []
   explicacion.value = null
+  guiada.value = false
+  repetidos.value = {}
   jugadoMs = 0
   desde = Date.now()
   void enfocar('[data-pieza]')
@@ -116,6 +137,7 @@ function empezar() {
 
 function explicar(problema: string, va: string, boton: string, demora: number) {
   etapa.value = 'probando'
+  repetidos.value = { ...repetidos.value, [problema]: (repetidos.value[problema] ?? 0) + 1 }
   sonar(paso.value.boton === 'Encender' ? 'burro' : 'girar')
   sonar('casi', demora / 1000)
   en(demora + 50, () => {
@@ -156,6 +178,12 @@ function probar() {
   arrancar()
 }
 
+// SES-09: la ayuda se ofrece, nunca se da sola.
+function aceptarAyuda() {
+  guiada.value = true
+  arreglar()
+}
+
 // ARM-03: vuelven a la bandeja sólo las mal puestas.
 function arreglar() {
   if (actual.value === 0) respuesta.value = devolver(respuesta.value)
@@ -173,7 +201,7 @@ function arrancar() {
   const correccion = motor.corregir(ronda.value, primerIntento(ronda.value, fallidas.value))
   resultado.value = correccion
   store.practicado(props.juego.id)
-  nivel.registrar(correccion, 0, jugadoMs)
+  nivel.registrar(correccion, Number(guiada.value), jugadoMs)
   store.guardarRecuerdo(alTerminar(store.datos.recuerdo, null))
   sonar('burro')
   sonar('motor', TIEMPOS.motor)
@@ -211,19 +239,15 @@ function cerrarEjemplo() {
 </script>
 
 <template>
-  <div ref="raiz" class="ruta">
+  <div ref="raiz" class="partida">
     <BarraJuego @volver="volver" @sonido="alternar" @ayuda="conEjemplo = true" />
-    <main class="ruta__zona" :aria-label="juego.nombre">
+    <main class="partida__zona" :aria-label="juego.nombre">
       <h1 class="solo-lector">{{ juego.nombre }}</h1>
       <p v-if="store.aviso" class="aviso" role="status">{{ store.aviso }}</p>
 
-      <div v-if="etapa !== 'explicar' && etapa !== 'festejo'" class="consigna">
-        <div>
-          <p class="consigna__nivel">Nivel {{ posicion + 1 }} de {{ nivel.total }}</p>
-          <h2 data-consigna aria-live="polite">{{ consigna }}</h2>
-        </div>
-        <BotonVoz :texto="consigna" />
-      </div>
+      <Consigna v-if="etapa !== 'explicar' && etapa !== 'festejo'" :texto="consigna">
+        Nivel {{ posicion + 1 }} de {{ nivel.total }}{{ guiada && jugando ? '. Tocá lo marcado.' : '' }}
+      </Consigna>
 
       <component
         :is="juego.vista"
@@ -233,7 +257,7 @@ function cerrarEjemplo() {
         :ronda="ronda"
         :respuesta="respuesta"
         :paso="etapa === 'armar' ? paso : null"
-        :pista="false"
+        :pista="guiada"
         :elegida="elegida"
         :andando="!jugando"
         :fallas="fallas"
@@ -253,6 +277,7 @@ function cerrarEjemplo() {
         <BotonVoz :texto="`Casi. ${explicacion.problema} ${explicacion.va}`" />
       </div>
       <button class="boton principal" type="button" data-principal @click="arreglar">{{ explicacion.boton }}</button>
+      <button v-if="ofreceAyuda" class="boton" type="button" @click="aceptarAyuda">Mostrame dónde va</button>
     </div>
 
     <div v-else-if="etapa === 'festejo'" class="cartel bien" role="alertdialog" aria-labelledby="festejo">
@@ -260,17 +285,13 @@ function cerrarEjemplo() {
       <h2 id="festejo">¡Arrancó! ¡Sos un gran mecánico!</h2>
       <p>{{ resultado.aciertos }} de {{ resultado.objetivos }} piezas bien de primera.</p>
       <p v-if="aviso === 'subio'" role="status"><strong>Pasás al nivel {{ posicion + 2 }}.</strong></p>
-      <RouterLink v-if="enHoy" class="boton principal" to="/hoy" data-principal>Volver a Entrenar hoy</RouterLink>
-      <button class="boton" :class="{ principal: !enHoy }" type="button" :data-principal="enHoy ? undefined : ''" @click="empezar">
-        {{ aviso === 'subio' ? `Seguir: nivel ${posicion + 2}` : 'Armar otra vez' }}
-      </button>
+      <BotonesFinal @otra="empezar">{{ aviso === 'subio' ? `Seguir: nivel ${posicion + 2}` : 'Armar otra vez' }}</BotonesFinal>
       <button v-if="aviso === 'ofrecer-bajar'" class="boton" type="button" @click="bajar">
         Algo más tranquilo: nivel {{ posicion }}
       </button>
-      <RouterLink v-if="!enHoy" class="boton" to="/ejercicios">Otro ejercicio</RouterLink>
     </div>
 
-    <footer v-else class="pie">
+    <footer v-else class="partida__pie">
       <button
         class="boton principal rojo"
         :class="{ lista: listas && jugando }"
@@ -285,65 +306,23 @@ function cerrarEjemplo() {
 
     <Papelitos v-if="etapa === 'festejo'" />
     <Ejemplo v-if="conEjemplo" :juego="juego" @cerrar="cerrarEjemplo" />
-    <Confirmacion v-if="saliendo" titulo="¿Salir del ejercicio?" aceptar="Salir" @aceptar="confirmarSalida" @cancelar="saliendo = false">
+    <Confirmacion
+      v-if="saliendo"
+      titulo="¿Salir del juego?"
+      aceptar="Salir"
+      cancelar="Seguir jugando"
+      @aceptar="confirmarSalida"
+      @cancelar="saliendo = false"
+    >
       <p>El armado sin terminar no se guarda.</p>
-      <button v-if="posicion > 0" class="boton" type="button" @click="bajar">Bajar al nivel {{ posicion }}</button>
+      <template #mas>
+        <button v-if="posicion > 0" class="boton" type="button" @click="bajar">Bajar al nivel {{ posicion }}</button>
+      </template>
     </Confirmacion>
   </div>
 </template>
 
 <style scoped>
-.ruta {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  max-width: 30rem;
-  min-height: 100dvh;
-  margin: 0 auto;
-  background: var(--color-fondo);
-  color: var(--color-texto);
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.ruta__zona {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
-  padding: 0 10px 6px;
-}
-
-.consigna {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  min-height: 70px;
-  padding: 5px 10px 5px 14px;
-  border-radius: 12px;
-  background: #fff;
-}
-
-.consigna > div {
-  min-width: 0;
-}
-
-.consigna__nivel {
-  font-size: 0.75rem;
-}
-
-.consigna h2 {
-  font-size: min(1.05rem, 11vw);
-  font-weight: 900;
-  line-height: 1.12;
-}
-
-.pie {
-  padding: 0 12px 8px;
-}
-
 .lista {
   animation: titila 0.7s infinite alternate;
 }

@@ -8,7 +8,7 @@ import { diaLocal } from '../progresion/hoy'
 const props = defineProps<{ juego: Juego }>()
 const emit = defineEmits<{ cerrar: [] }>()
 const store = useDatos()
-const ejemplo = props.juego.ejemplo!
+const ejemplo = props.juego.ejemplo
 const dialogo = useTemplateRef<HTMLDialogElement>('dialogo')
 const demo = useTemplateRef<HTMLElement>('demo')
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -22,6 +22,21 @@ const extras = computed(() =>
     ? { ...props.juego.armado, elegida: escena.value.elegida, andando: escena.value.andando }
     : {},
 )
+
+/** Los tableros de rondas se dibujan a su tamaño y se achican para entrar; los de armado ya se adaptan. */
+const ANCHO = 320
+const lienzo = useTemplateRef<HTMLElement>('lienzo')
+const escala = ref(1)
+async function ajustar() {
+  if (props.juego.armado) return
+  await nextTick()
+  const [hoja, marco] = [lienzo.value, lienzo.value?.parentElement]
+  if (hoja && marco) escala.value = Math.min(1, marco.clientWidth / ANCHO, marco.clientHeight / hoja.offsetHeight)
+}
+const textoBoton = computed(() => {
+  const paso = escena.value.paso
+  return paso?.boton ?? (paso?.tipo === 'observar' ? 'Estoy listo' : ejemplo.boton)
+})
 
 let relojes: ReturnType<typeof setTimeout>[] = []
 const en = (ms: number, hacer: () => void) => relojes.push(setTimeout(hacer, ms))
@@ -45,6 +60,7 @@ const PASO = 2900
 function mostrar() {
   frenar()
   escena.value = ejemplo.inicio
+  void ajustar()
   ejemplo.pasos.forEach((paso, i) => {
     en(i * PASO + 50, () => {
       dice.value = paso.dice
@@ -54,7 +70,9 @@ function mostrar() {
     en(i * PASO + 1550, () => {
       toca.value = false
       escena.value = paso.luego
-      if (paso.toca !== 'boton') void nextTick(() => llevarMano(paso.toca))
+      void ajustar().then(() => {
+        if (paso.toca !== 'boton') llevarMano(paso.toca)
+      })
     })
   })
 }
@@ -63,6 +81,7 @@ onMounted(() => {
   dialogo.value?.showModal()
   if (quieto) escena.value = ejemplo.pasos.at(-2)?.luego ?? ejemplo.inicio
   else mostrar()
+  void ajustar()
 })
 onBeforeUnmount(frenar)
 
@@ -77,16 +96,20 @@ function cerrar() {
 <template>
   <dialog ref="dialogo" class="ejemplo" aria-labelledby="ejemplo-titulo" @cancel.prevent="cerrar">
     <h2 id="ejemplo-titulo">{{ juego.nombre }}</h2>
-    <div ref="demo" class="demo" aria-hidden="true" inert>
-      <component
-        :is="juego.vista"
-        v-bind="extras"
-        :ronda="ejemplo.ronda"
-        :respuesta="escena.respuesta"
-        :paso="escena.paso"
-        :pista="false"
-      />
-      <span class="demo__boton">{{ ejemplo.boton }}</span>
+    <div ref="demo" class="demo" :class="{ rondas: !juego.armado }" aria-hidden="true" inert>
+      <div class="demo__marco">
+        <div ref="lienzo" class="demo__lienzo" :style="juego.armado ? undefined : { transform: `scale(${escala})` }">
+          <component
+            :is="juego.vista"
+            v-bind="extras"
+            :ronda="ejemplo.ronda"
+            :respuesta="escena.respuesta"
+            :paso="escena.paso"
+            :pista="false"
+          />
+        </div>
+      </div>
+      <span class="demo__boton" :class="{ rojo: juego.armado }">{{ textoBoton }}</span>
       <svg v-if="!quieto" class="mano" :class="{ toca }" :style="mano" viewBox="0 0 60 70">
         <path
           d="M20 8q0-7 6.500-7t6.500 7v22l16 4q8 2 7 11l-3 15q-2 9-11 9H29q-6 0-10-6L5 43q-3-6 2-8t9 3l4 5z"
@@ -153,9 +176,55 @@ h2 {
   bottom: 8px;
   padding: 8px 10px;
   border-radius: 8px;
-  background: var(--color-rojo);
+  background: var(--color-principal);
   color: #fff;
   font-size: 17px;
+}
+
+.demo__boton.rojo {
+  background: var(--color-rojo);
+}
+
+.demo__marco,
+.demo__lienzo {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.demo.rondas {
+  flex-direction: column;
+  gap: 6px;
+  height: clamp(210px, 42dvh, 330px);
+}
+
+.rondas .demo__marco {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.rondas .demo__lienzo {
+  position: absolute;
+  left: 50%;
+  flex-direction: column;
+  gap: 6px;
+  width: 320px;
+  margin-left: -160px;
+  transform-origin: top center;
+}
+
+.rondas .demo__boton {
+  position: static;
+  align-self: center;
+}
+
+.demo :deep(.cadena) {
+  height: 120px;
+}
+
+.demo :deep(.elegido) {
+  background: var(--color-luz);
 }
 
 .demo :deep(.taller) {

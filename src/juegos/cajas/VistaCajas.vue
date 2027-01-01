@@ -30,13 +30,13 @@ const elegir = (id: string) =>
       >
         <span class="caja__numero"><span class="solo-lector">Caja </span>{{ caja.numero }}</span>
         <ObjetoConNombre :id="caja.id" />
-        <span v-if="!paso" class="solo-lector">{{ caja.elegida === caja.id ? ', bien' : ', mal' }}</span>
+        <span v-if="!paso" class="solo-lector">{{ caja.elegida === caja.id ? ', bien' : ', era esta' }}</span>
       </div>
     </li>
   </ul>
   <ul v-if="!paso" class="fallas">
     <li v-for="caja in enOrden.filter((c) => c.elegida !== c.id)" :key="caja.numero">
-      ✗ Caja {{ caja.numero }}: elegiste {{ caja.elegida ? objeto(caja.elegida).nombre : 'nada' }}.
+      Caja {{ caja.numero }}: elegiste {{ caja.elegida ? objeto(caja.elegida).nombre : 'nada' }}.
     </li>
   </ul>
 </template>

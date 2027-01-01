@@ -101,14 +101,18 @@ export interface Juego<P = any, R = any, A = any> {
   dibujo: IdObjeto
   grupo: 'memoria' | 'atencion' | 'razonamiento'
   descripcion: string
-  explicacion: readonly string[]
   ayuda: 'volver-a-mirar' | 'pista'
   /** También al responder, todo el tablero tiene que entrar sin desplazar. */
   responderSinDesplazar: boolean
   motor: Motor<P, R, A>
   modalidades: readonly Modalidad<P>[]
   vista: Component
-  ejemplo?: Ejemplo<R, A>
+  ejemplo: Ejemplo<R, A>
+  /**
+   * SES-08: `data-opcion` que conviene tocar ahora en un paso de responder, o `null` si ya se puede confirmar.
+   * Los de armado tienen la suya en la pantalla.
+   */
+  guia?(ronda: R, respuesta: A, paso: Paso): string | number | null
   /** Juego de armado: una partida es un solo armado y se reintenta hasta que arranca (ARM-02). */
   armado?: { seccion: Seccion; dibujo: DibujoArmado }
   recuerdo?(ronda: R): Recuerdo

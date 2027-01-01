@@ -13,7 +13,6 @@ export default {
   dibujo: 'piston',
   grupo: 'razonamiento',
   descripcion: 'Armá un motor por dentro y encendelo.',
-  explicacion: ['Poné cada pieza en su lugar.', 'Tocá Encender para probar.'],
   ayuda: 'pista',
   responderSinDesplazar: true,
   motor: crearMotor(seccion),

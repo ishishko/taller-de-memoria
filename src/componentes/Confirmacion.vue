@@ -13,6 +13,7 @@ onMounted(() => dialogo.value?.showModal())
     <slot />
     <button class="boton principal" type="button" @click="emit('cancelar')">{{ cancelar }}</button>
     <button class="boton" type="button" @click="emit('aceptar')">{{ aceptar }}</button>
+    <slot name="mas" />
   </dialog>
 </template>
 

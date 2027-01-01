@@ -19,7 +19,7 @@ const agujeros = {
 
 <template>
   <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-    <path :d="contornos[pieza.contorno]" fill="currentColor" />
+    <path :d="contornos[pieza.contorno]" fill="url(#m-blo)" stroke="#10242f" stroke-width="2.5" />
     <path v-if="pieza.agujero !== 'ninguno'" class="vacio" :d="agujeros[pieza.agujero]" />
     <path v-if="pieza.muescas >= 2" class="vacio" d="M0 50h24v16H0zM76 50h24v16H76z" />
     <path v-if="pieza.muescas === 4" class="vacio" d="M42 0h16v28H42zM42 82h16v18H42z" />
@@ -35,5 +35,7 @@ svg {
 
 .vacio {
   fill: var(--fondo-pieza, var(--color-superficie));
+  stroke: #10242f;
+  stroke-width: 2.5;
 }
 </style>

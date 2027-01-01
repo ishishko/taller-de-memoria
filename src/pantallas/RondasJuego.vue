@@ -1,13 +1,22 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, useTemplateRef, watch } from 'vue'
 import { onBeforeRouteLeave, RouterLink, useRouter } from 'vue-router'
+import Avance from '../componentes/Avance.vue'
+import BarraJuego from '../componentes/BarraJuego.vue'
+import BotonesFinal from '../componentes/BotonesFinal.vue'
 import Confirmacion from '../componentes/Confirmacion.vue'
+import Consigna from '../componentes/Consigna.vue'
+import Ejemplo from '../componentes/Ejemplo.vue'
+import Escena from '../componentes/Escena.vue'
+import Papelitos from '../componentes/Papelitos.vue'
 import { useDatos } from '../datos/useDatos'
 import { azarNuevo } from '../juegos/azar'
 import type { Correccion, Juego } from '../juegos/contratos'
+import { diaLocal } from '../progresion/hoy'
 import { alTerminar } from '../progresion/recuerdo'
 import { useHoy } from '../progresion/useHoy'
 import { usePartida } from '../progresion/usePartida'
+import { useGuia } from '../sesion/guia'
 import * as sesion from '../sesion/maquina'
 import { useSonido } from '../sonidos/sonidos'
 
@@ -19,9 +28,8 @@ const store = useDatos()
 const juego = props.juego
 const nivel = usePartida(juego, props.modalidad)
 const { posicion, aviso: avisoNivel } = nivel
-const { sonar } = useSonido(['tomar', 'casi', 'festejo'])
+const { sonar, alternar } = useSonido(['tomar', 'poner', 'casi', 'festejo'])
 const hoy = useHoy()
-const enHoy = computed(() => hoy.ejercicios.value.some((ejercicio) => ejercicio.juego.id === juego.id))
 
 const estado = ref(sesion.crear({ practicado: store.datos.practicados.includes(juego.id), total: RONDAS }))
 const ronda = shallowRef<unknown>(null)
@@ -29,6 +37,12 @@ const respuesta = shallowRef<unknown>(null)
 const correccion = ref<Correccion | null>(null)
 const resultados = ref<Correccion[]>([])
 const saliendo = ref(false)
+const conEjemplo = ref(store.datos.ejemplos?.[juego.id] !== diaLocal(new Date()))
+/** SES-08: la ronda señala dónde tocar. Es la de práctica o la que se pidió con ayuda. */
+const guiada = ref(false)
+/** SES-09: rondas seguidas con algún error, sin haber pedido ayuda. */
+const conErrores = ref(0)
+const raiz = useTemplateRef<HTMLElement>('raiz')
 const zona = useTemplateRef<HTMLElement>('zona')
 
 const paso = computed(() => estado.value.pasos[estado.value.actual] ?? null)
@@ -41,9 +55,15 @@ const boton = computed(() => paso.value?.boton ?? (paso.value?.tipo === 'observa
 const conPista = computed(() => estado.value.pistaEn === estado.value.actual)
 const puedeAyuda = computed(() => sesion.puedePedirAyuda(estado.value, juego.ayuda))
 const momento = computed(() => {
-  if (estado.value.practica) return 'Práctica, sin puntaje'
-  const numero = estado.value.jugadas + 1
-  return `Nivel ${posicion.value + 1} · Ronda ${numero} de ${estado.value.total}`
+  if (estado.value.practica) return 'Práctica, sin puntaje. Tocá lo marcado.'
+  return `Nivel ${posicion.value + 1}${guiada.value ? '. Tocá lo marcado.' : ''}`
+})
+
+useGuia(raiz, () => {
+  if (!guiada.value || !jugando.value || estado.value.pausada || !paso.value) return null
+  const opcion =
+    paso.value.tipo === 'responder' ? (juego.guia?.(ronda.value, respuesta.value, paso.value) ?? null) : null
+  return opcion === null ? '[data-principal]' : `[data-opcion="${opcion}"]`
 })
 
 // SES-06: el límite es opcional y la pausa detiene la cuenta.
@@ -63,7 +83,7 @@ watch(
     if (!jugando.value || paso.value?.tipo !== 'observar' || !limite) return
     restan.value = limite
     reloj = setInterval(() => {
-      if (estado.value.pausada || saliendo.value) return
+      if (estado.value.pausada || conEjemplo.value) return
       restan.value -= 1
       if (restan.value <= 0) avanzar()
     }, 1000)
@@ -82,6 +102,7 @@ async function enfocar() {
 }
 
 function prepararRonda() {
+  if (estado.value.practica) guiada.value = true
   // La práctica es siempre del primer nivel (SES-01).
   ronda.value = juego.motor.generar(nivel.abrir(estado.value.practica), azarNuevo())
   respuesta.value = juego.motor.respuestaVacia(ronda.value)
@@ -98,12 +119,30 @@ function comenzar() {
   prepararRonda()
 }
 
+function abrirEjemplo() {
+  medir()
+  conEjemplo.value = true
+}
+
+// SES-07: el ejemplo reemplaza a las instrucciones; al cerrarlo se empieza, o se sigue donde se estaba.
+function cerrarEjemplo() {
+  conEjemplo.value = false
+  if (estado.value.etapa === 'explicacion') return comenzar()
+  desde = Date.now()
+  void enfocar()
+}
+
+function responder(nueva: unknown) {
+  respuesta.value = nueva
+  sonar('tomar')
+}
+
 function avanzar() {
   if (!jugando.value || !listo.value) return
   numero.value += 1
   estado.value = sesion.avanzar(estado.value)
   if (estado.value.etapa === 'revisar') terminarRonda()
-  else sonar('tomar')
+  else sonar('poner')
   void enfocar()
 }
 
@@ -111,28 +150,45 @@ function terminarRonda() {
   medir()
   const resultado = juego.motor.corregir(ronda.value, respuesta.value)
   correccion.value = resultado
-  sonar(resultado.precision === 1 ? 'festejo' : 'casi')
+  sonar(resultado.precision === 1 ? 'poner' : 'casi')
   if (estado.value.practica) {
     store.practicado(juego.id)
     return
   }
   resultados.value.push(resultado)
-  nivel.registrar(resultado, estado.value.ayudas, jugadoMs)
+  // SES-08: una ronda guiada se guarda como hecha con ayuda, así no sube de nivel sola.
+  const ayudas = estado.value.ayudas + Number(guiada.value)
+  conErrores.value = resultado.precision === 1 || ayudas ? 0 : conErrores.value + 1
+  nivel.registrar(resultado, ayudas, jugadoMs)
 }
 
 // PRO-02: bajar es siempre una decisión de la persona.
 function bajarNivel() {
   nivel.bajar()
-  if (estado.value.pausada) repetir()
+  conErrores.value = 0
+  if (jugando.value) repetir()
   else seguirDespues()
 }
 
 function seguirDespues() {
+  guiada.value = false
+  seguirAhora()
+}
+
+// SES-09: la ayuda se ofrece, nunca se da sola.
+function seguirConAyuda() {
+  conErrores.value = 0
+  guiada.value = true
+  seguirAhora()
+}
+
+function seguirAhora() {
   estado.value = sesion.cerrarRevision(estado.value)
   if (estado.value.etapa === 'preparar') return prepararRonda()
   // PRO-05: el pedido recién jugado espera a que se termine otro juego.
   const nuevo = ronda.value && juego.recuerdo ? juego.recuerdo(ronda.value) : null
   store.guardarRecuerdo(alTerminar(store.datos.recuerdo, nuevo))
+  sonar('festejo')
   void enfocar()
 }
 
@@ -142,6 +198,7 @@ function pedirAyuda() {
 }
 
 function repetir() {
+  saliendo.value = false
   estado.value = sesion.repetir(estado.value)
   prepararRonda()
 }
@@ -184,8 +241,12 @@ function quedarse() {
   seguir()
 }
 
+const volver = () => router.push(`/ejercicios/${juego.id}`)
 const alOcultar = () => document.hidden && pausar()
-onMounted(() => document.addEventListener('visibilitychange', alOcultar))
+onMounted(() => {
+  document.addEventListener('visibilitychange', alOcultar)
+  if (!conEjemplo.value) comenzar()
+})
 onBeforeUnmount(() => {
   clearInterval(reloj)
   document.removeEventListener('visibilitychange', alOcultar)
@@ -198,40 +259,20 @@ const total = computed(() => ({
 </script>
 
 <template>
-  <div class="juego">
-    <header class="juego__cabecera">
-      <template v-if="jugando">
-        <button class="juego__pausa" type="button" :disabled="estado.pausada" @click="pausar">Pausa</button>
-        <h1>{{ juego.nombre }}<small>{{ momento }}</small></h1>
-      </template>
-      <template v-else>
-        <RouterLink class="juego__pausa" :to="`/ejercicios/${juego.id}`">Salir</RouterLink>
-        <h1>{{ juego.nombre }}<small v-if="estado.etapa === 'revisar'">{{ momento }}</small></h1>
-      </template>
-    </header>
-
-    <main ref="zona" class="juego__zona" tabindex="-1" :aria-label="juego.nombre">
+  <div ref="raiz" class="partida">
+    <BarraJuego @volver="volver" @sonido="alternar" @ayuda="abrirEjemplo" />
+    <main ref="zona" class="partida__zona" tabindex="-1" :aria-label="juego.nombre">
+      <h1 class="solo-lector">{{ juego.nombre }}</h1>
       <p v-if="store.aviso && !jugando" class="aviso" role="status">{{ store.aviso }}</p>
 
-      <div v-if="estado.etapa === 'explicacion'" class="bloque">
-        <h2>Cómo se juega</h2>
-        <ol>
-          <li v-for="linea in juego.explicacion" :key="linea">{{ linea }}</li>
-        </ol>
-        <p v-if="estado.practica">Empezamos con una ronda de práctica, sin puntaje.</p>
-      </div>
-
-      <div v-else-if="estado.pausada" class="bloque">
-        <h2>En pausa</h2>
-        <p>La ronda queda como está.</p>
-        <button v-if="posicion > 0" class="boton" type="button" @click="bajarNivel">Bajar al nivel {{ posicion }}</button>
-      </div>
+      <Consigna v-if="estado.pausada" texto="En pausa">La ronda queda como está.</Consigna>
 
       <template v-else-if="jugando">
-        <div class="juego__paso" :data-paso="paso?.tipo" :data-numero="numero">
-          <h2 data-consigna>{{ consigna }}</h2>
+        <Consigna :texto="consigna" :data-paso="paso?.tipo" :data-numero="numero">
+          <span>{{ momento }}</span>
           <span v-if="restan" aria-hidden="true">{{ restan }} s</span>
-        </div>
+          <Avance v-if="!estado.practica" :ronda="estado.jugadas + 1" :total="estado.total" />
+        </Consigna>
         <component
           :is="juego.vista"
           :key="`${estado.jugadas}-${estado.practica}`"
@@ -239,165 +280,96 @@ const total = computed(() => ({
           :respuesta="respuesta"
           :paso="paso"
           :pista="conPista"
-          @cambiar="respuesta = $event"
+          @cambiar="responder"
         />
       </template>
 
       <template v-else-if="estado.etapa === 'revisar' && correccion">
-        <h2>{{ correccion.precision === 1 ? 'Bien hecho' : 'Revisemos las respuestas' }}</h2>
-        <p>{{ correccion.aciertos }} de {{ correccion.objetivos }}</p>
+        <Consigna :texto="correccion.precision === 1 ? '¡Bien hecho!' : 'Casi. Mirá cómo era.'">
+          <span>{{ correccion.aciertos }} de {{ correccion.objetivos }}</span>
+        </Consigna>
         <p v-if="avisoNivel === 'subio'" class="aviso" role="status">
           <strong>Pasás al nivel {{ posicion + 2 }}.</strong>
         </p>
-        <div v-if="avisoNivel === 'ofrecer-bajar'" class="aviso bloque" role="status">
-          <p>¿Preferís algo más tranquilo?</p>
-          <button class="boton" type="button" @click="bajarNivel">Bajar al nivel {{ posicion }}</button>
-          <button class="boton" type="button" @click="nivel.quedarse">Seguir en este nivel</button>
+        <!-- SES-09, PRO-02: se ofrece ayuda o un nivel menos; seguir igual es el botón de siempre. -->
+        <div v-if="conErrores >= 2 || avisoNivel === 'ofrecer-bajar'" class="aviso ofertas" role="status">
+          <p>¿Te ayudo en la próxima?</p>
+          <button class="boton" type="button" @click="seguirConAyuda">Sí, mostrame dónde tocar</button>
+          <button v-if="avisoNivel === 'ofrecer-bajar'" class="boton" type="button" @click="bajarNivel">
+            Bajar al nivel {{ posicion }}
+          </button>
         </div>
         <component :is="juego.vista" :ronda="ronda" :respuesta="respuesta" :paso="null" :pista="false" />
       </template>
 
-      <div v-else class="bloque">
-        <h2>Terminaste las {{ estado.total }} rondas</h2>
-        <p>{{ total.aciertos }} de {{ total.objetivos }} respuestas bien.</p>
-        <ul class="juego__resumen">
-          <li v-for="(r, i) in resultados" :key="i">Ronda {{ i + 1 }}: {{ r.aciertos }} de {{ r.objetivos }}</li>
-        </ul>
-        <div v-if="hoy.hayRecuerdo.value" class="tarjeta bloque">
-          <p>Hace un rato leíste un pedido.</p>
-          <RouterLink class="boton" to="/recuerdo">¿Te acordás del pedido?</RouterLink>
+      <template v-else-if="estado.etapa === 'resumen'">
+        <Escena class="final" />
+        <div class="resumen">
+          <h2>¡Terminaste las {{ estado.total }} rondas!</h2>
+          <p>{{ total.aciertos }} de {{ total.objetivos }} respuestas bien.</p>
+          <RouterLink v-if="hoy.hayRecuerdo.value" class="boton" to="/recuerdo">¿Te acordás del pedido?</RouterLink>
         </div>
-      </div>
+        <Papelitos />
+      </template>
     </main>
 
-    <footer class="juego__pie">
-      <button v-if="estado.etapa === 'explicacion'" class="boton principal" type="button" data-principal @click="comenzar">
-        Empezar
+    <footer v-if="estado.etapa !== 'explicacion'" class="partida__pie">
+      <button v-if="estado.pausada" class="boton principal" type="button" :data-principal="conEjemplo ? undefined : ''" @click="seguir">
+        Seguir
       </button>
-      <template v-else-if="estado.pausada">
-        <button class="boton" type="button" @click="repetir">Repetir con otra ronda</button>
-        <button class="boton principal" type="button" data-principal @click="seguir">Seguir</button>
-      </template>
       <template v-else-if="jugando">
         <button v-if="puedeAyuda" class="boton" type="button" @click="pedirAyuda">
           {{ juego.ayuda === 'pista' ? 'Pista' : 'Volver a mirar' }}
         </button>
-        <button class="boton principal" type="button" data-principal :disabled="!listo" @click="avanzar">{{ boton }}</button>
+        <button
+          class="boton principal"
+          type="button"
+          :data-principal="conEjemplo ? undefined : ''"
+          :disabled="!listo"
+          @click="avanzar"
+        >
+          {{ boton }}
+        </button>
       </template>
       <button v-else-if="estado.etapa === 'revisar'" class="boton principal" type="button" data-principal @click="seguirDespues">
         Siguiente
       </button>
-      <template v-else>
-        <button class="boton" :class="{ principal: !enHoy }" type="button" data-principal @click="otraPartida">
-          Jugar otra vez
-        </button>
-        <RouterLink v-if="enHoy" class="boton principal" to="/hoy">Volver a Entrenar hoy</RouterLink>
-        <RouterLink v-else class="boton" to="/ejercicios">Otro ejercicio</RouterLink>
-      </template>
+      <BotonesFinal v-else @otra="otraPartida">Jugar otra vez</BotonesFinal>
     </footer>
 
-    <Confirmacion v-if="saliendo" titulo="¿Salir del ejercicio?" aceptar="Salir" @aceptar="confirmarSalida" @cancelar="quedarse">
+    <Ejemplo v-if="conEjemplo" :juego="juego" @cerrar="cerrarEjemplo" />
+    <Confirmacion
+      v-if="saliendo"
+      titulo="¿Salir del juego?"
+      aceptar="Salir"
+      cancelar="Seguir jugando"
+      @aceptar="confirmarSalida"
+      @cancelar="quedarse"
+    >
       <p>La ronda sin terminar no se guarda.</p>
+      <template #mas>
+        <button class="boton" type="button" @click="repetir">Empezar otra ronda</button>
+        <button v-if="posicion > 0" class="boton" type="button" @click="bajarNivel">Bajar al nivel {{ posicion }}</button>
+      </template>
     </Confirmacion>
   </div>
 </template>
 
 <style scoped>
-.juego {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  max-width: 32rem;
-  min-height: 100dvh;
-  margin: 0 auto;
-}
-
-.juego__cabecera {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 48px;
-  padding: 0 16px 0 0;
-}
-
-.juego__cabecera h1 {
-  flex: 1 1 8rem;
-  min-width: 0;
-  font-size: 0.9rem;
-}
-
-.juego__cabecera small {
-  display: block;
-  font-size: 0.8rem;
-  font-weight: 400;
-}
-
-.juego__pausa {
-  display: inline-flex;
-  align-items: center;
-  min-width: 48px;
-  min-height: 48px;
-  padding: 0 16px;
-  border: 0;
-  background: none;
-  color: var(--color-principal);
-  font: inherit;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  cursor: pointer;
-}
-
-.juego__zona {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 8px;
-  padding: 4px 16px 8px;
-}
-
-.juego__paso {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.juego__paso h2 {
-  min-width: 0;
-  font-size: 1rem;
-}
-
-.bloque,
-.juego__resumen {
+.ofertas,
+.resumen {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 0.6rem;
-}
-
-ol,
-.juego__resumen {
-  padding-left: 1.2rem;
-}
-
-.juego__pie {
-  display: flex;
-  flex-wrap: wrap;
   gap: 8px;
-  padding: 8px 16px;
-  background: var(--color-fondo);
 }
 
-/* El pie queda a mano al desplazarse, salvo con letra muy grande: ahí taparía el juego (PRU-03). */
-@media (min-height: 24em) {
-  .juego__pie {
-    position: sticky;
-    bottom: 0;
-  }
+.final {
+  flex: 1;
+  margin: 0 -10px;
 }
 
-.juego__pie .boton {
-  flex: 1 1 7rem;
-  width: auto;
+.resumen {
+  padding: 8px;
+  text-align: center;
 }
 </style>

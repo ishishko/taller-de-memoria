@@ -128,6 +128,26 @@ test('ARM-05: si las marcas no están juntas no arranca y lo explica', async ({ 
   expect((await leerDatos(page)).rondas[0]).toMatchObject({ precision: 1 })
 })
 
+test('SES-09: al repetir un error ofrece mostrar el lugar, y queda como armado con ayuda', async ({ page }) => {
+  await abrirNivel(page, nivelDe('corte', 'n1'))
+  const mostrar = page.getByRole('button', { name: 'Mostrame dónde va' })
+  for (let vez = 1; vez <= 2; vez++) {
+    await page.locator('[data-pieza="biela"]').click()
+    await page.locator('[data-lugar="piston"]').click()
+    await page.locator(principal).click()
+    await expect(page.getByRole('alertdialog')).toBeVisible()
+    await expect(mostrar).toHaveCount(vez - 1)
+    if (vez === 1) await page.locator(principal).click()
+  }
+  await mostrar.click()
+  while (await page.locator('[data-paso]').count()) {
+    await page.locator('[data-guia]').click()
+    await page.waitForTimeout(100)
+  }
+  await expect(page.getByRole('heading', { name: FINAL })).toBeVisible()
+  expect((await leerDatos(page)).rondas[0]).toMatchObject({ ayudas: 1, aciertos: 2, errores: 1 })
+})
+
 async function porArrastreTodo(page: Page) {
   const lugares = await page.locator('[data-lugar]').evaluateAll((l) => l.map((b) => (b as HTMLElement).dataset.lugar!))
   for (const lugar of lugares) await arrastrar(page, lugar, lugar)
@@ -155,7 +175,9 @@ test('PRO-04: un armado alcanza para dar por hecho el juego en Entrenar hoy', as
   await page.goto('/jugar/corte/clasico')
   await page.locator(principal).click()
   await jugarRonda(page, 'corte', clic(page))
-  await page.getByRole('link', { name: 'Volver a Entrenar hoy' }).click()
+  // PRO-06: quedan otros dos, así que sigue con el próximo.
+  await expect(page.getByRole('link', { name: 'Siguiente juego' })).toHaveAttribute('href', /^\/jugar\/(?!corte)/)
+  await page.goto('/hoy')
   await expect(page.getByText('✓ Hecho')).toHaveCount(1)
 })
 
@@ -173,8 +195,8 @@ test('SES-05: Atrás pregunta sólo si hay algo armado, y no lo pierde', async (
   await page.locator('[data-pieza="piston"]').click()
   await page.locator('[data-lugar="piston"]').click()
   await page.goBack()
-  const dialogo = page.getByRole('dialog', { name: '¿Salir del ejercicio?' })
-  await dialogo.getByRole('button', { name: 'Cancelar' }).click()
+  const dialogo = page.getByRole('dialog', { name: '¿Salir del juego?' })
+  await dialogo.getByRole('button', { name: 'Seguir jugando' }).click()
   await expect(page.locator('[data-lugar="piston"]')).not.toHaveClass(/libre/)
   await page.goBack()
   await dialogo.getByRole('button', { name: 'Salir' }).click()
