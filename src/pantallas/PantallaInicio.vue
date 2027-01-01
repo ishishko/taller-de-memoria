@@ -1,37 +1,72 @@
+<script setup lang="ts">
+import { RouterLink } from 'vue-router'
+import { useDatos } from '../datos/useDatos'
+
+const store = useDatos()
+</script>
+
 <template>
-  <main class="inicio">
-    <img class="inicio__icono" src="/icono.svg" alt="" width="80" height="80" />
-    <h1>Taller de Memoria</h1>
-    <p>
-      Juegos de memoria, atención y razonamiento en un taller lleno de herramientas, repuestos y
-      camiones. Gratis, sin registro y a tu ritmo.
-    </p>
-    <p class="inicio__estado">Estamos armando el taller. Pronto vas a poder jugar acá.</p>
-  </main>
+  <div class="inicio">
+    <main class="inicio__principal">
+      <div class="inicio__titulo">
+        <img src="/icono.svg" alt="" width="56" height="56" />
+        <h1>Taller de Memoria</h1>
+      </div>
+      <p>
+        Juegos de memoria, atención y razonamiento en un taller lleno de herramientas, repuestos y camiones.
+        Gratis, sin registro y a tu ritmo.
+      </p>
+      <p v-if="store.aviso" class="aviso" role="status">{{ store.aviso }}</p>
+      <nav class="inicio__acciones" aria-label="Principal">
+        <RouterLink class="boton principal" to="/hoy">Entrenar hoy</RouterLink>
+        <RouterLink class="boton" to="/ejercicios">Elegir ejercicios</RouterLink>
+        <RouterLink class="boton" to="/historial">Historial</RouterLink>
+      </nav>
+    </main>
+    <nav class="inicio__pie" aria-label="Más opciones">
+      <RouterLink to="/ajustes">Ajustes</RouterLink>
+      <RouterLink to="/acerca">Acerca de</RouterLink>
+      <RouterLink to="/privacidad">Privacidad</RouterLink>
+    </nav>
+  </div>
 </template>
 
 <style scoped>
 .inicio {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  justify-content: space-between;
+  gap: 1rem;
   width: 100%;
   max-width: 30rem;
   min-height: 100dvh;
   margin: 0 auto;
-  padding: 2rem 1rem;
+  padding: 1rem 0.8rem 0.5rem;
 }
 
-.inicio__icono {
-  width: 4rem;
-  height: 4rem;
+.inicio__principal,
+.inicio__acciones {
+  display: grid;
+  gap: 0.8rem;
 }
 
-.inicio__estado {
-  padding: 1rem;
-  border: 2px solid var(--color-principal);
-  border-radius: 0.625rem;
-  background: var(--color-superficie);
-  font-weight: 600;
+.inicio__titulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.inicio__pie {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+
+.inicio__pie a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
 }
 </style>

@@ -1,0 +1,10 @@
+#!/bin/sh
+# PRC-02: main sólo se actualiza por PR. Evita el error, no es una protección del servidor.
+[ "$ALLOW_DIRECT_PUSH" = "1" ] && exit 0
+while read -r _l _ls remoto _rs; do
+  if [ "$remoto" = "refs/heads/main" ]; then
+    echo "Push directo a main bloqueado: abrí un PR."
+    exit 1
+  fi
+done
+exit 0
