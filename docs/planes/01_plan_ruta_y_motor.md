@@ -1,60 +1,94 @@
-# Plan 01 — Armar el motor y estilo Ruta
+# Plan 01 — Taller de motores y estilo Ruta
 
 **Estado:** propuesto, falta aprobarlo
-**Forma de ejecución:** un solo goal y dos PR: primero el juego del motor, después el rediseño
+**Forma de ejecución:** un solo goal y dos PR: primero los tres juegos de motor, después el rediseño
 
 ## 1. Objetivo
 
-1. Sumar **Armar el motor**: poner las piezas en un motor visto en corte, encenderlo y ver si arranca.
+1. Sumar el **Taller de motores**: tres juegos en los que se ponen las piezas en su lugar, se prueba y se ve si arranca.
 2. Llevar el estilo **Ruta**, con sonido, a todo el sitio.
 3. Dejar la base para una **sección nueva por día** (luces, frenos) cargando datos y dibujos.
 
 Criterio para todo: se entiende y se usa sin ayuda. Una acción por pantalla, botones grandes, un solo camino, sin
 tiempo en contra y sin que un error se sienta como un fracaso.
 
-## 2. Armar el motor
+## 2. Taller de motores
+
+Tres ejercicios, cada uno un juego con su progreso:
+
+| Ejercicio | Qué se arma | Cómo se prueba |
+|---|---|---|
+| **Motor en corte** | Las piezas de adentro del motor | Encender |
+| **Distribución** | Los engranajes, la bomba de agua, el tensor y la correa que corresponde | Encender |
+| **Embrague y puesta a punto** | El embrague sobre su eje; después se gira el volante hasta juntar las marcas | Montar y encender |
 
 ### Cómo se juega
 
-1. Se ve el motor en corte y, al lado, las piezas sueltas.
+1. Se ve el mecanismo y, al lado o abajo, las piezas sueltas.
 2. La persona arrastra una pieza, **o la toca y después toca el lugar**. También funciona con teclado. Al soltar cerca
    alcanza: toma el lugar más próximo.
-3. **Encender** se puede tocar siempre.
-   - Todo bien: arranca, gira con sonido y festeja: «¡Arrancó! ¡Sos un gran mecánico!».
-   - Algo mal: hace fuerza y no arranca. Explica **un solo** problema, dónde va esa pieza, y vuelven a la bandeja las
-     mal puestas. Las que están bien quedan.
+3. El botón grande se puede tocar siempre.
+   - Todo bien: arranca, se mueve con sonido y festeja: «¡Arrancó! ¡Sos un gran mecánico!».
+   - Algo mal: no arranca. Explica **un solo** problema, dónde va esa pieza, y vuelven a la bandeja las mal puestas.
+     Las que están bien quedan.
 4. Se prueba las veces que haga falta.
 
-### Qué explica cada error
+### Piezas y qué explica cada error
 
-| Pieza | Si está mal puesta | Dónde va |
+Si falta una pieza dice, por ejemplo, «Falta la biela», con el mismo «dónde va».
+
+| Motor en corte | Si está mal puesta | Dónde va |
 |---|---|---|
-| Biela | Así como está, se va a romper la biela. | En el medio: une el pistón con el cigüeñal. |
-| Pistón | Así como está, el pistón no puede subir y bajar. | Arriba, adentro del cilindro. |
-| Cigüeñal | Así como está, el motor no puede girar. | Abajo de todo. |
-| Bujía | Así como está, no hay chispa. | Arriba de todo, en el centro. |
-| Válvulas | Así como está, no entra el aire ni salen los gases. | Arriba, a los costados de la bujía. |
-| Freno (intruso) | El freno no va en el motor. | En las ruedas; se deja afuera. |
+| Biela | Se va a romper la biela. | En el medio: une el pistón con el cigüeñal. |
+| Pistón | El pistón no puede subir y bajar. | Adentro del cilindro. |
+| Cigüeñal | El motor no puede girar. | Abajo, en el centro. |
+| Bujía | No hay chispa. | Arriba, entre las dos válvulas. |
+| Válvula de admisión | No entra aire al cilindro. | Del lado azul, por donde entra el aire. |
+| Válvula de escape | No salen los gases. | Del lado marrón, por donde sale el humo. |
+| Árbol de levas | Las válvulas no se abren. | Arriba de todo. |
+| Cárter | Se pierde todo el aceite. | Abajo de todo. |
 
-Si falta una pieza: «Falta la biela», con el mismo «dónde va». Si hay varios problemas se explican de a uno, en el
-orden de la tabla.
+| Distribución | Si está mal puesta | Dónde va |
+|---|---|---|
+| Engranaje grande | Las válvulas se abren a destiempo. | Arriba, en el árbol de levas. |
+| Engranaje chico | El cigüeñal no puede mover la correa. | Abajo, en el cigüeñal. |
+| Correa dentada | Los engranajes no giran juntos. | En el medio: abraza los engranajes. |
+| Tensor | La correa queda floja y se sale. | A la izquierda. |
+| Bomba de agua | El agua no circula y el motor se recalienta. | A la derecha. |
+| Correa lisa (no va) | Patina. | En el alternador. |
+
+| Embrague | Si está mal puesta | Dónde va |
+|---|---|---|
+| Volante | El embrague no tiene dónde apoyarse. | Pegado al motor. |
+| Disco | El motor gira pero la fuerza no llega a las ruedas. | Entre el volante y el plato. |
+| Plato | Nada aprieta el disco y el embrague patina. | Después del disco. |
+| Crapodina | No se puede apretar el embrague. | En el eje, entre el plato y la horquilla. |
+| Horquilla | El pedal no mueve nada. | Al lado de la caja. |
+| Bujía (no va) | No va en el embrague. | En la tapa del motor. |
+| Marcas sin juntar | La chispa salta a destiempo. | Girar hasta que queden enfrentadas. |
 
 ### Niveles
 
-| Nivel | Piezas | Guía |
-|---|---|---|
-| 1 | Pistón, biela y cigüeñal | Silueta de cada pieza en su lugar |
-| 2 | Las mismas | Lugares vacíos, sin silueta |
-| 3 | Más bujía y válvulas | Con silueta |
-| 4 | Las cinco | Sin silueta |
-| 5 | Las cinco y una que no va | Sin silueta |
+| Nivel | Motor en corte | Distribución | Embrague | Guía |
+|---|---|---|---|---|
+| 1 | 3 piezas | 3 | 3 | Silueta de cada pieza en su lugar |
+| 2 | Las mismas 3 | Las mismas 3 | Las mismas 3 | Sin silueta |
+| 3 | 6 | 5 | 5 | Con silueta |
+| 4 | Las mismas 6 | Las mismas 5 | Las mismas 5 | Sin silueta |
+| 5 | 8 | 5 y una que no va | 5 y una que no va | Sin silueta |
 
-Es un esquema de un cilindro, no una guía de reparación.
+Las piezas que un nivel no pide ya están puestas. Son esquemas simplificados, no una guía de reparación.
+
+### Dibujos
+
+Metal con luz y sombra, el motor cortado en rojo como los motores de escuela, y piezas con sus detalles: aros, resortes,
+dientes, remaches y rosca. Son dibujos propios en SVG, hechos por código, sin fotos ni marcas. Los nombres se escriben
+siempre al lado del dibujo.
 
 ### Progreso e historial
 
-- Una partida es un motor, no tres rondas.
-- `aciertos` son las piezas bien puestas en el **primer** encendido; `objetivos`, las del nivel.
+- Una partida es un armado, no tres rondas.
+- `aciertos` son las piezas bien puestas en el **primer** intento; `objetivos`, las del nivel.
 - Sube de nivel con las mismas reglas que los otros juegos (PRO-01). Bajar se ofrece, nunca se impone.
 
 ### Base para las próximas secciones
@@ -65,7 +99,7 @@ un campo opcional, `armado`, y los 8 juegos actuales no cambian.
 
 | Sección | Qué se arma | Cómo se prueba | Cuándo |
 |---|---|---|---|
-| Armar el motor | Piezas del motor | Encender | En este plan |
+| Motor en corte, Distribución, Embrague | Sección 2 | Encender | En este plan |
 | Conectar las luces | Batería, llave, fusible, cables y faro | Prender las luces | La siguiente |
 | Armar los frenos | Disco, pastillas, pinza y rueda | Pisar el freno | Después |
 
@@ -79,7 +113,7 @@ Luces y frenos se hacen cada una en su rama y su PR, con sus textos revisados po
 - **Juego:** Volver, Sonido y Ayuda arriba; la consigna con su parlante; el tablero; un botón grande.
 - **Avance:** un camión que va hacia la llegada, en lugar de «Ronda 1 de 3».
 - **Errores:** «Casi, probá de nuevo», sin rojo ni cruces como señal principal.
-- **Herramientas, repuestos y camiones** a color, sin cambiar sus nombres ni sus identificadores.
+- **Herramientas, repuestos y camiones** con el mismo detalle que las piezas del motor, sin cambiar sus nombres ni sus identificadores.
 - Se mantienen: 360×560 sin desplazar, contraste 7:1 en los juegos, letra al 200%, sin conexión y sin otros dominios.
 
 ### Ejemplo animado
@@ -96,17 +130,21 @@ no aparece. Nunca habla solo.
 
 ## 4. Sonido
 
-Todos se generan por código en el momento: no hay archivos, ni licencias de terceros, ni pedidos a otros sitios.
+Todos se generan por código en el momento: no hay archivos, ni licencias de terceros, ni pedidos a otros sitios. Usan
+síntesis FM, la técnica del chip de sonido del Sega, en estéreo y con algo de ambiente.
 
 | Sonido | Cuándo |
 |---|---|
-| Toque suave | Al tomar una pieza o elegir una opción |
-| Golpecito metálico | Al encajar una pieza |
+| Golpe corto de metal | Al tomar una pieza o elegir una opción |
+| Encastre de dos golpes | Al colocar una pieza |
+| Trinquete | Al girar el volante en la puesta a punto |
 | Burro de arranque | Al tocar Encender |
-| Motor en marcha | Cuando arranca, unos 4 segundos |
+| Motor de cuatro cilindros | Cuando arranca: acelera y queda regulando, unos 6 segundos |
 | Dos notas suaves | «Casi, probá de nuevo» |
-| Festejo y bocina | Al terminar bien |
+| Festejo con bronces, bajo y batería, y bocina de camión | Al terminar bien |
 
+- Si no alcanza para lo que se busca, el paso siguiente son grabaciones de uso libre, servidas desde el sitio y con su
+  licencia en Acerca de.
 - Nunca es la única señal: todo se ve y se lee también.
 - Se apaga con un toque desde cualquier juego y desde Ajustes; queda recordado.
 - Se corta al salir, al bloquear el teléfono o al cambiar de aplicación.
@@ -121,16 +159,17 @@ Todos se generan por código en el momento: no hay archivos, ni licencias de ter
 | D2 | «Jugar» elige solo el juego y el nivel | Sí; «Elegir un juego» queda como segunda opción |
 | D3 | Primera ronda de práctica guiada, que señala dónde tocar | Sí, sólo la primera vez en cada juego |
 | D4 | Pista cuando la persona se traba | Sí: a los dos errores iguales, **ofrece** ayuda; no la da sola |
-| D5 | Publicar el motor antes que el rediseño | Sí: sale con su estilo Ruta y el resto lo alcanza después |
+| D5 | Publicar los tres juegos de motor antes que el rediseño | Sí: salen con su estilo Ruta y el resto los alcanza después |
+| D6 | La puesta a punto es juntar la marca del volante con la fija, después de montar el embrague | Sí; si se refería a la correa de distribución, pasa a ese ejercicio |
 
 ## 6. Fases
 
-### PR 1 — Armar el motor · rama `feat/ruta-y-motor`
+### PR 1 — Taller de motores · rama `feat/ruta-y-motor`
 
-- **F1 · Reglas y pruebas.** Motor de armado, datos del motor y sus reglas en `docs/spec/`. `verificar:contenido` arma
-  1.000 veces cada nivel, bien y con errores.
-- **F2 · Juego.** Dibujo en corte, arrastre, toque y teclado, error explicado, arranque, festejo, sonidos, ejemplo
-  animado y voz. Entra en Elegir ejercicios y en Entrenar hoy.
+- **F1 · Reglas y pruebas.** Motor de armado, datos de los tres ejercicios y sus reglas en `docs/spec/`.
+  `verificar:contenido` arma 1.000 veces cada nivel, bien y con errores.
+- **F2 · Juegos.** Dibujos, arrastre, toque y teclado, error explicado, puesta a punto, arranque, festejo, sonidos,
+  ejemplo animado y voz. Entran en Elegir ejercicios y en Entrenar hoy.
 - **F3 · Publicación y cierre.** Configuración de Cloudflare Workers en el repositorio (reemplaza P03), verificación
   completa, guía de Android y PR.
 
@@ -138,7 +177,7 @@ Todos se generan por código en el momento: no hay archivos, ni licencias de ter
 
 - **F4 · Base.** Colores, letra, botones, carteles, portada, Elegir, Hoy, Historial y Ajustes.
 - **F5 · Los 8 juegos.** Objetos a color, ejemplo animado de cada uno, voz, sonidos, avance y textos de error.
-- **F6 · Guía y cierre.** D2, D3 y D4, si se aprueban; verificación completa, capturas y walkthrough.
+- **F6 · Guía y cierre.** D2, D3 y D4, si se aprueban, en los 11 juegos; verificación completa, capturas y walkthrough.
 
 El merge de cada PR lo hace la persona.
 
