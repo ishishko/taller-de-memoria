@@ -1,6 +1,6 @@
 # Prueba en Android
 
-Con Chrome, en el teléfono, sobre la dirección publicada o la vista previa del PR. Lleva unos 15 minutos. Si algo
+Con Chrome, en el teléfono, sobre la dirección publicada o la vista previa del PR. Lleva unos 25 minutos. Si algo
 no da lo esperado, anotar el número de paso, el juego y el nivel.
 
 ## Empezar
@@ -25,20 +25,34 @@ no da lo esperado, anotar el número de paso, el juego y el nivel.
 10. En **Control de calidad**, elegir la modalidad Ojo fino.
 11. Jugar a **Pedido de repuestos** y después a otro juego. **Esperado:** aparece "¿Te acordás del pedido?".
 
+## Taller de motores
+
+12. Abrir **Motor en corte** y tocar **Jugar**. **Esperado:** una mano muestra cómo se hace. Marcar **No mostrar más hoy** y
+    tocar **Empezar**.
+13. Arrastrar una pieza a un lugar equivocado y tocar **Encender**. **Esperado:** suena el burro, no arranca, dice qué pasa y
+    dónde va; la pieza vuelve y las que estaban bien quedan.
+14. Poner las demás tocando la pieza y después su lugar, y tocar **Encender**. **Esperado:** arranca, se mueve y festeja, con
+    motor, aplausos y bocina. Escuchar si el volumen es cómodo y si suena a motor.
+15. Mientras suena, bloquear el teléfono. **Esperado:** se corta.
+16. Tocar la nota musical. **Esperado:** queda tachada y no suena nada más, tampoco al volver a entrar.
+17. Tocar el parlante. **Esperado:** lee la consigna en español. Si no hay parlante, el teléfono no tiene voz en español.
+18. Jugar **Embrague y puesta a punto**. **Esperado:** después de **Montar**, se gira el volante hasta juntar las marcas.
+19. Repetir en el nivel 5 de los tres. **Esperado:** las piezas se agarran y se sueltan sin errarle.
+
 ## Instalar y usar sin conexión
 
-12. En **Ajustes**, tocar **Instalar**, o usar el menú de Chrome. **Esperado:** queda el icono en la pantalla de inicio
+20. En **Ajustes**, tocar **Instalar**, o usar el menú de Chrome. **Esperado:** queda el icono en la pantalla de inicio
     y abre sin la barra del navegador.
-13. Poner modo avión, cerrar todo y abrir desde el icono. **Esperado:** se puede jugar cualquier juego.
-14. Sacar el modo avión.
+21. Poner modo avión, cerrar todo y abrir desde el icono. **Esperado:** se puede jugar cualquier juego, y el motor suena.
+22. Sacar el modo avión.
 
 ## Datos
 
-15. En **Ajustes**, tocar **Descargar copia**. **Esperado:** un archivo en Descargas.
-16. Tocar **Borrar todo** y confirmar; mirar que Historial quede vacío.
-17. Tocar **Restaurar copia** y elegir el archivo. **Esperado:** vuelve el historial.
+23. En **Ajustes**, tocar **Descargar copia**. **Esperado:** un archivo en Descargas.
+24. Tocar **Borrar todo** y confirmar; mirar que Historial quede vacío.
+25. Tocar **Restaurar copia** y elegir el archivo. **Esperado:** vuelve el historial.
 
 ## Letra grande
 
-18. En los ajustes del teléfono, poner la letra al máximo y abrir el sitio. **Esperado:** se desplaza más, pero
+26. En los ajustes del teléfono, poner la letra al máximo y abrir el sitio. **Esperado:** se desplaza más, pero
     ningún texto queda cortado y los botones se ven completos.

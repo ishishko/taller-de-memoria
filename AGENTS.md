@@ -15,7 +15,7 @@ El repositorio es público. No se escriben datos personales en código, document
 ## Stack
 
 Vue 3, Vite, TypeScript estricto, Vue Router y Pinia; Vitest, Playwright y axe. Se publica en
-Cloudflare Pages desde `main`.
+Cloudflare Workers desde `main`.
 
 ## Comandos
 

@@ -35,3 +35,8 @@ Después de la primera visita, todas las pantallas y los juegos abren sin conexi
 Una versión nueva se ofrece fuera de las partidas y se aplica sólo cuando la persona la acepta.
 - Código: src/App.vue, vite.config.ts
 - Pruebas: pruebas/instalable.spec.ts
+
+### INF-07 · Publicación en Cloudflare Workers
+Cada cambio en `main` se publica solo, como archivos, en el Worker `taller-de-memoria`. La configuración está en el repositorio. Compila con `npm run build` y publica con `npx wrangler deploy`.
+- Código: wrangler.jsonc
+- Pruebas: sin prueba — la publicación la hace Cloudflare; se comprueba con `npx wrangler deploy --dry-run`

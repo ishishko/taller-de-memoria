@@ -5,8 +5,12 @@ const celular = { viewport: { width: 360, height: 560 }, hasTouch: true }
 export default defineConfig({
   testDir: 'pruebas',
   testMatch: '*.spec.ts',
+  // Cada prueba abre su propio navegador limpio: no dependen entre sí.
+  fullyParallel: true,
   forbidOnly: !!process.env.CI,
   reporter: 'list',
+  // Casi todo el tiempo es espera de animaciones, no cálculo.
+  workers: process.env.CI ? 4 : 6,
   use: { baseURL: 'http://localhost:4173', trace: 'retain-on-failure', actionTimeout: 10_000 },
   projects: [
     { name: 'chrome-celular', use: { browserName: 'chromium', ...celular } },

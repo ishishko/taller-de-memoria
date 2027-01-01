@@ -56,6 +56,7 @@ Antes de modificar una ruta, leer sus reglas. En la tabla por ruta se lee la fil
 | src/pantallas/PantallaAjustes.vue | datos/reglas.md |
 | src/App.vue | _transversal/infraestructura/reglas.md |
 | src/** | _transversal/infraestructura/reglas.md |
+| wrangler.jsonc | _transversal/infraestructura/reglas.md |
 | public/** | _transversal/infraestructura/reglas.md |
 | pruebas/** | _transversal/pruebas/reglas.md |
 | scripts/sonidos.py | sonido/reglas.md |

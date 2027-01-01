@@ -46,6 +46,7 @@ como `"<juego>/<modalidad>": ["n1"]`.
 | `orden` | `pasos` | Hasta 8 |
 | `falta` | `piezas`, `tableros`, `opciones` | Hasta 12 piezas; 4 opciones |
 | `control` | `iguales`, `total`, `columnas`, `diferencias` | Hasta 5×5; el total, por lo menos el doble de las iguales |
+| `corte`, `distribucion`, `embrague` | `piezas`, `silueta`, `ajenas` | Hasta 8 piezas; las `ajenas` tienen que estar en `seccion.piezas` |
 | `engranajes` | `minimo`, `maximo`, `correas`, `casos` | Hasta 6 engranajes; 8 casos |
 
 Son una guía: la que decide es la verificación.
@@ -56,6 +57,46 @@ Son una guía: la que decide es la verificación.
   orden deducible y sin ser una instrucción de reparación.
 - **Herramienta, repuesto o camión:** la silueta en `src/catalogo/dibujos.ts`, con su origen y autor, y el nombre en
   `src/catalogo/objetos.ts`. Hasta 10 letras; las herramientas, hasta 8. Aparece en los juegos que usan esa categoría.
+
+## Una sección de armado
+
+Luces, frenos o cualquier mecanismo donde se pone cada pieza en su lugar. El motor, la pantalla, el arrastre, los sonidos
+y el ejemplo ya están: una sección es una carpeta con datos y dibujos.
+
+1. **Carpeta** `src/juegos/<seccion>/`, copiando `src/juegos/corte/`, que tiene tres archivos.
+2. **`contenido.ts`**, los textos y los niveles:
+
+   ```ts
+   export const seccion = {
+     piezas: {
+       faro: {
+         nombre: 'Faro',                                // hasta 16 letras; palabras de hasta 9
+         con: 'el faro',                                // «Falta el faro.», «Ahora tocá dónde va el faro.»
+         mal: 'Así como está, no alumbra.',             // qué pasa si está en otro lugar
+         va: 'El faro va adelante, al final del cable.', // dónde va
+       },
+     },
+     orden: ['bateria', 'llave', 'faro'],               // en qué orden se explican los problemas; sin las ajenas
+     punto: false,                                      // true suma la puesta a punto
+     boton: 'Encender',
+   } satisfies Seccion
+   ```
+
+   Cada nivel dice qué `piezas` se ponen, si hay `silueta` y qué `ajenas` se mezclan. Las que no pide ya están puestas.
+3. **`dibujos.ts`**, un `DibujoArmado` (`src/juegos/armado/dibujo.ts`): la `caja` del dibujo, `piezas` centradas en 0,0,
+   `lugares` donde se sueltan, `donde` para el lector de pantalla, el `fondo` y `pose`, que da la posición de cada pieza
+   según los grados. Los metales y bulones están en `src/juegos/armado/metal.ts`. Dibujos propios, sin marcas. Un dibujo
+   apaisado lleva `ancho: true` y las piezas van abajo.
+4. **`index.ts`:** `id`, un `orden` libre, nombre, descripción, y en `ejemploDeArmado` las piezas del nivel 1 y cuál pone
+   la mano.
+5. **Pruebas:** los niveles en `publicado.json`, el `id` en `deArmado` (`pruebas/apoyo.ts`) y una línea en
+   `pruebas/jugadores.ts` con `armador`.
+6. **Regla:** una fila en `docs/spec/INDICE.md` que lleve a `juegos/armado/reglas.md`. Sólo se escribe una regla nueva si la
+   sección hace algo que las otras no.
+7. Verificar. Arma 1.000 veces cada nivel, bien y con errores, y avisa si falta un texto. Los textos los revisa la persona
+   antes de publicar.
+
+Si en lugar de encender el motor tiene que pasar otra cosa, como prenderse una luz, eso sí es código y necesita plan.
 
 ## Verificar
 
