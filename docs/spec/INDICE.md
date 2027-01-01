@@ -15,6 +15,13 @@ Antes de modificar una ruta, leer sus reglas. En la tabla por ruta se lee la fil
 | [Sesión](sesion/reglas.md) | Etapas, ayudas, pausa y Atrás |
 | [Datos](datos/reglas.md) | Qué se guarda, fallas y copias |
 | [Banco de herramientas](juegos/banco/reglas.md) | Reglas del juego |
+| [Pedido de repuestos](juegos/pedido/reglas.md) | Reglas del juego |
+| [Cajas del taller](juegos/cajas/reglas.md) | Reglas del juego |
+| [Camiones en el depósito](juegos/camiones/reglas.md) | Reglas del juego |
+| [Orden de trabajo](juegos/orden/reglas.md) | Reglas del juego |
+| [¿Qué pieza falta?](juegos/falta/reglas.md) | Reglas del juego |
+| [Control de calidad](juegos/control/reglas.md) | Reglas del juego |
+| [Engranajes](juegos/engranajes/reglas.md) | Reglas del juego |
 
 ## Por ruta
 
@@ -22,6 +29,13 @@ Antes de modificar una ruta, leer sus reglas. En la tabla por ruta se lee la fil
 |---|---|
 | src/juegos/** | contenido/reglas.md |
 | src/juegos/banco/** | juegos/banco/reglas.md, contenido/reglas.md |
+| src/juegos/pedido/** | juegos/pedido/reglas.md, contenido/reglas.md |
+| src/juegos/cajas/** | juegos/cajas/reglas.md, contenido/reglas.md |
+| src/juegos/camiones/** | juegos/camiones/reglas.md, contenido/reglas.md |
+| src/juegos/orden/** | juegos/orden/reglas.md, contenido/reglas.md |
+| src/juegos/falta/** | juegos/falta/reglas.md, contenido/reglas.md |
+| src/juegos/control/** | juegos/control/reglas.md, contenido/reglas.md |
+| src/juegos/engranajes/** | juegos/engranajes/reglas.md, contenido/reglas.md |
 | src/catalogo/** | catalogo/reglas.md |
 | src/sesion/** | sesion/reglas.md |
 | src/componentes/** | contenido/reglas.md |

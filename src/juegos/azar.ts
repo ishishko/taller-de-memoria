@@ -30,3 +30,6 @@ export function elegir<T>(lista: readonly T[], cantidad: number, azar: Azar): T[
   if (cantidad > lista.length) throw new Error(`Se pidieron ${cantidad} elementos y hay ${lista.length}`)
   return mezclar(lista, azar).slice(0, cantidad)
 }
+
+/** Azar con semilla nueva, para jugar. */
+export const azarNuevo = (): Azar => azarDesde(crypto.getRandomValues(new Uint32Array(1))[0] ?? 1)

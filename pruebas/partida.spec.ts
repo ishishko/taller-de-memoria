@@ -165,3 +165,25 @@ test('DAT-02: si el navegador no deja guardar, avisa y se juega igual', async ({
   await jugarRonda(page, 'banco', (s) => page.locator(s).click())
   await expect(page.getByRole('heading', { name: 'Bien hecho' })).toBeVisible()
 })
+
+test('CTR-02, SES-02: la pista de Control dice cuántas hay y se registra como ayuda', async ({ page }) => {
+  await conDatos(page, {})
+  await page.goto('/jugar/control/clasico')
+  await page.locator(principal).click()
+  await page.getByRole('button', { name: 'Pista' }).click()
+  await expect(page.getByText('Hay 3 iguales. Marcaste 0.')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Pista' })).toHaveCount(0)
+  await jugarRonda(page, 'control', (s) => page.locator(s).click())
+  expect((await leerDatos(page)).rondas[0]).toMatchObject({ ayudas: 1, precision: 1 })
+})
+
+test('ENG-03: la pista de Engranajes muestra el segundo sólo en ese caso', async ({ page }) => {
+  await conDatos(page, {})
+  await page.goto('/jugar/engranajes/clasico')
+  await page.locator(principal).click()
+  await page.getByRole('button', { name: 'Pista' }).click()
+  await expect(page.getByText(/Pista: el segundo gira a la/)).toBeVisible()
+  await page.locator('[data-opcion="derecha"]').click()
+  await page.locator(principal).click()
+  await expect(page.getByText(/Pista: el segundo gira a la/)).toHaveCount(0)
+})
