@@ -22,11 +22,11 @@ El `id` de un nivel, modalidad u objeto publicado no cambia. El orden de los niv
 - Motivo: se agregan niveles todos los días y el progreso guardado en cada teléfono tiene que seguir valiendo.
 
 ### CON-04 · Todo el contenido se verifica solo
-Cada nivel genera 1.000 rondas válidas con semillas distintas; responder bien da 1, no responder da 0 y marcar todo da 0.
+Cada nivel genera 1.000 rondas válidas con semillas distintas; responder bien da 1, no responder da 0 y marcar todo da 0. Salen por lo menos 20 rondas distintas, o todas las posibles si el nivel tiene menos.
 - Código: src/juegos/contratos.ts
 - Pruebas: pruebas/contenido/contenido.test.ts
 
 ### CON-05 · El tablero entra en 360×560
-En cada nivel, todo lo que hay que observar se ve sin desplazar en 360×560. En Control de calidad y Engranajes, también al responder. La letra es propia y se sirve desde el sitio, así la medida es la misma en todos los equipos.
+En cada nivel, todo lo que hay que observar se ve sin desplazar en 360×560. En Control de calidad, Engranajes y los juegos de armado, también al responder. La letra es propia y se sirve desde el sitio, así la medida es la misma en todos los equipos.
 - Código: src/estilos/tablero.css, src/estilos/base.css
 - Pruebas: pruebas/contenido.spec.ts, pruebas/inicio.spec.ts

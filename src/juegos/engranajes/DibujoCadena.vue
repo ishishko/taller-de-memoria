@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { girar } from '../../catalogo/movimiento'
+import { engranaje } from '../armado/metal'
 import { giroDe, type Caso } from './motor'
 
 /** `mostrar` son los engranajes cuyo giro se dibuja; el último lleva un signo de pregunta si no está. */
@@ -40,21 +42,17 @@ const correas = computed(() =>
     ]
   }),
 )
-const engranaje = (() => {
-  const lados: string[] = []
-  for (let i = 0; i < DIENTES * 4; i++) {
-    const angulo = (i / (DIENTES * 4)) * Math.PI * 2
-    const radio = i % 4 < 2 ? RADIO : RADIO - 4
-    lados.push(`${(Math.cos(angulo) * radio).toFixed(1)} ${(Math.sin(angulo) * radio).toFixed(1)}`)
-  }
-  return `M${lados.join('L')}z`
-})()
+const pieza = engranaje(RADIO, DIENTES, { centro: 5 })
+/** CAT-03: giran sólo cuando ya se ve para qué lado va cada uno; antes sería dar la respuesta. */
+const resuelta = computed(() => puntos.value.every((_, i) => props.mostrar.includes(i)))
+const girando = (i: number) => (resuelta.value ? girar(0, 0, pieza, giroDe(props.caso, i) === 'izquierda' ? -1 : 1) : pieza)
 </script>
 
 <template>
-  <svg :viewBox="caja" aria-hidden="true" focusable="false">
+  <svg :data-vivo="resuelta || undefined" :viewBox="caja" aria-hidden="true" focusable="false">
     <g v-for="(p, i) in puntos" :key="i" :transform="`translate(${p.x} ${p.y})`">
-      <path :d="engranaje" class="metal" :class="{ ultimo: i === puntos.length - 1 }" />
+      <circle v-if="i === puntos.length - 1" :r="RADIO + 2.5" class="ultimo" />
+      <g v-html="girando(i)" />
     </g>
     <path v-for="d in correas" :key="d" :d="d" class="correa" />
     <g v-for="(p, i) in puntos" :key="`giro-${i}`" :transform="`translate(${p.x} ${p.y})`">
@@ -79,12 +77,9 @@ svg {
   height: 100%;
 }
 
-.metal {
-  fill: #5b6a76;
-}
-
 .ultimo {
-  fill: var(--color-principal);
+  fill: var(--color-luz);
+  stroke: var(--color-texto);
 }
 
 .tapa {
@@ -93,8 +88,8 @@ svg {
 
 .correa {
   fill: none;
-  stroke: #8a1c12;
-  stroke-width: 4;
+  stroke: #1d2429;
+  stroke-width: 4.5;
 }
 
 .flecha {

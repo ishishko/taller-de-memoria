@@ -29,3 +29,8 @@ Una copia se valida completa antes de reemplazar los datos: estructura, tipos, n
 Al guardar la primera ronda se pide almacenamiento persistente. Ajustes permite descargar una copia, restaurarla y borrar todo, siempre con confirmación antes de reemplazar o borrar.
 - Código: src/datos/useDatos.ts, src/pantallas/PantallaAjustes.vue
 - Pruebas: pruebas/ajustes.spec.ts
+
+### DAT-06 · Lo nuevo no invalida lo guardado
+Un campo que se agrega es opcional: los datos y las copias de una versión anterior siguen valiendo sin migrar. «No mostrar más hoy» se guarda por juego con el día local y vence al día siguiente.
+- Código: src/datos/modelo.ts, src/datos/copia.ts, src/componentes/Ejemplo.vue
+- Pruebas: src/datos/copia.test.ts, pruebas/armado.spec.ts

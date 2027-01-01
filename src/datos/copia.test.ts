@@ -112,6 +112,23 @@ describe('copia de los datos', () => {
     }
   })
 
+  test('DAT-06: los datos de la versión anterior, sin ejemplos ocultos, siguen valiendo iguales', () => {
+    expect(completa()).not.toHaveProperty('ejemplos')
+    expect(validarDatos(completa())).toEqual({ ok: true, valor: completa() })
+  })
+
+  test('DAT-06: los ejemplos ocultos van y vuelven en la copia, y si están dañados se rechaza', () => {
+    const conEjemplos = { ...completa(), ejemplos: { corte: '2027-01-10' } }
+    expect(importar(exportar(conEjemplos))).toEqual({ ok: true, valor: conEjemplos })
+    expect(validarDatos({ ...completa(), ejemplos: { corte: 3 } })).toEqual(rechazo)
+  })
+
+  test('DAT-06: el repaso de un nivel va y vuelve en la copia, y si está dañado se rechaza', () => {
+    const con = (repaso: unknown) => ({ ...completa(), progreso: { 'banco/clasico': { nivel: 'n2', fijo: false, bien: 0, mal: 0, repaso } } })
+    expect(importar(JSON.stringify(con(2)))).toEqual({ ok: true, valor: con(2) })
+    expect(validarDatos(con('dos'))).toEqual(rechazo)
+  })
+
   test('DAT-04: validar no modifica la entrada', () => {
     const entrada = conSobrantes()
     expect(validarDatos(entrada)).toMatchObject({ ok: true })

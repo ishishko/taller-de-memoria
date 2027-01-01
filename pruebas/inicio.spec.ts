@@ -48,7 +48,7 @@ test('INF-04: una dirección desconocida lleva a Inicio', async ({ page }) => {
 
 test('INF-04: un juego desconocido lleva a la lista de ejercicios', async ({ page }) => {
   await page.goto('/jugar/no-existe/clasico')
-  await expect(page.getByRole('heading', { name: 'Elegir ejercicios' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Elegir un juego' })).toBeVisible()
 })
 
 test('INF-01, INF-02: todo el recorrido, sin errores, pedidos a otros dominios ni cookies', async ({ page, baseURL }) => {
@@ -74,12 +74,16 @@ test('INF-01, INF-02: todo el recorrido, sin errores, pedidos a otros dominios n
   expect(await page.context().cookies()).toEqual([])
 })
 
-test('CON-05: la letra propia carga y se usa en todo el sitio', async ({ page }) => {
+test('CON-05: cada pantalla usa su letra propia, ya cargada', async ({ page }) => {
+  const usada = (selector: string) =>
+    page.evaluate(async (s) => {
+      await document.fonts.ready
+      const letra = getComputedStyle(document.querySelector(s)!).fontFamily.split(',')[0]!
+      const estados = [...document.fonts].filter((f) => f.family === letra).map((f) => f.status)
+      return [letra, ...estados]
+    }, selector)
   await page.goto('/')
-  await page.evaluate(() => document.fonts.ready)
-  const letra = await page.evaluate(() => ({
-    cargada: [...document.fonts].map((f) => `${f.family}: ${f.status}`),
-    usada: getComputedStyle(document.body).fontFamily.split(',')[0],
-  }))
-  expect(letra).toEqual({ cargada: ['Inter: loaded'], usada: 'Inter' })
+  expect(await usada('body')).toEqual(['Overpass', 'loaded'])
+  await page.goto('/jugar/corte/clasico')
+  expect(await usada('.ejemplo')).toEqual(['Overpass', 'loaded'])
 })

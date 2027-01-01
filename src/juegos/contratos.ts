@@ -1,4 +1,7 @@
 import type { Component } from 'vue'
+import type { IdObjeto } from '../catalogo/objetos'
+import type { DibujoArmado } from './armado/dibujo'
+import type { Seccion } from './armado/motor'
 import type { Azar } from './azar'
 
 export interface Nivel<P> {
@@ -43,6 +46,8 @@ export interface Motor<P, R, A> {
   corregir(ronda: R, respuesta: A): Correccion
   /** Problemas de una ronda generada; vacío si es válida. Lo usa verificar:contenido. */
   validar(ronda: R, params: P): string[]
+  /** CON-04: cuántas rondas distintas existen, sólo si un nivel puede tener menos de 20. */
+  variantes?(params: P): number
   /** Marcar todo, sólo en juegos de selección múltiple: no tiene que dar ventaja. */
   respuestaTodo?(ronda: R): A
 }
@@ -57,6 +62,30 @@ export interface PropsVista<R, A> {
   pista: boolean
 }
 
+/** Lo que muestra el ejemplo en un momento. */
+export interface EscenaEjemplo<A> {
+  respuesta: A
+  paso: Paso | null
+  /** Sólo en los de armado. */
+  elegida?: string
+  andando?: boolean
+}
+
+export interface PasoEjemplo<A> {
+  dice: string
+  /** Selector dentro del tablero de lo que toca la mano, o `boton`. */
+  toca: string
+  luego: EscenaEjemplo<A>
+}
+
+/** Ejemplo animado: una ronda fija que se resuelve sola con el mismo tablero del juego (SES-07). */
+export interface Ejemplo<R, A> {
+  ronda: R
+  boton: string
+  inicio: EscenaEjemplo<A>
+  pasos: readonly PasoEjemplo<A>[]
+}
+
 export interface Recuerdo {
   objetivos: string[]
   /** Objetos que ya aparecieron y no pueden ser opciones incorrectas del recuerdo. */
@@ -68,14 +97,23 @@ export interface Juego<P = any, R = any, A = any> {
   orden: number
   nombre: string
   capacidad: string
+  /** Objeto del catálogo que lo representa en las listas. */
+  dibujo: IdObjeto
   grupo: 'memoria' | 'atencion' | 'razonamiento'
   descripcion: string
-  explicacion: readonly string[]
   ayuda: 'volver-a-mirar' | 'pista'
   /** También al responder, todo el tablero tiene que entrar sin desplazar. */
   responderSinDesplazar: boolean
   motor: Motor<P, R, A>
   modalidades: readonly Modalidad<P>[]
   vista: Component
+  ejemplo: Ejemplo<R, A>
+  /**
+   * SES-08: `data-opcion` que conviene tocar ahora en un paso de responder, o `null` si ya se puede confirmar.
+   * Los de armado tienen la suya en la pantalla.
+   */
+  guia?(ronda: R, respuesta: A, paso: Paso): string | number | null
+  /** Juego de armado: una partida es un solo armado y se reintenta hasta que arranca (ARM-02). */
+  armado?: { seccion: Seccion; dibujo: DibujoArmado }
   recuerdo?(ronda: R): Recuerdo
 }

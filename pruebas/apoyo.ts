@@ -7,6 +7,11 @@ export const niveles = Object.entries(publicado as Record<string, string[]>).fla
   return ids.map((nivel) => ({ juego, modalidad, nivel, clave }))
 })
 export const juegos = [...new Set(niveles.map((n) => n.juego))]
+/** Los de armado terminan cuando arranca el motor; el resto juega tres rondas. */
+export const deArmado = ['corte', 'distribucion', 'embrague']
+export const deRondas = juegos.filter((juego) => !deArmado.includes(juego))
+/** Título con el que cada juego dice que salió todo bien. */
+export const FINAL = /Bien hecho|gran mecánico/
 
 export const CLAVE = 'taller-de-memoria'
 

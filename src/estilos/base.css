@@ -1,24 +1,26 @@
 /* CON-05: letra propia, servida desde el sitio. Con la del sistema, el ancho de los nombres cambia en cada
    teléfono y los más largos se salían del casillero. */
 @font-face {
-  font-family: Inter;
+  font-family: Overpass;
   font-weight: 100 900;
   font-display: swap;
-  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+  src: url('@fontsource-variable/overpass/files/overpass-latin-wght-normal.woff2') format('woff2');
 }
 
+/* Estilo Ruta: cielo, carteles verdes y letra de señal vial. Sobre blanco, todo texto llega a 7:1 (PRU-02). */
 :root {
-  --color-fondo: #f7f5ef;
+  --color-fondo: #bfe6fa;
   --color-superficie: #ffffff;
-  --color-texto: #14202b;
-  --color-principal: #14324a;
-  --color-borde: #5b6a76;
-  --color-elegido: #dbe9f3;
-  --color-bien: #0b4f2c;
-  --color-bien-fondo: #e3f2e8;
-  --color-mal: #8a1c12;
-  --color-mal-fondo: #fbe9e6;
-  --color-aviso: #fff3cf;
+  --color-texto: #10242f;
+  --color-principal: #006039;
+  --color-borde: #10242f;
+  --color-elegido: #ffe98a;
+  --color-bien: #006039;
+  --color-bien-fondo: #dff3e7;
+  --color-casi: #7a5200;
+  --color-casi-fondo: #fff3cf;
+  --color-rojo: #a81d14;
+  --color-luz: #ffd21f;
 }
 
 *,
@@ -32,14 +34,16 @@ html {
   font-size: 125%;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
   margin: 0;
   background: var(--color-fondo);
   color: var(--color-texto);
-  font-family: Inter, system-ui, Roboto, 'Segoe UI', Arial, sans-serif;
-  line-height: 1.4;
+  font-family: Overpass, system-ui, Roboto, 'Segoe UI', Arial, sans-serif;
+  font-weight: 600;
+  line-height: 1.3;
   /* PRU-03: con la letra al doble, una palabra larga se parte antes que salirse de la pantalla. */
   overflow-wrap: anywhere;
 }
@@ -56,14 +60,19 @@ fieldset {
   margin: 0;
 }
 
+h1,
+h2 {
+  font-weight: 900;
+}
+
 h1 {
-  font-size: min(1.5rem, 12vw);
-  line-height: 1.2;
+  font-size: min(1.5rem, 11vw);
+  line-height: 1.1;
 }
 
 h2 {
-  font-size: min(1.2rem, 12vw);
-  line-height: 1.25;
+  font-size: min(1.2rem, 11vw);
+  line-height: 1.15;
 }
 
 h3 {
@@ -76,12 +85,12 @@ select {
 }
 
 a {
-  color: var(--color-principal);
+  color: inherit;
   text-underline-offset: 0.2em;
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-principal);
+  outline: 4px solid var(--color-texto);
   outline-offset: 3px;
 }
 
@@ -90,50 +99,60 @@ h1:focus,
   outline: none;
 }
 
+/* Un cartel blanco; el principal es un cartel de ruta, con su borde blanco por dentro. */
 .boton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
+  display: grid;
+  place-items: center;
   width: 100%;
-  min-height: 56px;
-  padding: 0.35rem 0.75rem;
-  border: 2px solid var(--color-principal);
-  border-radius: 10px;
-  background: var(--color-superficie);
-  color: var(--color-principal);
+  min-height: 52px;
+  padding: 6px 12px;
+  border: 3px solid var(--color-texto);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--color-texto);
   font: inherit;
-  font-weight: 700;
-  line-height: 1.15;
+  font-size: min(1rem, 11vw);
+  font-weight: 800;
+  line-height: 1.1;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
 }
 
 .boton.principal {
-  background: var(--color-principal);
-  color: var(--color-superficie);
+  --cartel: var(--color-principal);
+  min-height: 60px;
+  border: 0;
+  background: var(--cartel);
+  box-shadow:
+    inset 0 0 0 3px var(--cartel),
+    inset 0 0 0 6px #fff;
+  color: #fff;
+  font-size: min(1.25rem, 11vw);
+  font-weight: 900;
+}
+
+.boton.rojo {
+  --cartel: var(--color-rojo);
 }
 
 .boton:disabled {
-  border-style: dashed;
-  border-color: var(--color-borde);
-  background: none;
-  color: var(--color-texto);
+  --cartel: #47525a;
+  box-shadow: none;
   cursor: default;
 }
 
 .tarjeta {
   padding: 0.8rem;
-  border: 2px solid var(--color-borde);
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--color-superficie);
 }
 
 .aviso {
   padding: 0.6rem 0.8rem;
-  border-left: 6px solid var(--color-principal);
-  background: var(--color-aviso);
+  border-left: 8px solid var(--color-luz);
+  border-radius: 6px;
+  background: #fff;
 }
 
 .solo-lector {
@@ -143,4 +162,23 @@ h1:focus,
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+select {
+  min-height: 56px;
+  padding: 0 0.6rem;
+  border: 3px solid var(--color-texto);
+  border-radius: 12px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  accent-color: var(--color-principal);
 }

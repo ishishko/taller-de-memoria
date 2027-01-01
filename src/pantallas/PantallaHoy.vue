@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import Pagina from '../componentes/Pagina.vue'
+import TarjetaJuego from '../componentes/TarjetaJuego.vue'
 import { useHoy } from '../progresion/useHoy'
 
 const { ejercicios, siguiente, hayRecuerdo } = useHoy()
@@ -11,25 +12,22 @@ const hechos = computed(() => ejercicios.value.filter((e) => e.hecho).length)
 <template>
   <Pagina titulo="Entrenar hoy">
     <p v-if="siguiente">Tres juegos para hoy. Hacelos en el orden que quieras, o los que tengas ganas.</p>
-    <p v-else><strong>Listo por hoy.</strong> Si querés seguir, podés elegir cualquier ejercicio.</p>
+    <p v-else><strong>Listo por hoy.</strong> Si querés seguir, podés elegir cualquier juego.</p>
     <ul>
-      <li v-for="{ juego, modalidad, hecho } in ejercicios" :key="juego.id">
-        <RouterLink class="ejercicio" :to="`/jugar/${juego.id}/${modalidad}`">
-          <span><strong>{{ juego.nombre }}</strong><br />{{ juego.capacidad }}</span>
-          <strong v-if="hecho">✓ Hecho</strong>
-        </RouterLink>
+      <li v-for="{ juego, ruta, hecho } in ejercicios" :key="juego.id">
+        <TarjetaJuego :juego="juego" :a="ruta" :hecho="hecho" />
       </li>
       <li v-if="hayRecuerdo">
-        <RouterLink class="ejercicio" to="/recuerdo">
+        <RouterLink class="recuerdo" to="/recuerdo">
           <span><strong>¿Te acordás del pedido?</strong><br />Opcional, un minuto</span>
         </RouterLink>
       </li>
     </ul>
     <p v-if="hechos" role="status">Hiciste {{ hechos }} de {{ ejercicios.length }}.</p>
-    <RouterLink v-if="siguiente" class="boton principal" :to="`/jugar/${siguiente.juego.id}/${siguiente.modalidad}`">
+    <RouterLink v-if="siguiente" class="boton principal" :to="siguiente.ruta">
       {{ hechos ? 'Seguir' : 'Empezar' }}
     </RouterLink>
-    <RouterLink v-else class="boton principal" to="/ejercicios">Elegir ejercicios</RouterLink>
+    <RouterLink v-else class="boton principal" to="/ejercicios">Elegir un juego</RouterLink>
   </Pagina>
 </template>
 
@@ -41,17 +39,12 @@ ul {
   list-style: none;
 }
 
-.ejercicio {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0 0.6rem;
-  min-height: 64px;
-  padding: 0.5rem 0.8rem;
-  border: 2px solid var(--color-principal);
-  border-radius: 10px;
-  background: var(--color-superficie);
+.recuerdo {
+  display: block;
+  padding: 10px 14px;
+  border: 3px dashed var(--color-texto);
+  border-radius: 12px;
+  background: #fff;
   text-decoration: none;
 }
 </style>

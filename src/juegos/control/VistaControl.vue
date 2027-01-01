@@ -7,10 +7,10 @@ import { describir, type RespuestaControl, type RondaControl } from './motor'
 const props = defineProps<PropsVista<RondaControl, RespuestaControl>>()
 const emit = defineEmits<{ cambiar: [respuesta: RespuestaControl] }>()
 
-// CON-05: 328 px de alto libres en 360×560; el casillero sale de la cantidad de filas del nivel.
+// CON-05: 286 px de alto libres en 360×560; el casillero sale de la cantidad de filas del nivel.
 const casillero = computed(() => {
   const filas = Math.ceil(props.ronda.piezas.length / props.ronda.columnas)
-  return `${Math.min(104, Math.floor((328 - 8 * (filas - 1)) / filas))}px`
+  return `${Math.min(104, Math.floor((286 - 8 * (filas - 1)) / filas))}px`
 })
 const modelo = computed(() => describir(props.ronda.modelo))
 const igual = (i: number) => describir(props.ronda.piezas[i]!) === modelo.value
@@ -19,8 +19,8 @@ const marcada = (i: number) => props.respuesta.includes(i)
 const alternar = (i: number) =>
   emit('cambiar', marcada(i) ? props.respuesta.filter((r) => r !== i) : [...props.respuesta, i])
 const resultado = (i: number) => {
-  if (igual(i)) return marcada(i) ? { clase: 'bien', signo: '✓', texto: 'bien' } : { clase: 'mal', signo: '○', texto: 'faltó marcarla' }
-  return marcada(i) ? { clase: 'mal', signo: '✗', texto: 'no era igual' } : { clase: '', signo: '', texto: '' }
+  if (igual(i)) return marcada(i) ? { clase: 'bien', signo: '✓', texto: 'bien' } : { clase: 'casi', signo: '○', texto: 'faltó marcarla' }
+  return marcada(i) ? { clase: 'casi', signo: '–', texto: 'no era igual' } : { clase: '', signo: '', texto: '' }
 }
 </script>
 
@@ -32,7 +32,7 @@ const resultado = (i: number) => {
       <!-- CTR-02: la pista cuenta lo marcado, sin decir si está bien. -->
       <template v-if="pista">Hay {{ iguales }} iguales. Marcaste {{ respuesta.length }}.</template>
       <template v-else-if="paso">Marcaste {{ respuesta.length }}.</template>
-      <template v-else>✓ bien · ○ faltó · ✗ no era</template>
+      <template v-else>✓ bien · ○ faltó · – no era</template>
     </p>
   </div>
   <ul class="tablero" data-tablero :style="{ '--columnas': ronda.columnas }">
@@ -89,8 +89,8 @@ const resultado = (i: number) => {
   --fondo-pieza: var(--color-bien-fondo);
 }
 
-.mal {
-  --fondo-pieza: var(--color-mal-fondo);
+.casi {
+  --fondo-pieza: var(--color-casi-fondo);
 }
 
 .signo {

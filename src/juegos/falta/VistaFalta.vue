@@ -42,7 +42,7 @@ const elegir = (id: string) =>
   <ol v-else class="revision">
     <li v-for="(t, i) in ronda.tableros" :key="i" class="tarjeta">
       <p>
-        <strong>{{ respuesta[i] === t.piezas[t.falta] ? '✓ Bien' : '✗ Mal' }}, tablero {{ i + 1 }}:</strong>
+        <strong>{{ respuesta[i] === t.piezas[t.falta] ? '✓ Bien' : '○ Casi' }}, tablero {{ i + 1 }}:</strong>
         faltaba {{ objeto(t.piezas[t.falta]!).nombre
         }}<template v-if="respuesta[i] !== t.piezas[t.falta]">
           y elegiste {{ respuesta[i] ? objeto(respuesta[i]!).nombre : 'nada' }}</template
@@ -59,7 +59,7 @@ const elegir = (id: string) =>
 
 .tablero {
   --casillero: 104px;
-  --proporcion: 104 / 92;
+  --proporcion: 104 / 80;
 }
 
 .tablero.chico {

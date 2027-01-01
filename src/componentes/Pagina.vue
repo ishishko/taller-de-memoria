@@ -14,7 +14,7 @@ onMounted(() => encabezado.value?.focus({ preventScroll: true }))
 <template>
   <div class="pagina">
     <header class="pagina__cabecera">
-      <RouterLink class="pagina__volver" :to="volver">‹ Volver</RouterLink>
+      <RouterLink class="pagina__volver" :to="volver"><span aria-hidden="true">‹</span> Volver</RouterLink>
       <h1 ref="encabezado" tabindex="-1">{{ titulo }}</h1>
     </header>
     <main class="pagina__contenido">
@@ -34,7 +34,7 @@ onMounted(() => encabezado.value?.focus({ preventScroll: true }))
 
 .pagina__cabecera {
   display: grid;
-  gap: 0.25rem;
+  gap: 0.6rem;
   margin-bottom: 1rem;
 }
 
@@ -43,8 +43,13 @@ onMounted(() => encabezado.value?.focus({ preventScroll: true }))
   align-items: center;
   justify-self: start;
   min-height: 48px;
-  padding-right: 1rem;
-  font-weight: 700;
+  gap: 6px;
+  padding: 0 14px;
+  border: 3px solid var(--color-texto);
+  border-radius: 12px;
+  background: #fff;
+  text-decoration: none;
+  font-weight: 800;
 }
 
 .pagina__contenido {

@@ -6,7 +6,8 @@ Los resultados no miden tu salud, no sirven para diagnosticar y no reemplazan un
 
 ## Estado
 
-Primera versión: 8 juegos de 5 niveles o más, progresión, entrenamiento diario, historial local y uso sin conexión.
+11 juegos de 5 niveles o más, con ejemplo animado, primera vez guiada y sonidos, progresión, entrenamiento diario, historial local y uso sin conexión. Tres son de armado:
+un motor en corte, su distribución y el embrague con la puesta a punto.
 
 Todo queda en el dispositivo: sin cuentas, analítica, cookies ni recursos de otros dominios.
 
@@ -27,8 +28,7 @@ Para sumar niveles o modalidades: [docs/contenido.md](docs/contenido.md). Las re
 
 ## Créditos
 
-Dibujos de [Game Icons](https://game-icons.net), por Lorc y Delapouite
-([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/deed.es)), y de
-[Material Design Icons](https://pictogrammers.com) (Apache 2.0). El detalle está en la pantalla Acerca de.
+Dibujos propios. Letra [Overpass](https://overpassfont.org), con licencia SIL Open Font 1.1.
 
-Letra [Inter](https://rsms.me/inter/), con licencia SIL Open Font 1.1.
+Sonidos CC0 de fastson, AlaskaRobotics y kangaroovindaloo (Freesound), Kenney, bart (OpenGameArt) y VSCO 2 Community
+Edition, mezclados con `scripts/sonidos.py`.

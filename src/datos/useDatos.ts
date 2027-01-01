@@ -56,6 +56,11 @@ export const useDatos = defineStore('datos', () => {
         if (!d.practicados.includes(juego)) d.practicados.push(juego)
       }),
     guardarProgreso: (clave: string, progreso: Progreso) => cambiar((d) => (d.progreso[clave] = progreso)),
+    ocultarEjemplo: (juego: string, dia: string | null) =>
+      cambiar((d) => {
+        const { [juego]: _, ...otros } = d.ejemplos ?? {}
+        d.ejemplos = dia ? { ...otros, [juego]: dia } : otros
+      }),
     guardarAjustes: (ajustes: Ajustes) => cambiar((d) => (d.ajustes = ajustes)),
     guardarRecuerdo: (recuerdo: RecuerdoPendiente | null) => cambiar((d) => (d.recuerdo = recuerdo)),
   }

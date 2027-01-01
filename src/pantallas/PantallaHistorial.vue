@@ -27,7 +27,7 @@ const dias = computed(() => {
 function detalle(ronda: RegistroRonda): string {
   const juego = buscarJuego(ronda.juego)
   if (ronda.diferido) return 'Recuerdo del pedido'
-  if (!juego) return 'Ejercicio retirado'
+  if (!juego) return 'Juego retirado'
   const modalidad = buscarModalidad(juego, ronda.modalidad)
   const numero = `nivel ${posicionNivel(modalidad, ronda.nivel) + 1}`
   return juego.modalidades.length > 1 ? `${modalidad.nombre}, ${numero}` : numero.replace('n', 'N')

@@ -39,18 +39,17 @@ const elegir = (casillero: number) =>
     <li v-for="c in casilleros" :key="c">
       <div
         class="casillero"
-        :class="{ hueco: !piezaEn(c), bien: !paso && piezaEn(c) && bien(c), mal: !paso && piezaEn(c) && !bien(c) }"
+        :class="{ hueco: !piezaEn(c), bien: !paso && piezaEn(c) && bien(c), casi: !paso && piezaEn(c) && !bien(c) }"
       >
         <span class="solo-lector">{{ lugar(c) }}: {{ piezaEn(c) ? '' : 'vacío' }}</span>
         <ObjetoConNombre v-if="piezaEn(c)" :id="piezaEn(c)!.id" />
         <span v-if="!paso && piezaEn(c)" class="marca">
-          {{ bien(c) ? '✓' : '✗' }}<span class="solo-lector">{{ bien(c) ? 'bien' : 'era acá' }}</span>
+          {{ bien(c) ? '✓' : '○' }}<span class="solo-lector">{{ bien(c) ? 'bien' : 'era acá' }}</span>
         </span>
       </div>
     </li>
   </ul>
   <template v-else>
-    <p>Tocá el lugar donde estaba.</p>
     <ul class="tablero" data-tablero :style="{ '--columnas': ronda.lado }">
       <li v-for="c in casilleros" :key="c">
         <button
@@ -70,7 +69,7 @@ const elegir = (casillero: number) =>
   </template>
   <ul v-if="!paso && fallas.length" class="fallas">
     <li v-for="falla in fallas" :key="falla.id">
-      ✗ {{ objeto(falla.id).nombre }}: pusiste {{ falla.puesto === null ? 'nada' : lugar(falla.puesto).toLowerCase() }}.
+      {{ objeto(falla.id).nombre }}: pusiste {{ falla.puesto === null ? 'nada' : lugar(falla.puesto).toLowerCase() }}.
     </li>
   </ul>
 </template>

@@ -1,0 +1,13 @@
+{
+  // INF-07: publicación en Cloudflare Workers. Sólo archivos: no hay código en el servidor.
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "taller-de-memoria",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // INF-04: las direcciones las resuelve el sitio, no el servidor.
+    "not_found_handling": "single-page-application",
+  },
+  // Cada rama tiene su vista previa. El bloque es obligatorio, aunque no cambie nada.
+  "previews": {},
+}

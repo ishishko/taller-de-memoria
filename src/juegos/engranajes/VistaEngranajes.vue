@@ -52,7 +52,7 @@ const elegir = (giro: Giro) =>
   </template>
   <ol v-else class="revision">
     <li v-for="(c, i) in ronda.casos" :key="i" class="tarjeta">
-      <strong>{{ respuesta[i] === giroDe(c, ultimo(c)) ? '✓ Bien' : '✗ Mal' }}, caso {{ i + 1 }}</strong>
+      <strong>{{ respuesta[i] === giroDe(c, ultimo(c)) ? '✓ Bien' : '○ Casi' }}, caso {{ i + 1 }}</strong>
       <div class="cadena chica">
         <span class="solo-lector">{{ describir(c) }}</span>
         <DibujoCadena :caso="c" :mostrar="c.uniones.map((_, j) => j).concat(ultimo(c))" />

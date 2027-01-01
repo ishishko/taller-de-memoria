@@ -1,0 +1,72 @@
+/* Pantalla de juego: barra, consigna, tablero y un botón grande al pie. La usan los de rondas y los de armado. */
+.partida {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 30rem;
+  min-height: 100dvh;
+  margin: 0 auto;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.partida__zona {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 0 10px 6px;
+}
+
+.partida__pie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 2px 10px 8px;
+  background: var(--color-fondo);
+}
+
+.partida__pie .boton {
+  flex: 1 1 7rem;
+  width: auto;
+}
+
+/* El pie queda a mano al desplazarse, salvo con letra muy grande: ahí taparía el juego (PRU-03). */
+@media (min-height: 24em) {
+  .partida__pie {
+    position: sticky;
+    z-index: 1;
+    bottom: 0;
+  }
+}
+
+/* SES-08: lo que hay que tocar, con un borde doble que se ve sobre cualquier fondo. */
+.partida [data-guia] {
+  z-index: 1;
+  box-shadow:
+    0 0 0 3px var(--color-texto),
+    0 0 0 9px var(--color-luz),
+    0 0 0 11px var(--color-texto);
+  animation: guia 0.8s infinite alternate;
+}
+
+/* El foco se corre afuera para no tapar la marca. */
+.partida [data-guia]:focus-visible {
+  outline-offset: 11px;
+}
+
+@keyframes guia {
+  to {
+    box-shadow:
+      0 0 0 3px var(--color-texto),
+      0 0 0 5px var(--color-luz),
+      0 0 0 7px var(--color-texto);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partida [data-guia] {
+    animation: none;
+  }
+}

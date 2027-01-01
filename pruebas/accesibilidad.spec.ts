@@ -1,6 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
-import { abrirNivel, conDatos, cortados, juegos, niveles, sobrante } from './apoyo'
+import { abrirNivel, conDatos, cortados, FINAL, juegos, niveles, sobrante } from './apoyo'
 import { jugarRonda } from './jugadores'
 
 const pantallas = ['/', '/hoy', '/recuerdo', '/ejercicios', '/ejercicios/banco', '/historial', '/ajustes', '/acerca', '/privacidad']
@@ -40,7 +40,29 @@ for (const juego of juegos) {
       await page.locator(selector).click()
     })
     await mirar()
-    await expect(page.getByRole('heading', { name: 'Bien hecho' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: FINAL })).toBeVisible()
     expect([...problemas]).toEqual([])
+  })
+}
+
+for (const juego of juegos) {
+  test(`PRU-02, PRU-03, SES-08: ${juego}, el ejemplo y la práctica, sin errores de axe ni cortes al 200%`, async ({ page }) => {
+    await conDatos(page, { practicados: [] })
+    await page.goto(`/jugar/${juego}/clasico`)
+    const problemas: string[] = []
+    const mirar = async (donde: string) => {
+      const { violations } = await new AxeBuilder({ page }).analyze()
+      problemas.push(...violations.map((v) => `${donde}: ${v.id}: ${v.nodes[0]?.html}`))
+      // Dentro del ejemplo, el tablero es un dibujo a escala: se mira lo que se lee.
+      problemas.push(...(await cortados(page)).filter((c) => donde !== 'ejemplo' || /^(H2|P|BUTTON|LABEL)/.test(c)))
+      if ((await sobrante(page)).ancho > 0) problemas.push(`${donde}: se desplaza de costado`)
+    }
+    await expect(page.locator('dialog.ejemplo')).toBeVisible()
+    await page.evaluate(() => (document.documentElement.style.fontSize = '250%'))
+    await mirar('ejemplo')
+    await page.getByRole('button', { name: 'Empezar' }).click()
+    await expect(page.locator('[data-guia]')).toHaveCount(1)
+    await mirar('práctica')
+    expect(problemas).toEqual([])
   })
 }

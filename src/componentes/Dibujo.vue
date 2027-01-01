@@ -9,7 +9,7 @@ const dibujo = computed(() => dibujos[props.id as IdObjeto])
 
 <template>
   <!-- El cuerpo sale del catálogo del repositorio, nunca de datos de la persona. -->
-  <svg class="dibujo" :viewBox="dibujo.caja" aria-hidden="true" focusable="false" v-html="dibujo.cuerpo"></svg>
+  <svg class="dibujo" data-vivo viewBox="0 0 100 100" aria-hidden="true" focusable="false" v-html="dibujo"></svg>
 </template>
 
 <style scoped>
@@ -17,6 +17,6 @@ const dibujo = computed(() => dibujos[props.id as IdObjeto])
   display: block;
   width: 100%;
   height: 100%;
-  fill: currentColor;
+  overflow: visible;
 }
 </style>

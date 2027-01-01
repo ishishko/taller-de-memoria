@@ -3,7 +3,7 @@ import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
-// INF-01: la vista previa local usa las mismas cabeceras que Cloudflare Pages,
+// INF-01: la vista previa local usa las mismas cabeceras que Cloudflare,
 // así las pruebas detectan si la CSP bloquea algo.
 function leerCabeceras(): Record<string, string> {
   const lineas = readFileSync(new URL('./public/_headers', import.meta.url), 'utf8').split('\n')
@@ -25,7 +25,7 @@ export default defineConfig({
       registerType: 'prompt',
       injectRegister: false,
       workbox: {
-        globPatterns: ['**/*.{html,js,css,svg,png,woff2,webmanifest}'],
+        globPatterns: ['**/*.{html,js,css,svg,png,woff2,mp3,webmanifest}'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/licencias\//],
         cleanupOutdatedCaches: true,
@@ -38,8 +38,8 @@ export default defineConfig({
         lang: 'es-AR',
         start_url: '/',
         display: 'standalone',
-        background_color: '#f7f5ef',
-        theme_color: '#14324a',
+        background_color: '#bfe6fa',
+        theme_color: '#006039',
         icons: [
           { src: '/icono-192.png', sizes: '192x192', type: 'image/png' },
           { src: '/icono-512.png', sizes: '512x512', type: 'image/png' },

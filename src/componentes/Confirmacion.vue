@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, useTemplateRef } from 'vue'
 
-defineProps<{ titulo: string; aceptar: string }>()
+const { cancelar = 'Cancelar' } = defineProps<{ titulo: string; aceptar: string; cancelar?: string }>()
 const emit = defineEmits<{ aceptar: []; cancelar: [] }>()
 const dialogo = useTemplateRef<HTMLDialogElement>('dialogo')
 onMounted(() => dialogo.value?.showModal())
@@ -11,8 +11,9 @@ onMounted(() => dialogo.value?.showModal())
   <dialog ref="dialogo" aria-labelledby="confirmacion-titulo" @cancel.prevent="emit('cancelar')">
     <h2 id="confirmacion-titulo">{{ titulo }}</h2>
     <slot />
-    <button class="boton principal" type="button" @click="emit('cancelar')">Cancelar</button>
+    <button class="boton principal" type="button" @click="emit('cancelar')">{{ cancelar }}</button>
     <button class="boton" type="button" @click="emit('aceptar')">{{ aceptar }}</button>
+    <slot name="mas" />
   </dialog>
 </template>
 
@@ -22,9 +23,9 @@ dialog {
   max-height: calc(100dvh - 1rem);
   overflow: auto;
   padding: 1rem;
-  border: 3px solid var(--color-principal);
+  border: 5px solid var(--color-texto);
   border-radius: 12px;
-  background: var(--color-fondo);
+  background: #fff;
   color: inherit;
 }
 
@@ -34,6 +35,6 @@ dialog[open] {
 }
 
 dialog::backdrop {
-  background: rgb(20 32 43 / 70%);
+  background: rgb(0 0 0 / 65%);
 }
 </style>

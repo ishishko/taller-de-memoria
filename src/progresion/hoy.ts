@@ -6,6 +6,10 @@ export type JuegoProponible = Pick<Juego, 'id' | 'grupo' | 'orden'>
 export const JUEGOS_POR_DIA = 3
 export const RONDAS_POR_JUEGO = 3
 
+/** Día local como texto, para guardar. */
+export const diaLocal = (fecha: Date): string =>
+  [fecha.getFullYear(), fecha.getMonth() + 1, fecha.getDate()].map((n) => String(n).padStart(2, '0')).join('-')
+
 // PRO-04: el día es el local, no el de UTC.
 const diaDe = (fecha: Date) => new Date(fecha.getFullYear(), fecha.getMonth(), fecha.getDate()).getTime()
 
@@ -35,10 +39,22 @@ export function proponer(
   return elegidos.map((j) => j.id)
 }
 
-/** Si el juego ya tiene `RONDAS_POR_JUEGO` rondas ese día, sin contar el recuerdo diferido. */
-export function hecho(juego: string, rondas: readonly RegistroRonda[], ahora: Date): boolean {
+/** PRO-06: terminada la propuesta, sigue el que hace más que no se juega, contando lo de hoy. */
+export function despues(juegos: readonly JuegoProponible[], rondas: readonly RegistroRonda[]): string | undefined {
+  const ultima = (id: string) =>
+    Math.max(0, ...rondas.filter((r) => r.juego === id && !r.diferido).map((r) => new Date(r.fecha).getTime()))
+  return [...juegos].sort((a, b) => ultima(a.id) - ultima(b.id) || a.orden - b.orden)[0]?.id
+}
+
+/** Si el juego ya tiene las rondas de una partida ese día, sin contar el recuerdo diferido. */
+export function hecho(
+  juego: string,
+  rondas: readonly RegistroRonda[],
+  ahora: Date,
+  necesarias = RONDAS_POR_JUEGO,
+): boolean {
   const hoy = diaDe(ahora)
-  // PRO-04: tres rondas del día local.
+  // PRO-04: tres rondas del día local, o un solo armado.
   const delDia = rondas.filter((r) => r.juego === juego && !r.diferido && diaDe(new Date(r.fecha)) === hoy)
-  return delDia.length >= RONDAS_POR_JUEGO
+  return delDia.length >= necesarias
 }

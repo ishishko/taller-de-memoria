@@ -4,7 +4,7 @@ import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import { extname, join } from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
-import { conDatos, juegos } from './apoyo'
+import { conDatos, FINAL, juegos } from './apoyo'
 import { jugarRonda } from './jugadores'
 
 const principal = '[data-principal]:enabled'
@@ -17,13 +17,13 @@ const instalado = (page: Page) =>
     await navigator.serviceWorker.ready
   })
 
-test('INF-05: los 8 juegos y las pantallas funcionan sin conexión', async ({ page, context }) => {
+test('INF-05, SON-01: los 11 juegos y las pantallas y los sonidos funcionan sin conexión', async ({ page, context }) => {
   test.slow()
   await conDatos(page, {})
   await page.goto('/')
   await instalado(page)
   // La licencia es un archivo suelto: el service worker no la reemplaza por el sitio.
-  await page.goto('/licencias/inter.txt')
+  await page.goto('/licencias/overpass.txt')
   await expect(page.getByText('SIL Open Font License').first()).toBeVisible()
   await page.goto('/')
   await context.setOffline(true)
@@ -31,12 +31,19 @@ test('INF-05: los 8 juegos y las pantallas funcionan sin conexión', async ({ pa
     await page.goto(ruta)
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   }
-  expect(juegos).toHaveLength(8)
+  // Los sonidos también están guardados en el teléfono.
+  const sonidos = await page.evaluate(async () => {
+    const guardados = (await Promise.all((await caches.keys()).map(async (c) => (await caches.open(c)).keys()))).flat()
+    const mp3 = guardados.map((pedido) => new URL(pedido.url).pathname).filter((ruta) => ruta.endsWith('.mp3'))
+    return Promise.all(mp3.map(async (ruta) => (await fetch(ruta)).ok))
+  })
+  expect(sonidos).toEqual(Array(8).fill(true))
+  expect(juegos).toHaveLength(11)
   for (const juego of juegos) {
     await page.goto(`/jugar/${juego}/clasico`)
     await page.locator(principal).click()
     await jugarRonda(page, juego, (s) => page.locator(s).click())
-    await expect(page.getByRole('heading', { name: 'Bien hecho' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: FINAL })).toBeVisible()
   }
 })
 
