@@ -11,9 +11,12 @@
     "tipos": "vue-tsc --noEmit",
     "build": "npm run tipos && vite build",
     "preview": "vite preview",
-    "prueba:web": "playwright test"
+    "prueba:web": "playwright test",
+    "prueba": "vitest run",
+    "verificar:contenido": "vitest run --project contenido && playwright test pruebas/contenido.spec.ts"
   },
   "dependencies": {
+    "pinia": "4.1.1",
     "vue": "3.5.49",
     "vue-router": "5.7.7"
   },
@@ -25,6 +28,8 @@
     "playwright-core": "1.63.0",
     "typescript": "6.0.3",
     "vite": "8.4.6",
+    "vite-plugin-pwa": "2.0.0",
+    "vitest": "5.1.2",
     "vue-tsc": "3.4.5"
   }
 }

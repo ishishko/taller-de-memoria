@@ -4,6 +4,7 @@ const celular = { viewport: { width: 360, height: 560 }, hasTouch: true }
 
 export default defineConfig({
   testDir: 'pruebas',
+  testMatch: '*.spec.ts',
   forbidOnly: !!process.env.CI,
   reporter: 'list',
   use: { baseURL: 'http://localhost:4173', trace: 'retain-on-failure' },

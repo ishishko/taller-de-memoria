@@ -1,0 +1,81 @@
+import type { Component } from 'vue'
+import type { Azar } from './azar'
+
+export interface Nivel<P> {
+  /** Fijo una vez publicado: el progreso guardado lo usa (CON-03). */
+  id: string
+  params: P
+}
+
+export interface Modalidad<P> {
+  id: string
+  nombre: string
+  descripcion: string
+  niveles: readonly Nivel<P>[]
+}
+
+export interface Correccion {
+  objetivos: number
+  aciertos: number
+  errores: number
+  /** De 0 a 1. */
+  precision: number
+}
+
+export interface Paso {
+  tipo: 'observar' | 'responder'
+  /** Posición dentro de los pasos del mismo tipo que define cada juego. */
+  indice: number
+  /** Texto del botón principal; por defecto, "Estoy listo" o "Confirmar". */
+  boton?: string
+}
+
+/** Reglas de un juego en TypeScript puro: sin Vue, DOM, fecha ni Math.random (CON-02). */
+export interface Motor<P, R, A> {
+  generar(params: P, azar: Azar): R
+  pasos(ronda: R): readonly Paso[]
+  /** Lo que se le pide a la persona en ese paso. */
+  consigna(ronda: R, paso: Paso): string
+  respuestaVacia(ronda: R): A
+  /** Si ya se puede confirmar ese paso. */
+  listo(ronda: R, respuesta: A, paso: Paso): boolean
+  respuestaCorrecta(ronda: R): A
+  corregir(ronda: R, respuesta: A): Correccion
+  /** Problemas de una ronda generada; vacío si es válida. Lo usa verificar:contenido. */
+  validar(ronda: R, params: P): string[]
+  /** Marcar todo, sólo en juegos de selección múltiple: no tiene que dar ventaja. */
+  respuestaTodo?(ronda: R): A
+}
+
+/** Lo que recibe la vista de cada juego; emite `cambiar` con la respuesta nueva. */
+export interface PropsVista<R, A> {
+  ronda: R
+  respuesta: A
+  /** `null` al revisar. */
+  paso: Paso | null
+  /** La persona pidió la pista en este paso. */
+  pista: boolean
+}
+
+export interface Recuerdo {
+  objetivos: string[]
+  /** Objetos que ya aparecieron y no pueden ser opciones incorrectas del recuerdo. */
+  vistos: string[]
+}
+
+export interface Juego<P = any, R = any, A = any> {
+  id: string
+  orden: number
+  nombre: string
+  capacidad: string
+  grupo: 'memoria' | 'atencion' | 'razonamiento'
+  descripcion: string
+  explicacion: readonly string[]
+  ayuda: 'volver-a-mirar' | 'pista'
+  /** También al responder, todo el tablero tiene que entrar sin desplazar. */
+  responderSinDesplazar: boolean
+  motor: Motor<P, R, A>
+  modalidades: readonly Modalidad<P>[]
+  vista: Component
+  recuerdo?(ronda: R): Recuerdo
+}

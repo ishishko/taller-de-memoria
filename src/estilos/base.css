@@ -3,6 +3,13 @@
   --color-superficie: #ffffff;
   --color-texto: #14202b;
   --color-principal: #14324a;
+  --color-borde: #5b6a76;
+  --color-elegido: #dbe9f3;
+  --color-bien: #0b4f2c;
+  --color-bien-fondo: #e3f2e8;
+  --color-mal: #8a1c12;
+  --color-mal-fondo: #fbe9e6;
+  --color-aviso: #fff3cf;
 }
 
 *,
@@ -14,6 +21,8 @@
 /* En porcentaje, para respetar el tamaño de letra elegido en el teléfono: 125% son 20 px. */
 html {
   font-size: 125%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -21,20 +30,102 @@ body {
   background: var(--color-fondo);
   color: var(--color-texto);
   font-family: system-ui, Roboto, 'Segoe UI', Arial, sans-serif;
-  line-height: 1.5;
+  line-height: 1.4;
+  overflow-wrap: break-word;
 }
 
 h1,
-p {
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+fieldset {
   margin: 0;
 }
 
 h1 {
-  font-size: 1.6rem;
+  font-size: 1.5rem;
   line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+a {
+  color: var(--color-principal);
+  text-underline-offset: 0.2em;
 }
 
 :focus-visible {
   outline: 3px solid var(--color-principal);
   outline-offset: 3px;
+}
+
+h1:focus,
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+.boton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 56px;
+  padding: 0.35rem 0.75rem;
+  border: 2px solid var(--color-principal);
+  border-radius: 10px;
+  background: var(--color-superficie);
+  color: var(--color-principal);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.boton.principal {
+  background: var(--color-principal);
+  color: var(--color-superficie);
+}
+
+.boton:disabled {
+  border-style: dashed;
+  border-color: var(--color-borde);
+  background: none;
+  color: var(--color-texto);
+  cursor: default;
+}
+
+.tarjeta {
+  padding: 0.8rem;
+  border: 2px solid var(--color-borde);
+  border-radius: 10px;
+  background: var(--color-superficie);
+}
+
+.aviso {
+  padding: 0.6rem 0.8rem;
+  border-left: 6px solid var(--color-principal);
+  background: var(--color-aviso);
+}
+
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

@@ -1,11 +1,42 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import PantallaAcerca from './pantallas/PantallaAcerca.vue'
+import PantallaAjustes from './pantallas/PantallaAjustes.vue'
+import PantallaEjercicio from './pantallas/PantallaEjercicio.vue'
+import PantallaEjercicios from './pantallas/PantallaEjercicios.vue'
+import PantallaHistorial from './pantallas/PantallaHistorial.vue'
 import PantallaInicio from './pantallas/PantallaInicio.vue'
+import PantallaJuego from './pantallas/PantallaJuego.vue'
+import PantallaPrivacidad from './pantallas/PantallaPrivacidad.vue'
+
+declare module 'vue-router' {
+  interface RouteMeta {
+    titulo?: string
+    conInicioDetras?: boolean
+  }
+}
 
 export const rutas = createRouter({
   history: createWebHistory(),
+  scrollBehavior: (_a, _de, guardada) => guardada ?? { top: 0 },
   routes: [
     { path: '/', name: 'inicio', component: PantallaInicio },
+    { path: '/ejercicios', component: PantallaEjercicios, meta: { titulo: 'Elegir ejercicios' } },
+    { path: '/ejercicios/:juego', component: PantallaEjercicio, props: true, meta: { titulo: 'Ejercicio' } },
+    {
+      path: '/jugar/:juego/:modalidad',
+      component: PantallaJuego,
+      props: true,
+      meta: { titulo: 'Juego', conInicioDetras: true },
+    },
+    { path: '/historial', component: PantallaHistorial, meta: { titulo: 'Historial' } },
+    { path: '/ajustes', component: PantallaAjustes, meta: { titulo: 'Ajustes' } },
+    { path: '/acerca', component: PantallaAcerca, meta: { titulo: 'Acerca de' } },
+    { path: '/privacidad', component: PantallaPrivacidad, meta: { titulo: 'Privacidad' } },
     // INF-04: una dirección vieja o mal escrita no deja a nadie en una pantalla vacía.
     { path: '/:resto(.*)*', redirect: { name: 'inicio' } },
   ],
+})
+
+rutas.afterEach((a) => {
+  document.title = a.meta.titulo ? `${a.meta.titulo} · Taller de Memoria` : 'Taller de Memoria'
 })

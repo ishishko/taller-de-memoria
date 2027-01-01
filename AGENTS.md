@@ -24,6 +24,8 @@ npm ci
 npm run dev                  # desarrollo
 npm run tipos                # control de tipos
 npm run build                # tipos y compilación en dist
+npm run prueba               # motores, datos y contenido (1.000 rondas por nivel)
+npm run verificar:contenido  # contenido nuevo: rondas y medidas en 360×560, sobre dist
 npm run prueba:web           # pruebas en el navegador, sobre dist ya compilado
 node scripts/check-spec.mjs  # trazabilidad de docs/spec
 ```
