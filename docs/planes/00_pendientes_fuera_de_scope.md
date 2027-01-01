@@ -26,4 +26,4 @@ Están medidos, sin saturación, pero nadie los escuchó todavía en un parlante
 
 ### P07 — Revisión de un mecánico
 Que los textos de «Si está mal puesta» y «Dónde va» de los tres ejercicios sean correctos para alguien del oficio,
-incluidos el rodillo guía, la tapa de válvulas, la carcasa y las piezas que no van.
+incluidos el rodillo guía, la tapa de válvulas, la carcasa, la lubricación (bomba, filtro de aceite y varilla) y las piezas que no van.

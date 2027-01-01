@@ -5,8 +5,6 @@ export type Etapa = 'explicacion' | 'preparar' | 'jugando' | 'revisar' | 'resume
 
 export interface EstadoSesion {
   etapa: Etapa
-  /** La ronda actual es de práctica: no lleva puntaje ni se guarda. */
-  practica: boolean
   pasos: readonly Paso[]
   /** Paso actual dentro de `pasos`. */
   actual: number
@@ -15,7 +13,7 @@ export interface EstadoSesion {
   /** Paso donde se pidió la pista; `null` si no se pidió. */
   pistaEn: number | null
   ayudas: number
-  /** Rondas con puntaje ya terminadas en esta partida. */
+  /** Rondas ya terminadas en esta partida. */
   jugadas: number
   total: number
   pausada: boolean
@@ -35,10 +33,9 @@ const rondaLimpia = () => ({
 
 const preparar = (estado: EstadoSesion): EstadoSesion => ({ ...estado, ...rondaLimpia(), etapa: 'preparar' })
 
-/** Arranca en la explicación; `practicado` evita repetir la práctica. */
-export function crear({ practicado, total }: { practicado: boolean; total: number }): EstadoSesion {
-  // SES-01: la práctica es sólo la primera vez.
-  return { ...rondaLimpia(), etapa: 'explicacion', practica: !practicado, jugadas: 0, total }
+/** Arranca en la explicación. */
+export function crear(total: number): EstadoSesion {
+  return { ...rondaLimpia(), etapa: 'explicacion', jugadas: 0, total }
 }
 
 /** De la explicación a `preparar`. */
@@ -88,8 +85,6 @@ export function pedirAyuda(estado: EstadoSesion, tipo: TipoAyuda): EstadoSesion 
 /** Cierra la revisión: a `preparar`, o a `resumen` si era la última ronda. */
 export function cerrarRevision(estado: EstadoSesion): EstadoSesion {
   if (estado.etapa !== 'revisar') return estado
-  // SES-01: la práctica no cuenta entre las rondas.
-  if (estado.practica) return { ...preparar(estado), practica: false }
   const jugadas = estado.jugadas + 1
   return jugadas < estado.total ? { ...preparar(estado), jugadas } : { ...estado, etapa: 'resumen', jugadas }
 }

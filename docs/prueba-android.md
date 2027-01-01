@@ -7,10 +7,10 @@ no da lo esperado, anotar el número de paso, el juego y el nivel.
 
 1. Abrir la dirección. **Esperado:** un paisaje con un camión, el botón grande **Jugar** y debajo **Elegir un juego**.
 2. Tocar **Jugar**. **Esperado:** se abre un juego y una mano muestra cómo se hace. Tocar **Empezar**.
-3. Jugar la práctica tocando sólo lo que tiene el borde amarillo. **Esperado:** dice "sin puntaje" y termina en "¡Bien
-   hecho!".
-4. Terminar las tres rondas. **Esperado:** el camión de arriba avanza en cada una; al final, "¡Terminaste las 3 rondas!" y
-   cuántas partidas faltan para subir de nivel. **Seguir jugando** sigue en el mismo juego; el botón de abajo lleva al
+3. Jugar la primera ronda tocando sólo lo que tiene el borde amarillo. **Esperado:** dice "Tocá lo marcado" y termina en
+   "¡Bien hecho!".
+4. Terminar las otras dos rondas, ya sin guía. **Esperado:** el camión de arriba avanza en cada una; al final, "¡Terminaste las 3 rondas!" y
+   "¡Sumaste una!" con cuántas partidas faltan para subir de nivel. **Seguir jugando** sigue en el mismo juego; el botón de abajo lleva al
    siguiente o, con los tres del día hechos, dice **Terminar por hoy**.
 
 ## Botón Atrás y pausa

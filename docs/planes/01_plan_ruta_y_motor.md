@@ -230,6 +230,8 @@ El detalle está en el [walkthrough](01_Walkthrough_ruta_y_motor.md).
 | 3 | Dibujos más vivos en todos los juegos | Cada objeto y cada pieza tiene su movimiento (CAT-03). Al arrancar Motor en corte entra aire, explota más grande, sale humo y salpica el aceite |
 | 4 | Más objetos | De 41 a 61: 8 herramientas, 9 repuestos y 3 camiones nuevos |
 | 5 | Nivel 4 con 5 que van y 5 que no; sexta pieza sólo en el último nivel | ARM-08. La sexta es la tapa de válvulas en Motor en corte, el rodillo guía en Distribución y la carcasa en Embrague, en lugar del rulemán piloto |
+| 6 | Lubricación en Motor en corte | Tres piezas nuevas: bomba, filtro de aceite y varilla. El radiador ocupa el lugar del filtro entre las que no van. Al arrancar se ve el recorrido: sale oscuro del cárter y vuelve claro del filtro. Las cantidades por nivel no cambian (ARM-08) |
+| 7 | Que la primera vez guiada sume | En los 11 juegos cuenta para subir, con la misma regla del 90 %. En los de rondas la práctica aparte se quita: la primera de las tres rondas es la guiada. La ayuda que se pide después de errores sigue sin sumar (SES-01, SES-08, SES-09, PRO-01) |
 
 ## 11. Fuera de alcance
 

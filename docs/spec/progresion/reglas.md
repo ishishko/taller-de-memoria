@@ -6,7 +6,7 @@ prefijo: PRO
 # Progresión y recorrido
 
 ### PRO-01 · Subir
-Con tres partidas buenas se pasa solo al nivel siguiente y la cuenta vuelve a cero. Una partida son tres rondas o, en los de armado, un armado. Es buena con el 90 % bien y sin ayudas; si pide entre 5 y 9 cosas se perdona una, y con menos de 5 tienen que estar todas. La que no llega no suma ni borra las anteriores. Al final se ve cuántas van y cuántas faltan. Una partida a medias no cuenta. En el último nivel no pasa nada.
+Con tres partidas buenas se pasa solo al nivel siguiente y la cuenta vuelve a cero. Una partida son tres rondas o, en los de armado, un armado. Es buena con el 90 % bien y sin ayudas pedidas (la guía de la primera vez no lo es, SES-08); si pide entre 5 y 9 cosas se perdona una, y con menos de 5 tienen que estar todas. La que no llega no suma ni borra las anteriores. Al final se ve cuántas van y cuántas faltan. Una partida a medias no cuenta. En el último nivel no pasa nada.
 - Código: src/progresion/niveles.ts, src/progresion/usePartida.ts
 - Pruebas: src/progresion/niveles.test.ts, pruebas/recorrido.spec.ts
 

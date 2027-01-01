@@ -42,7 +42,7 @@ export interface Datos {
   rondas: RegistroRonda[]
   /** Por `juego/modalidad`. */
   progreso: Record<string, Progreso>
-  /** Juegos cuya práctica ya se hizo. */
+  /** Juegos que ya se jugaron con guía la primera vez. */
   practicados: string[]
   ajustes: Ajustes
   recuerdo: RecuerdoPendiente | null

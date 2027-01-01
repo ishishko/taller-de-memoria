@@ -6,7 +6,7 @@ prefijo: SES
 # Sesión de juego
 
 ### SES-01 · Etapas
-Una partida tiene ejemplo, tres rondas y final. Cada ronda recorre sus pasos de observar y responder, y termina en la revisión. La práctica, sólo la primera vez, es una ronda guiada del primer nivel: no cuenta entre las tres ni se guarda. En los juegos de armado la partida es un solo armado, que se reintenta hasta que arranca.
+Una partida tiene ejemplo, tres rondas y final. Cada ronda recorre sus pasos de observar y responder, y termina en la revisión. La primera ronda de la primera vez es guiada (SES-08) y cuenta entre las tres. En los juegos de armado la partida es un solo armado, que se reintenta hasta que arranca.
 - Código: src/sesion/maquina.ts
 - Pruebas: src/sesion/maquina.test.ts
 
@@ -42,13 +42,13 @@ Antes de jugar, una mano resuelve una ronda fija en el mismo tablero del juego, 
 - Pruebas: pruebas/armado.spec.ts, pruebas/contenido/contenido.test.ts
 - Motivo: ver cómo se hace se entiende sin ayuda; leer instrucciones, no siempre.
 
-### SES-08 · Práctica guiada
-La primera vez que se abre un juego, lo que hay que tocar se marca de a una cosa por vez, también para el lector de pantalla. Si se toca otra cosa no pasa nada: la guía señala cómo corregirlo. En los de armado la primera vez guiada se guarda como hecha con ayuda.
+### SES-08 · Primera vez guiada
+La primera vez que se juega a cada juego, en la primera ronda o en el primer armado, lo que hay que tocar se marca de a una cosa por vez, también para el lector de pantalla. Si se toca otra cosa no pasa nada: la guía señala cómo corregirlo. Se guarda y suma para subir de nivel como cualquier otra (PRO-01).
 - Código: src/sesion/guia.ts, src/juegos/contratos.ts, src/pantallas/RondasJuego.vue, src/pantallas/ArmadoJuego.vue
 - Pruebas: pruebas/partida.spec.ts, pruebas/contenido/contenido.test.ts
 
 ### SES-09 · La ayuda se ofrece
-Tras dos rondas seguidas con errores se ofrece una ronda guiada. En los de armado, cuando se repite el mismo error, se ofrece mostrar dónde va. Nunca se da sola, y lo hecho con ayuda no suma para subir de nivel.
+Tras dos rondas seguidas con errores se ofrece una ronda guiada. En los de armado, cuando se repite el mismo error, se ofrece mostrar dónde va. Nunca se da sola, y lo hecho con esa ayuda no suma para subir de nivel.
 - Código: src/pantallas/RondasJuego.vue, src/pantallas/ArmadoJuego.vue
 - Pruebas: pruebas/partida.spec.ts, pruebas/armado.spec.ts
 - Motivo: que se pueda seguir jugando sin que nadie tenga que explicar.

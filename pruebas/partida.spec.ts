@@ -14,20 +14,21 @@ for (const juego of deRondas) {
     await conDatos(page, { practicados: [] })
     await page.goto(ruta)
     const tocar = porToque(page)
-    await tocar(principal)
-    await expect(page.getByText('Práctica, sin puntaje')).toBeVisible()
-    await jugarRonda(page, juego, tocar)
-    expect((await leerDatos(page)).rondas).toHaveLength(0)
     for (let ronda = 1; ronda <= 3; ronda++) {
       await tocar(principal)
       await expect(page.getByRole('img', { name: `Ronda ${ronda} de 3` })).toBeVisible()
+      // SES-08: sólo la primera ronda es guiada.
+      await expect(page.getByText('Tocá lo marcado.')).toHaveCount(ronda === 1 ? 1 : 0)
       await jugarRonda(page, juego, tocar)
       await expect(page.getByRole('heading', { name: '¡Bien hecho!' })).toBeVisible()
     }
     await tocar(principal)
     await expect(page.getByRole('heading', { name: '¡Terminaste las 3 rondas!' })).toBeVisible()
-    const { rondas, practicados } = await leerDatos(page)
-    expect(rondas.map((r: { precision: number }) => r.precision)).toEqual([1, 1, 1])
+    // PRO-01, SES-08: la partida con la ronda guiada suma.
+    await expect(page.getByText('¡Sumaste una! Te faltan 2 partidas bien para el nivel 2.')).toBeVisible()
+    const { rondas, practicados, progreso } = await leerDatos(page)
+    expect(rondas.map((r: { precision: number; ayudas: number }) => [r.precision, r.ayudas])).toEqual([[1, 0], [1, 0], [1, 0]])
+    expect(progreso[`${juego}/${primero(juego).modalidad}`]).toMatchObject({ nivel: 'n1', bien: 1 })
     expect(practicados).toEqual([juego])
   })
 
@@ -205,7 +206,7 @@ test('ENG-03: la pista de Engranajes muestra el segundo sólo en ese caso', asyn
 })
 
 for (const juego of juegos)
-  test(`SES-08: la práctica de ${juego} se resuelve tocando sólo lo marcado`, async ({ page }) => {
+  test(`SES-08: la primera vez de ${juego} se resuelve tocando sólo lo marcado, y suma`, async ({ page }) => {
     await conDatos(page, { practicados: [] })
     await page.goto(`/jugar/${juego}/clasico`)
     await page.locator(principal).click()
@@ -221,11 +222,14 @@ for (const juego of juegos)
     }
     await expect(page.getByRole('heading', { name: FINAL })).toBeVisible()
     await expect(marca).toHaveCount(0)
-    const { rondas, practicados } = await leerDatos(page)
+    const { rondas, practicados, progreso } = await leerDatos(page)
     expect(practicados).toEqual([juego])
-    // En los de armado queda guardado como hecho con ayuda; en los de rondas la práctica no se guarda.
-    if (deArmado.includes(juego)) expect(rondas[0]).toMatchObject({ ayudas: 1, precision: 1 })
-    else expect(rondas).toEqual([])
+    expect(rondas).toHaveLength(1)
+    expect(rondas[0]).toMatchObject({ nivel: 'n1', ayudas: 0, precision: 1 })
+    // En los de armado, un armado ya es la partida entera.
+    if (!deArmado.includes(juego)) return
+    await expect(page.getByText('¡Sumaste una! Te faltan 2 partidas bien para el nivel 2.')).toBeVisible()
+    expect(progreso[`${juego}/clasico`]).toMatchObject({ nivel: 'n1', bien: 1 })
   })
 
 test('SES-09: tras dos rondas con errores se ofrece ayuda, y sólo se da si se acepta', async ({ page }) => {
