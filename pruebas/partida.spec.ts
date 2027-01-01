@@ -31,21 +31,29 @@ for (const juego of juegos) {
     expect(practicados).toEqual([juego])
   })
 
-  test(`SES-01: ${juego} se juega sólo con el teclado`, async ({ page }) => {
+  test(`SES-01: ${juego} se juega de punta a punta sólo con el teclado`, async ({ page }) => {
     await conDatos(page, {})
     await page.goto(ruta)
     const tocar = porTeclado(page)
+    for (let ronda = 1; ronda <= 3; ronda++) {
+      await tocar(principal)
+      await expect(page.getByText(`Ronda ${ronda} de 3`)).toBeVisible()
+      await jugarRonda(page, juego, tocar)
+      await expect(page.getByRole('heading', { name: 'Bien hecho' })).toBeVisible()
+    }
     await tocar(principal)
-    await jugarRonda(page, juego, tocar)
-    await expect(page.getByRole('heading', { name: 'Bien hecho' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Terminaste las 3 rondas' })).toBeVisible()
   })
 
-  test(`SES-01: ${juego} no tiene errores de accesibilidad en ningún paso`, async ({ page }) => {
+  test(`SES-01, PRU-02: ${juego} no tiene errores de accesibilidad en ningún paso`, async ({ page }) => {
     await conDatos(page, {})
     await page.goto(ruta)
     const errores: string[] = []
     const revisar = async () => {
-      const { violations } = await new AxeBuilder({ page }).analyze()
+      const { violations } = await new AxeBuilder({ page })
+        // Contraste 7:1 en los juegos, más exigente que el mínimo.
+        .options({ rules: { 'color-contrast-enhanced': { enabled: true } } })
+        .analyze()
       errores.push(...violations.map((v) => `${v.id}: ${v.nodes[0]?.html}`))
     }
     await revisar()

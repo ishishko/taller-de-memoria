@@ -1,6 +1,6 @@
 # Plan 01 — Primera versión
 
-**Estado:** aprobado el 2027-01-01, en implementación
+**Estado:** aprobado el 2027-01-01, implementado, en revisión
 **Forma de ejecución:** un solo goal, una rama (`feat/primera-version`) y un solo PR
 
 ## 1. Objetivo
@@ -197,4 +197,21 @@ Cuentas, backend, pagos, publicidad, analítica y dominio propio.
 
 | Fase | Estado | Verificación |
 |---|---|---|
-| F1 a F6 | pendiente | — |
+| F1 · Núcleo | terminada | 132 pruebas de motores y datos; 32 en el navegador |
+| F2 · Juegos | terminada | 551 pruebas de juegos y contenido; 40 niveles medidos en 360×560 |
+| F3 · Recorrido | terminada | 48 pruebas de progresión; 6 recorridos en el navegador |
+| F4 · Instalable | terminada | 8 juegos sin conexión; axe en 9 pantallas y 8 juegos; texto al 200% |
+| F5 · Contenido diario | terminada | 2 modalidades y 10 niveles nuevos en dos `contenido.ts`: 24 líneas |
+| F6 · Cierre | terminada | Nivel 3: 783 pruebas de Vitest y 184 en Chrome, todas bien; 53 reglas sin errores |
+
+Las 58 pruebas de navegador que figuran como omitidas no aplican en escritorio: 50 miden niveles en 360×560 y 8
+usan pantalla táctil. Las 58 corren en la medida de celular.
+
+**Diferencias con el plan**
+
+- El contrato sumó `consigna`, `listo`, `validar` y `respuestaTodo` al motor, para verificar cualquier juego sin
+  nombrarlo.
+- Con letra muy grande el pie del juego deja de quedar fijo, porque taparía el tablero.
+- La pista de Control dice cuántas iguales hay y cuántas se marcaron; decir cuántas faltan revelaba si las
+  marcadas estaban bien.
+- Se hicieron dos modalidades nuevas en vez de una: Ojo fino (Control) y Muchos viajes (Camiones).
