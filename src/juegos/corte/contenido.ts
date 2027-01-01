@@ -57,11 +57,29 @@ export const seccion = {
       mal: 'Así como está, salta aceite para todos lados.',
       va: 'La tapa de válvulas va arriba de todo y cubre las levas.',
     },
+    bomba: {
+      nombre: 'Bomba',
+      con: 'la bomba de aceite',
+      mal: 'Así como está, el aceite se queda abajo y el motor trabaja seco.',
+      va: 'La bomba de aceite va abajo a la derecha, cerca del aceite del cárter.',
+    },
     filtro: {
       nombre: 'Filtro',
-      con: 'el filtro',
-      mal: 'El filtro no va adentro del motor.',
-      va: 'Va afuera, donde se puede cambiar. Dejalo a un costado.',
+      con: 'el filtro de aceite',
+      mal: 'Así como está, el aceite llega sucio a las piezas.',
+      va: 'El filtro de aceite va afuera, a la derecha, arriba de la bomba.',
+    },
+    varilla: {
+      nombre: 'Varilla',
+      con: 'la varilla',
+      mal: 'Así como está, no se puede saber cuánto aceite queda.',
+      va: 'La varilla va a la izquierda y baja hasta el aceite.',
+    },
+    radiador: {
+      nombre: 'Radiador',
+      con: 'el radiador',
+      mal: 'El radiador no va adentro del motor.',
+      va: 'Va adelante y enfría el agua. Dejalo a un costado.',
     },
     fusible: {
       nombre: 'Fusible',
@@ -94,18 +112,18 @@ export const seccion = {
       va: 'Va afuera, en el frente del motor. Dejala a un costado.',
     },
   },
-  orden: ['biela', 'piston', 'ciguenal', 'bujia', 'admision', 'escape', 'levas', 'carter', 'tapa'],
+  orden: ['biela', 'piston', 'ciguenal', 'bujia', 'admision', 'escape', 'levas', 'carter', 'bomba', 'filtro', 'varilla', 'tapa'],
   punto: false,
   boton: 'Encender',
 } satisfies Seccion
 
 const primeras = ['piston', 'biela', 'ciguenal']
-// Entre todos los niveles se ponen las nueve; las que un nivel no pide ya están puestas. La tapa, recién en el último.
+// Entre todos los niveles se ponen las doce; las que un nivel no pide ya están puestas. La tapa, recién en el último.
 const conCarter = [...primeras, 'bujia', 'carter']
 const conValvulas = [...primeras, 'admision', 'escape']
-const conLevas = ['biela', 'ciguenal', 'bujia', 'levas', 'carter']
-const completo = [...conValvulas, 'tapa']
-const ajenas = ['filtro', 'fusible', 'espiral', 'freno', 'turbo', 'correa']
+const conAceite = ['carter', 'bomba', 'filtro', 'varilla', 'levas']
+const completo = [...primeras, 'bomba', 'filtro', 'tapa']
+const ajenas = ['radiador', 'fusible', 'espiral', 'freno', 'turbo', 'correa']
 
 export const modalidades: readonly Modalidad<ParamsArmado>[] = [
   {
@@ -117,7 +135,7 @@ export const modalidades: readonly Modalidad<ParamsArmado>[] = [
       { id: 'n1', params: { piezas: primeras, silueta: true } },
       { id: 'n2', params: { piezas: conCarter, silueta: true } },
       { id: 'n3', params: { piezas: conValvulas, silueta: false, ajenas: ajenas.slice(0, 2) } },
-      { id: 'n4', params: { piezas: conLevas, silueta: false, ajenas: ajenas.slice(0, 5) } },
+      { id: 'n4', params: { piezas: conAceite, silueta: false, ajenas: ajenas.slice(0, 5) } },
       { id: 'n5', params: { piezas: completo, silueta: false, ajenas } },
     ],
   },
