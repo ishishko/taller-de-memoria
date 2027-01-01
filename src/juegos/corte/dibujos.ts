@@ -1,4 +1,4 @@
-import type { DibujoArmado } from '../armado/dibujo'
+import { ajena, type DibujoArmado } from '../armado/dibujo'
 import { bujia, bulon, resorte } from '../armado/metal'
 
 const valvula = (color: string, ala: number) =>
@@ -26,6 +26,12 @@ export const dibujo: DibujoArmado = {
     escape: { caja: [-18, -6, 36, 84], d: valvula('#b5532a', 10) },
     levas: { caja: [-58, -16, 116, 44], d: `<path d="M-33-3h66v6h-66z" fill="url(#m-aceV)"/><g data-g="leva1" transform="translate(-33 0)">${leva}</g><g data-g="leva2" transform="translate(33 0)">${leva}</g>` },
     carter: { caja: [-102, -3, 204, 50], d: '<path d="M-101 0h202v9h-202z" fill="url(#m-osc)"/><path d="M-94 9H94L86 36q-2 8-12 8h-148q-10 0-12-8z" fill="url(#m-aceV)" stroke="#2b343a"/><path d="M-86 17H86L79 34q-2 4-8 4H-71q-6 0-8-4z" fill="url(#m-oil)"/><path d="M-86 17H86" stroke="#ffe3a0" stroke-width="2"/><path d="M-60 40v4M-30 40v4M30 40v4M60 40v4" stroke="#39434a" stroke-width="3"/>'+[-92,-46,0,46,92].map(x=>bulon(x,4.5,3.4)).join('') },
+    filtro: ajena('filtro'),
+    fusible: ajena('fusible'),
+    espiral: ajena('espiral'),
+    freno: ajena('disco'),
+    turbo: ajena('turbo'),
+    correa: ajena('correa'),
   },
   lugares: { levas: [42, -5, 126, 40], admision: [54, 37, 34, 74], bujia: [89, 31, 32, 80], escape: [122, 37, 34, 74], piston: [52, 124, 106, 62], biela: [76, 190, 58, 42], ciguenal: [46, 236, 118, 80], carter: [6, 319, 198, 44] },
   donde: { levas: 'arriba de todo', admision: 'arriba a la izquierda', bujia: 'arriba en el centro', escape: 'arriba a la derecha', piston: 'adentro del cilindro', biela: 'en el medio', ciguenal: 'abajo en el centro', carter: 'abajo de todo' },

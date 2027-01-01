@@ -376,7 +376,7 @@ describe.each(secciones)('niveles %s', (_, seccion) => {
     const pasos = motor.pasos(generada)
     for (const paso of pasos) expect(motor.consigna(generada, paso).trim()).not.toBe('')
     if (params.ajenas?.length) {
-      expect(motor.consigna(generada, pasos[0]!).toLocaleLowerCase('es')).toContain('no va')
+      expect(motor.consigna(generada, pasos[0]!).toLocaleLowerCase('es')).toMatch(params.ajenas.length === 1 ? /una no va\./ : /\d no van\./)
     }
   })
 
@@ -409,4 +409,12 @@ describe.each(secciones)('niveles %s', (_, seccion) => {
       expect(crearMotor({ ...seccion, piezas }).validar(generada, params).length).toBeGreaterThan(0)
     }
   })
+})
+
+test('ARM-06: la consigna dice cuántas piezas no van', () => {
+  const motor = crearMotor(conPunto)
+  const ronda = { piezas: ['a', 'b'], silueta: false, giro: 0 }
+  const paso = { tipo: 'responder', indice: 0 } as const
+  expect(motor.consigna({ ...ronda, bandeja: ['a', 'b', 'c'] }, paso)).toBe('Armalo. Ojo: una no va.')
+  expect(motor.consigna({ ...ronda, bandeja: ['a', 'b', 'c', 'd'] }, paso)).toBe('Armalo. Ojo: 2 no van.')
 })

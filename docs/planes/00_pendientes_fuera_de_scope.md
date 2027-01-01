@@ -25,4 +25,5 @@ Están medidos, sin saturación, pero nadie los escuchó todavía en un parlante
 `scripts/sonidos.py`.
 
 ### P07 — Revisión de un mecánico
-Que los textos de «Si está mal puesta» y «Dónde va» de los tres ejercicios sean correctos para alguien del oficio.
+Que los textos de «Si está mal puesta» y «Dónde va» de los tres ejercicios sean correctos para alguien del oficio,
+incluidos el rodillo guía, el rulemán piloto y las piezas que no van.

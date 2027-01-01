@@ -159,7 +159,7 @@ function mover(sentido: 1 | -1) {
           </template>
         </div>
       </div>
-      <ul v-if="paso" class="bandeja" :class="{ dos: !dibujo.ancho && ronda.piezas.length > 3 }" aria-label="Piezas sueltas">
+      <ul v-if="paso" class="bandeja" :class="{ dos: !dibujo.ancho && ronda.bandeja.length > 3, muchas: ronda.bandeja.length > 6 }" aria-label="Piezas sueltas">
         <li v-for="pieza in bandeja" :key="pieza">
           <button
             class="pieza"
@@ -326,6 +326,23 @@ function mover(sentido: 1 | -1) {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-auto-rows: clamp(66px, 13.5dvh, 104px);
   width: 100%;
+}
+
+/* Con muchas piezas el lugar va para el dibujo. */
+.muchas .pieza {
+  padding: 1px;
+  border-width: 2px;
+  line-height: 0.95;
+}
+
+.ancho .bandeja.muchas {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: clamp(54px, 10.5dvh, 90px);
+}
+
+.ancho .muchas .pieza {
+  font-size: min(0.72rem, 14.4px);
+  letter-spacing: -0.4px;
 }
 
 .ancho .pieza {

@@ -1,4 +1,4 @@
-import type { DibujoArmado } from '../armado/dibujo'
+import { ajena, type DibujoArmado } from '../armado/dibujo'
 import { anillo, bulon, engranaje } from '../armado/metal'
 
 /** Ruedas por las que pasa la correa, en orden: x, y, radio y de qué lado la toca (1 por dentro, -1 por fuera). */
@@ -6,6 +6,7 @@ type Rueda = readonly [x: number, y: number, radio: number, lado: 1 | -1]
 type Punto = readonly [number, number]
 const ruedas: readonly Rueda[] = [
   [105, 62, 46, 1],
+  [147, 126, 12, 1],
   [140, 182, 23, 1],
   [105, 282, 23, 1],
   [59, 188, 18, -1],
@@ -49,18 +50,24 @@ const tornillos: readonly Punto[] = [[44, 20], [166, 20], [30, 140], [180, 140],
 export const dibujo: DibujoArmado = {
   caja: [0, 0, 210, 330],
   velocidad: 0.3,
-  orden: ['grande', 'bomba', 'chico', 'tensor', 'correa'],
+  orden: ['grande', 'bomba', 'chico', 'tensor', 'rodillo', 'correa'],
   piezas: {
     grande: { caja: [-48, -48, 96, 96], d: engranaje(46,40,{rayos:5,centro:13}) },
     chico: { caja: [-25, -25, 50, 50], d: engranaje(23,20,{centro:10}) },
     bomba: { caja: [-25, -25, 50, 50], d: `<circle r="23" fill="url(#m-dis)" stroke="#2b343a" stroke-width="1.2"/><circle r="19" fill="url(#m-agu)" stroke="#39434a"/>${anillo(6,a=>`<path d="M0-5Q9-9 7-18" transform="rotate(${a})" stroke="#2f5f7a" stroke-width="3.5" fill="none"/>`)}<circle r="7" fill="url(#m-bol)" stroke="#2b343a"/>` },
     tensor: { caja: [-22, -22, 44, 56], d: `<path d="M-6 0L-9 30q0 4 9 4t9-4L6 0z" fill="url(#m-osc)"/>${bulon(0,27,4)}<circle r="18" fill="url(#m-ace)" stroke="#2b343a" stroke-width="1.2"/><circle r="13" fill="url(#m-osc)"/><circle r="9" fill="url(#m-ace)"/>${bulon(0,0,5)}` },
+    rodillo: { caja: [-16, -16, 32, 32], d: `<circle r="12" fill="url(#m-ace)" stroke="#2b343a" stroke-width="1.2"/><circle r="8.5" fill="url(#m-osc)"/>${bulon(0,0,5)}` },
     correa: { caja: [-28, -45, 56, 88], d: correa(suelta) },
     lisa: { caja: [-28, -45, 56, 88], d: correaLisa(suelta) },
+    bujia: ajena('bujia'),
+    filtro: ajena('filtro'),
+    freno: ajena('disco'),
+    espiral: ajena('espiral'),
+    caja: ajena('engranaje'),
   },
   enSitio: { correa: correa(recorrido()) },
-  lugares: { grande: [54, 11, 102, 102], chico: [76, 254, 58, 58], bomba: [115, 156, 52, 52], tensor: [36, 166, 42, 58], correa: [80, 118, 34, 132] },
-  donde: { grande: 'arriba', chico: 'abajo', bomba: 'a la derecha', tensor: 'a la izquierda', correa: 'en el medio' },
+  lugares: { grande: [54, 11, 102, 102], chico: [76, 254, 58, 58], bomba: [115, 156, 52, 52], rodillo: [129, 110, 36, 34], tensor: [36, 166, 42, 58], correa: [80, 118, 34, 132] },
+  donde: { grande: 'arriba', chico: 'abajo', bomba: 'a la derecha', rodillo: 'a la derecha, arriba de la bomba', tensor: 'a la izquierda', correa: 'en el medio' },
   pose: (grados) => ({
     mover: {
       // La rueda de las levas gira a la mitad que el cigüeñal, como en un motor de verdad.
@@ -68,6 +75,7 @@ export const dibujo: DibujoArmado = {
       chico: `translate(105 282) rotate(${grados})`,
       bomba: `translate(140 182) rotate(${grados})`,
       tensor: 'translate(59 188)',
+      rodillo: `translate(147 126) rotate(${grados})`,
       correa: '',
     },
     dientes: (-grados * 23 * Math.PI) / 180,

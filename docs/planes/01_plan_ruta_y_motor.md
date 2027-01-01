@@ -221,6 +221,12 @@ Sitio completo: 97 kB de código comprimido y 574 KiB para usarlo sin conexión,
 
 El detalle está en el [walkthrough](01_Walkthrough_ruta_y_motor.md).
 
-## 10. Fuera de alcance
+## 10. Devoluciones
+
+| N.º | Devolución | Qué se hizo |
+|---|---|---|
+| 1 | La dificultad del Taller de motores sube muy despacio | Escalera nueva en los tres juegos: 3 piezas; 5; 5 sin silueta y 2 que no van; 5 y 4; 6 y 6 (ARM-08). Reemplaza la tabla de niveles de la sección 2. Piezas nuevas: rodillo guía en Distribución y rulemán piloto en Embrague. Motor en corte conserva sus 8 piezas, repartidas entre los niveles |
+
+## 11. Fuera de alcance
 
 Conectar las luces y Armar los frenos (sección 2), cuentas, servidor, analítica, dominio propio e indexación.

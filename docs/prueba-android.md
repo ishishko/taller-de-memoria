@@ -41,7 +41,7 @@ no da lo esperado, anotar el número de paso, el juego y el nivel.
 16. Tocar la nota musical. **Esperado:** queda tachada y no suena nada más, tampoco al volver a entrar.
 17. Tocar el parlante. **Esperado:** lee la consigna en español. Si no hay parlante, el teléfono no tiene voz en español.
 18. Jugar **Embrague y puesta a punto**. **Esperado:** después de **Montar**, se gira el volante hasta juntar las marcas.
-19. Repetir en el nivel 5 de los tres. **Esperado:** las piezas se agarran y se sueltan sin errarle.
+19. Repetir en el nivel 5 de los tres, con 6 piezas que van y 6 que no. **Esperado:** los dibujos se distinguen y las piezas se agarran y se sueltan sin errarle.
 
 ## Instalar y usar sin conexión
 

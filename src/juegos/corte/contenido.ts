@@ -51,6 +51,42 @@ export const seccion = {
       mal: 'Así como está, se pierde todo el aceite.',
       va: 'El cárter va abajo de todo y guarda el aceite.',
     },
+    filtro: {
+      nombre: 'Filtro',
+      con: 'el filtro',
+      mal: 'El filtro no va adentro del motor.',
+      va: 'Va afuera, donde se puede cambiar. Dejalo a un costado.',
+    },
+    fusible: {
+      nombre: 'Fusible',
+      con: 'el fusible',
+      mal: 'El fusible no va en el motor.',
+      va: 'Va en la caja de fusibles. Dejalo a un costado.',
+    },
+    espiral: {
+      nombre: 'Espiral',
+      con: 'el espiral',
+      mal: 'El espiral no va en el motor: es de la suspensión.',
+      va: 'Va cerca de la rueda. Dejalo a un costado.',
+    },
+    freno: {
+      nombre: 'Disco',
+      con: 'el disco de freno',
+      mal: 'El disco de freno no va en el motor.',
+      va: 'Va en la rueda. Dejalo a un costado.',
+    },
+    turbo: {
+      nombre: 'Turbo',
+      con: 'el turbo',
+      mal: 'El turbo no va adentro del motor.',
+      va: 'Va afuera, en la salida del escape. Dejalo a un costado.',
+    },
+    correa: {
+      nombre: 'Correa',
+      con: 'la correa',
+      mal: 'La correa no va adentro del cilindro: trabaría el motor.',
+      va: 'Va afuera, en el frente del motor. Dejala a un costado.',
+    },
   },
   orden: ['biela', 'piston', 'ciguenal', 'bujia', 'admision', 'escape', 'levas', 'carter'],
   punto: false,
@@ -58,20 +94,25 @@ export const seccion = {
 } satisfies Seccion
 
 const primeras = ['piston', 'biela', 'ciguenal']
-const varias = [...primeras, 'bujia', 'levas', 'carter']
-const todas = [...varias, 'admision', 'escape']
+// Entre el 2 y el 5 se ponen las ocho; las que un nivel no pide ya están puestas.
+const conCarter = [...primeras, 'bujia', 'carter']
+const conValvulas = [...primeras, 'admision', 'escape']
+const conLevas = ['biela', 'ciguenal', 'bujia', 'levas', 'carter']
+const completo = [...conValvulas, 'levas']
+const ajenas = ['filtro', 'fusible', 'espiral', 'freno', 'turbo', 'correa']
 
 export const modalidades: readonly Modalidad<ParamsArmado>[] = [
   {
     id: 'clasico',
     nombre: 'Clásico',
     descripcion: 'Poné cada pieza adentro del motor.',
+    // ARM-08: cada nivel suma piezas; desde el 3 no hay silueta y se mezclan las que no van.
     niveles: [
       { id: 'n1', params: { piezas: primeras, silueta: true } },
-      { id: 'n2', params: { piezas: primeras, silueta: false } },
-      { id: 'n3', params: { piezas: varias, silueta: true } },
-      { id: 'n4', params: { piezas: varias, silueta: false } },
-      { id: 'n5', params: { piezas: todas, silueta: false } },
+      { id: 'n2', params: { piezas: conCarter, silueta: true } },
+      { id: 'n3', params: { piezas: conValvulas, silueta: false, ajenas: ajenas.slice(0, 2) } },
+      { id: 'n4', params: { piezas: conLevas, silueta: false, ajenas: ajenas.slice(0, 4) } },
+      { id: 'n5', params: { piezas: completo, silueta: false, ajenas } },
     ],
   },
 ]

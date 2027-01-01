@@ -151,9 +151,9 @@ export function crearMotor(seccion: Seccion): Motor<ParamsArmado, RondaArmado, R
     consigna(ronda, paso) {
       if (paso.indice === 1) return 'Girá el volante hasta juntar las marcas.'
       // ARM-06: si hay piezas de más se avisa, para que no se intente ubicar todas.
-      return ronda.bandeja.length > ronda.piezas.length
-        ? 'Poné las piezas. Hay una que no va.'
-        : 'Poné cada pieza en su lugar.'
+      const sobran = ronda.bandeja.length - ronda.piezas.length
+      if (!sobran) return 'Poné cada pieza en su lugar.'
+      return sobran === 1 ? 'Armalo. Ojo: una no va.' : `Armalo. Ojo: ${sobran} no van.`
     },
 
     respuestaVacia: (ronda) => ({ puestas: {}, giro: ronda.giro }),

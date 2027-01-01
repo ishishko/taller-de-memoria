@@ -15,6 +15,20 @@ test('ARM-06: están las tres secciones del Taller de motores', () => {
   expect(secciones.map((s) => s.id)).toEqual(expect.arrayContaining(['corte', 'distribucion', 'embrague']))
 })
 
+test('ARM-08: en las tres secciones cada nivel suma: 3, 5, 5 y 2 que no van, 5 y 4, 6 y 6', () => {
+  for (const { id, modalidades } of secciones) {
+    const escalada = modalidades[0]!.niveles.map(({ params: p }) => [p.piezas.length, p.ajenas?.length ?? 0, p.silueta])
+    expect(escalada, id).toEqual([[3, 0, true], [5, 0, true], [5, 2, false], [5, 4, false], [6, 6, false]])
+  }
+})
+
+test('ARM-08: entre todos los niveles se ponen todas las piezas de la sección', () => {
+  for (const { id, seccion, modalidades } of secciones) {
+    const usadas = new Set(modalidades.flatMap((m) => m.niveles.flatMap((n) => n.params.piezas)))
+    expect([...usadas].sort(), id).toEqual([...seccion.orden].sort())
+  }
+})
+
 describe.each(secciones)('sección $id', ({ seccion, modalidades }) => {
   const motor = crearMotor(seccion)
   const niveles = modalidades.flatMap((m) => m.niveles)

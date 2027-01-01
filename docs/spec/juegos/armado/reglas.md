@@ -43,3 +43,9 @@ Un nivel dice qué piezas se ponen, si se ve la silueta de cada una y qué pieza
 Una pieza se pone arrastrándola, tocándola y después tocando el lugar, o con el teclado. Con el dedo vale el lugar más próximo, hasta 52 px afuera; si se suelta lejos, vuelve a la bandeja.
 - Código: src/juegos/armado/cerca.ts, src/juegos/armado/TableroArmado.vue
 - Pruebas: src/juegos/armado/cerca.test.ts, pruebas/armado.spec.ts
+
+### ARM-08 · Cada nivel se nota
+Los cinco niveles llevan 3, 5, 5, 5 y 6 piezas. El 1 y el 2 muestran la silueta. Desde el 3 no se ve y se mezclan piezas que no van: 2, 4 y 6. Entre todos los niveles se ponen todas las piezas de la sección.
+- Código: src/juegos/corte/contenido.ts, src/juegos/distribucion/contenido.ts, src/juegos/embrague/contenido.ts
+- Pruebas: pruebas/contenido/armado.test.ts
+- Motivo: subir de a poco se sentía siempre igual.

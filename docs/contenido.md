@@ -46,7 +46,7 @@ como `"<juego>/<modalidad>": ["n1"]`.
 | `orden` | `pasos` | Hasta 8 |
 | `falta` | `piezas`, `tableros`, `opciones` | Hasta 12 piezas; 4 opciones |
 | `control` | `iguales`, `total`, `columnas`, `diferencias` | Hasta 5×5; el total, por lo menos el doble de las iguales |
-| `corte`, `distribucion`, `embrague` | `piezas`, `silueta`, `ajenas` | Hasta 8 piezas; las `ajenas` tienen que estar en `seccion.piezas` |
+| `corte`, `distribucion`, `embrague` | `piezas`, `silueta`, `ajenas` | Hasta 12 entre `piezas` y `ajenas`; las `ajenas` tienen que estar en `seccion.piezas` |
 | `engranajes` | `minimo`, `maximo`, `correas`, `casos` | Hasta 6 engranajes; 8 casos |
 
 Son una guía: la que decide es la verificación.
@@ -84,9 +84,11 @@ y el ejemplo ya están: una sección es una carpeta con datos y dibujos.
    ```
 
    Cada nivel dice qué `piezas` se ponen, si hay `silueta` y qué `ajenas` se mezclan. Las que no pide ya están puestas.
+   La escalera es la de ARM-08: 3; 5; 5 más 2 que no van; 5 más 4; 6 más 6. Con más de 6 conviene un nombre de una palabra.
 3. **`dibujos.ts`**, un `DibujoArmado` (`src/juegos/armado/dibujo.ts`): la `caja` del dibujo, `piezas` centradas en 0,0,
    `lugares` donde se sueltan, `donde` para el lector de pantalla, el `fondo` y `pose`, que da la posición de cada pieza
-   según los grados. Los metales y bulones están en `src/juegos/armado/metal.ts`. Dibujos propios, sin marcas. Un dibujo
+   según los grados. Los metales y bulones están en `src/juegos/armado/metal.ts`. Dibujos propios, sin marcas. Las
+   piezas que no van usan el dibujo del catálogo: `filtro: ajena('filtro')`. Un dibujo
    apaisado lleva `ancho: true` y las piezas van abajo.
 4. **`index.ts`:** `id`, un `orden` libre, nombre, descripción, `dibujo` (el objeto del catálogo que lo representa en las
    listas), y en `ejemploDeArmado` las piezas del nivel 1 y cuál pone

@@ -30,8 +30,8 @@ ejemplo de cada juego. El sonido viene prendido sólo para quien no tenía datos
 
 | Qué | Resultado |
 |---|---|
-| Trazabilidad (`check-spec`) | 70 reglas, 0 errores |
-| Motores, datos y contenido (Vitest) | 964 de 964 |
+| Trazabilidad (`check-spec`) | 71 reglas, 0 errores |
+| Motores, datos y contenido (Vitest) | 967 de 967 |
 | `verificar:contenido` | 65 niveles; 1.000 rondas por nivel, y 1.000 armados con errores en cada uno de los 15 nuevos |
 | Navegador, en Chrome | 337 bien; 119 no aplican en escritorio |
 | Niveles de armado jugados en 360×560 | 15 por arrastre, 15 por toque y 15 por teclado |
@@ -52,6 +52,8 @@ ejemplo de cada juego. El sonido viene prendido sólo para quien no tenía datos
   calidad perdió 42 px de alto y sus casilleros se recalcularon; ninguno baja de 44 px.
 - **F6 · Guía y cierre.** La guía marca un elemento por vez en la pantalla, sin que cada tablero sepa de ella. Lo hecho con
   ayuda se guarda como tal y no sube de nivel.
+- **Devolución 1.** La dificultad de los tres juegos de armado sube más rápido: 3 piezas; 5; 5 sin silueta y 2 que no van;
+  5 y 4; 6 y 6 (ARM-08).
 
 ### Estado de cierre
 
@@ -71,7 +73,7 @@ Falta lo que depende de la persona: P01 y P04 a P07 en [pendientes](00_pendiente
 7. Tocar Empezar y arrastrar el pistón al lugar del cigüeñal. Tocar Encender. No arranca y explica un solo problema.
 8. Tocar Arreglarlo. El pistón vuelve a la bandeja.
 9. Poner las tres piezas y tocar Encender. Arranca, se mueve, suena y festeja.
-10. Jugar Distribución en el nivel 5. Poner la correa lisa: explica que no va en la distribución.
+10. Jugar Distribución en el nivel 5, con 6 piezas que van y 6 que no. Poner la correa lisa: explica que no va en la distribución.
 11. Jugar Embrague. Después de Montar, girar el volante hasta juntar las marcas y encender.
 12. Apagar el sonido con la nota musical. Sigue apagado en los demás juegos y en Ajustes.
 13. Marcar No mostrar más hoy. El ejemplo de ese juego no vuelve hasta mañana; Ayuda lo abre igual.

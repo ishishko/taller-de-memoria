@@ -1,3 +1,6 @@
+import { dibujos } from '../../catalogo/dibujos'
+import type { IdObjeto } from '../../catalogo/objetos'
+
 /** Lugar de la pieza o parte de la pantalla, en unidades del dibujo: x, y, ancho y alto. */
 export type Caja = readonly [number, number, number, number]
 
@@ -30,3 +33,6 @@ export interface DibujoArmado {
   /** Sólo con puesta a punto (ARM-05): `gira` se mueve y la marca de `frente` queda fija. */
   marcas?: { caja: Caja; fondo: string; gira: string; frente: string }
 }
+
+/** Una pieza que no va, con el dibujo que ya tiene en el catálogo. */
+export const ajena = (id: IdObjeto): { caja: Caja; d: string } => ({ caja: [0, 0, 100, 100], d: dibujos[id]! })
