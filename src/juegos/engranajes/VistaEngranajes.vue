@@ -67,7 +67,7 @@ const elegir = (giro: Giro) =>
 
 <style scoped>
 .cadena {
-  height: 180px;
+  height: 168px;
   padding: 6px;
   border: 2px solid var(--color-borde);
   border-radius: 10px;

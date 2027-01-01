@@ -27,6 +27,6 @@ Cada nivel genera 1.000 rondas válidas con semillas distintas; responder bien d
 - Pruebas: pruebas/contenido/contenido.test.ts
 
 ### CON-05 · El tablero entra en 360×560
-En cada nivel, todo lo que hay que observar se ve sin desplazar en 360×560. En Control de calidad y Engranajes, también al responder.
-- Código: src/estilos/tablero.css
-- Pruebas: pruebas/contenido.spec.ts
+En cada nivel, todo lo que hay que observar se ve sin desplazar en 360×560. En Control de calidad y Engranajes, también al responder. La letra es propia y se sirve desde el sitio, así la medida es la misma en todos los equipos.
+- Código: src/estilos/tablero.css, src/estilos/base.css
+- Pruebas: pruebas/contenido.spec.ts, pruebas/inicio.spec.ts

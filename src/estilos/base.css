@@ -1,3 +1,12 @@
+/* CON-05: letra propia, servida desde el sitio. Con la del sistema, el ancho de los nombres cambia en cada
+   teléfono y los más largos se salían del casillero. */
+@font-face {
+  font-family: Inter;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+}
+
 :root {
   --color-fondo: #f7f5ef;
   --color-superficie: #ffffff;
@@ -29,7 +38,7 @@ body {
   margin: 0;
   background: var(--color-fondo);
   color: var(--color-texto);
-  font-family: system-ui, Roboto, 'Segoe UI', Arial, sans-serif;
+  font-family: Inter, system-ui, Roboto, 'Segoe UI', Arial, sans-serif;
   line-height: 1.4;
   /* PRU-03: con la letra al doble, una palabra larga se parte antes que salirse de la pantalla. */
   overflow-wrap: anywhere;

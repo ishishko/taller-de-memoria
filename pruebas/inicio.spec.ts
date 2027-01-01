@@ -73,3 +73,13 @@ test('INF-01, INF-02: todo el recorrido, sin errores, pedidos a otros dominios n
   expect(problemas).toEqual([])
   expect(await page.context().cookies()).toEqual([])
 })
+
+test('CON-05: la letra propia carga y se usa en todo el sitio', async ({ page }) => {
+  await page.goto('/')
+  await page.evaluate(() => document.fonts.ready)
+  const letra = await page.evaluate(() => ({
+    cargada: [...document.fonts].map((f) => `${f.family}: ${f.status}`),
+    usada: getComputedStyle(document.body).fontFamily.split(',')[0],
+  }))
+  expect(letra).toEqual({ cargada: ['Inter: loaded'], usada: 'Inter' })
+})

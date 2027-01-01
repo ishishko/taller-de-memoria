@@ -38,6 +38,8 @@ export async function abrirNivel(pagina: Page, { juego, modalidad, nivel, clave 
   await pagina.goto(`/jugar/${juego}/${modalidad}`)
   await pagina.locator('[data-principal]').click()
   await expect(pagina.locator('[data-paso]')).toBeVisible()
+  // Las medidas valen recién con la letra del sitio cargada.
+  await pagina.evaluate(() => document.fonts.ready)
 }
 
 /** Cuánto se pasa la página de la pantalla, en píxeles. */

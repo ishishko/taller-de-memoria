@@ -22,6 +22,10 @@ test('INF-05: los 8 juegos y las pantallas funcionan sin conexión', async ({ pa
   await conDatos(page, {})
   await page.goto('/')
   await instalado(page)
+  // La licencia es un archivo suelto: el service worker no la reemplaza por el sitio.
+  await page.goto('/licencias/inter.txt')
+  await expect(page.getByText('SIL Open Font License').first()).toBeVisible()
+  await page.goto('/')
   await context.setOffline(true)
   for (const ruta of ['/', '/hoy', '/ejercicios', '/historial', '/ajustes', '/acerca', '/privacidad']) {
     await page.goto(ruta)

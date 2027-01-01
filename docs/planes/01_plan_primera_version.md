@@ -202,10 +202,12 @@ Cuentas, backend, pagos, publicidad, analítica y dominio propio.
 | F3 · Recorrido | terminada | 48 pruebas de progresión; 6 recorridos en el navegador |
 | F4 · Instalable | terminada | 8 juegos sin conexión; axe en 9 pantallas y 8 juegos; texto al 200% |
 | F5 · Contenido diario | terminada | 2 modalidades y 10 niveles nuevos en dos `contenido.ts`: 24 líneas |
-| F6 · Cierre | terminada | Nivel 3: 783 pruebas de Vitest y 184 en Chrome, todas bien; 53 reglas sin errores |
+| F6 · Cierre | terminada | Nivel 3: 783 pruebas de Vitest y 186 en Chrome, todas bien; 53 reglas sin errores |
 
 Las 58 pruebas de navegador que figuran como omitidas no aplican en escritorio: 50 miden niveles en 360×560 y 8
 usan pantalla táctil. Las 58 corren en la medida de celular.
+
+En GitHub Actions se suma WebKit, que omite 3 más: Playwright no simula ahí el corte de red (P04).
 
 **Diferencias con el plan**
 
@@ -214,4 +216,6 @@ usan pantalla táctil. Las 58 corren en la medida de celular.
 - Con letra muy grande el pie del juego deja de quedar fijo, porque taparía el tablero.
 - La pista de Control dice cuántas iguales hay y cuántas se marcaron; decir cuántas faltan revelaba si las
   marcadas estaban bien.
+- Se agregó una letra propia, Inter. La primera corrida de GitHub Actions falló en 20 medidas porque la letra del
+  sistema era más ancha; en un teléfono podía pasar lo mismo.
 - Se hicieron dos modalidades nuevas en vez de una: Ojo fino (Control) y Muchos viajes (Camiones).

@@ -30,3 +30,5 @@ Para sumar niveles o modalidades: [docs/contenido.md](docs/contenido.md). Las re
 Dibujos de [Game Icons](https://game-icons.net), por Lorc y Delapouite
 ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/deed.es)), y de
 [Material Design Icons](https://pictogrammers.com) (Apache 2.0). El detalle está en la pantalla Acerca de.
+
+Letra [Inter](https://rsms.me/inter/), con licencia SIL Open Font 1.1.

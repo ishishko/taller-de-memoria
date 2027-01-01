@@ -31,8 +31,8 @@ Una sola clave de `localStorage`, `taller-de-memoria`, con versión 1. Si lo gua
 | Trazabilidad (`check-spec`) | 53 reglas, 0 errores |
 | Motores, datos y contenido (Vitest) | 783 de 783 |
 | Rondas generadas por `verificar:contenido` | 1.000 por nivel, 50 niveles |
-| Navegador, en Chrome | 184 bien; 58 no aplican en escritorio |
-| Tamaño | 79 kB de código comprimido; 270 kB para todo el uso sin conexión |
+| Navegador, en Chrome | 186 bien; 58 no aplican en escritorio |
+| Tamaño | 79 kB de código comprimido; 319 kB para todo el uso sin conexión |
 
 GitHub Actions suma WebKit en 360×560 en cada PR.
 
@@ -46,7 +46,9 @@ GitHub Actions suma WebKit en 360×560 en cada PR.
 - **F4 · Instalable.** Con la letra al 200% se salían Hoy, Ejercicios, Ajustes, Privacidad y Camiones; se corrigieron.
   La actualización se prueba publicando otra versión en un servidor aparte durante una partida.
 - **F5 · Contenido diario.** Los límites de [contenido.md](../contenido.md) se comprobaron con niveles temporales.
-- **F6 · Cierre.** Verificación completa y documentación.
+- **F6 · Cierre.** Verificación completa y documentación. GitHub Actions detectó que los nombres largos se salían del
+  casillero con otra letra de sistema; ahora el sitio sirve la suya. Se reprodujo acá con una letra ancha y se corrió
+  toda la suite con ella.
 
 ### Estado de cierre
 

@@ -37,5 +37,10 @@ const nombresDe = (cumple: (dibujo: Dibujo) => boolean) =>
       {{ nombresDe((d) => d.fuente === 'mdi') }}.
     </p>
     <p>Los demás dibujos son propios.</p>
+    <h2>Letra</h2>
+    <p>
+      <a href="https://rsms.me/inter/" rel="noreferrer">Inter</a>, de The Inter Project Authors, con
+      <a href="/licencias/inter.txt">licencia SIL Open Font 1.1</a>.
+    </p>
   </Pagina>
 </template>
