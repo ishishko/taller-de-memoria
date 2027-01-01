@@ -137,7 +137,7 @@ CC0, que permite usarlas y modificarlas sin pedir permiso ni nombrar al autor; i
 |---|---|---|
 | Golpe corto de metal | Al tomar una pieza o elegir una opción | Kenney, RPG Audio |
 | Encastre de dos golpes | Al colocar una pieza | Kenney, Impact Sounds y RPG Audio |
-| Llave de trinquete | Al girar el volante en la puesta a punto | OpenGameArt, «68 workshop sounds» |
+| Llave de trinquete | Al girar el volante en la puesta a punto | OpenGameArt, «68 Workshop Sounds», de bart |
 | Burro de arranque | Al tocar Encender | El mismo motor diésel, girado despacio, con un zumbido generado |
 | Motor diésel | Cuando arranca: acelera y queda regulando | Freesound 243783, fastson |
 | Golpe y dos notas de marimba | «Casi, probá de nuevo» | VSCO 2 Community Edition y Kenney |

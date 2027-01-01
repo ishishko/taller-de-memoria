@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test'
-import { abrirNivel, cortados, niveles, sobrante } from './apoyo'
+import { abrirNivel, cortados, deArmado, FINAL, niveles, sobrante } from './apoyo'
 import { jugarRonda } from './jugadores'
 
 /** Juegos donde también al responder tiene que entrar todo el tablero. */
-const RESPONDER_SIN_DESPLAZAR = ['control', 'engranajes']
+const RESPONDER_SIN_DESPLAZAR = ['control', 'engranajes', ...deArmado]
 
 test.beforeEach(({ viewport }) => test.skip(viewport?.width !== 360, 'se mide en 360×560'))
 
@@ -24,7 +24,7 @@ for (const nivel of niveles) {
       if (chicos) problemas.push(`${paso}: ${chicos} opciones de menos de 44 px`)
       await page.locator(selector).click()
     })
-    await expect(page.getByRole('heading', { name: 'Bien hecho' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: FINAL })).toBeVisible()
     problemas.push(...(await cortados(page)))
     expect([...new Set(problemas)]).toEqual([])
   })

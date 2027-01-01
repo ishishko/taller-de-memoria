@@ -14,7 +14,7 @@ export function useHoy() {
       // Sigue con la última modalidad que se jugó de ese juego.
       const ultima = store.datos.rondas.findLast((r) => r.juego === id && !r.diferido)?.modalidad
       const modalidad = juego.modalidades.find((m) => m.id === ultima) ?? juego.modalidades[0]
-      return modalidad ? [{ juego, modalidad: modalidad.id, hecho: hecho(id, store.datos.rondas, ahora) }] : []
+      return modalidad ? [{ juego, modalidad: modalidad.id, hecho: hecho(id, store.datos.rondas, ahora, juego.armado ? 1 : undefined) }] : []
     })
   })
   return {

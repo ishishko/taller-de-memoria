@@ -37,7 +37,28 @@ const consigna = (pagina: Page) => pagina.locator('[data-consigna]').innerText()
 const nombreEnConsigna = async (pagina: Page) => (await consigna(pagina)).split(':').pop()?.replace('?', '').trim() ?? ''
 const nada = async () => {}
 
+/** Pone cada pieza que falta en su lugar y, si hay volante, lo gira hasta juntar las marcas. */
+const armador: Jugador = {
+  observar: nada,
+  async responder(pagina, _memoria, tocar) {
+    for (let i = 0; i < 6 && (await pagina.locator('[data-girar]').count()); i++) {
+      if (/están juntas/.test(await consigna(pagina))) return
+      const giro = await pagina.locator('.marcas__volante g[transform]').getAttribute('transform')
+      await tocar(`[data-girar="${giro?.includes('-') ? 1 : -1}"]`)
+    }
+    const libres = await pagina.locator('[data-lugar].libre').evaluateAll((l) => l.map((b) => (b as HTMLElement).dataset.lugar))
+    for (const lugar of libres) {
+      await tocar(`[data-pieza="${lugar}"]`)
+      await tocar(`[data-lugar="${lugar}"]`)
+    }
+  },
+}
+
 export const jugadores: Record<string, Jugador> = {
+  corte: armador,
+  distribucion: armador,
+  embrague: armador,
+
   banco: {
     async observar(pagina, memoria) {
       const textos = await pagina.locator('[data-tablero] > li').allInnerTexts()

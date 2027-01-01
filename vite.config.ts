@@ -25,7 +25,7 @@ export default defineConfig({
       registerType: 'prompt',
       injectRegister: false,
       workbox: {
-        globPatterns: ['**/*.{html,js,css,svg,png,woff2,webmanifest}'],
+        globPatterns: ['**/*.{html,js,css,svg,png,woff2,mp3,webmanifest}'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/licencias\//],
         cleanupOutdatedCaches: true,

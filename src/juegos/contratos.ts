@@ -1,4 +1,6 @@
 import type { Component } from 'vue'
+import type { DibujoArmado } from './armado/dibujo'
+import type { Seccion } from './armado/motor'
 import type { Azar } from './azar'
 
 export interface Nivel<P> {
@@ -59,6 +61,30 @@ export interface PropsVista<R, A> {
   pista: boolean
 }
 
+/** Lo que muestra el ejemplo en un momento. */
+export interface EscenaEjemplo<A> {
+  respuesta: A
+  paso: Paso | null
+  /** Sólo en los de armado. */
+  elegida?: string
+  andando?: boolean
+}
+
+export interface PasoEjemplo<A> {
+  dice: string
+  /** Selector dentro del tablero de lo que toca la mano, o `boton`. */
+  toca: string
+  luego: EscenaEjemplo<A>
+}
+
+/** Ejemplo animado: una ronda fija que se resuelve sola con el mismo tablero del juego (SES-07). */
+export interface Ejemplo<R, A> {
+  ronda: R
+  boton: string
+  inicio: EscenaEjemplo<A>
+  pasos: readonly PasoEjemplo<A>[]
+}
+
 export interface Recuerdo {
   objetivos: string[]
   /** Objetos que ya aparecieron y no pueden ser opciones incorrectas del recuerdo. */
@@ -79,5 +105,8 @@ export interface Juego<P = any, R = any, A = any> {
   motor: Motor<P, R, A>
   modalidades: readonly Modalidad<P>[]
   vista: Component
+  ejemplo?: Ejemplo<R, A>
+  /** Juego de armado: una partida es un solo armado y se reintenta hasta que arranca (ARM-02). */
+  armado?: { seccion: Seccion; dibujo: DibujoArmado }
   recuerdo?(ronda: R): Recuerdo
 }

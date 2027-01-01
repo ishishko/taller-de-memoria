@@ -6,7 +6,7 @@ prefijo: SES
 # Sesión de juego
 
 ### SES-01 · Etapas
-Una partida tiene explicación, tres rondas y resumen. Cada ronda recorre sus pasos de observar y responder, y termina en la revisión. La práctica, sólo la primera vez, es una ronda del primer nivel: no cuenta entre las tres ni se guarda.
+Una partida tiene explicación, tres rondas y resumen. Cada ronda recorre sus pasos de observar y responder, y termina en la revisión. La práctica, sólo la primera vez, es una ronda del primer nivel: no cuenta entre las tres ni se guarda. En los juegos de armado la partida es un solo armado, que se reintenta hasta que arranca.
 - Código: src/sesion/maquina.ts
 - Pruebas: src/sesion/maquina.test.ts
 
@@ -16,8 +16,8 @@ Una partida tiene explicación, tres rondas y resumen. Cada ronda recorre sus pa
 - Pruebas: src/sesion/maquina.test.ts
 
 ### SES-03 · Pausa
-Pausar oculta el contenido del juego. Se pausa sola al cambiar de aplicación o bloquear el teléfono. Sólo se pausa mientras se juega una ronda.
-- Código: src/sesion/maquina.ts, src/pantallas/PantallaJuego.vue
+Pausar oculta el contenido del juego. Se pausa sola al cambiar de aplicación o bloquear el teléfono. Sólo se pausa mientras se juega una ronda. En los de armado no hay nada que ocultar ni cuenta que frenar: se corta el sonido y deja de contar la duración.
+- Código: src/sesion/maquina.ts, src/pantallas/RondasJuego.vue
 - Pruebas: src/sesion/maquina.test.ts, pruebas/partida.spec.ts
 
 ### SES-04 · Repetir da una ronda nueva
@@ -27,11 +27,17 @@ Repetir descarta la ronda en curso sin guardarla y genera otra del mismo nivel.
 - Motivo: volver a ver el mismo tablero sería una ayuda sin registrar.
 
 ### SES-05 · Atrás no pierde la partida
-Con una ronda en curso, Atrás pausa y pregunta antes de salir. Si la persona sigue, la ronda está como la dejó.
-- Código: src/pantallas/PantallaJuego.vue
-- Pruebas: pruebas/partida.spec.ts
+Con una ronda en curso, Atrás pausa y pregunta antes de salir. Si la persona sigue, la ronda está como la dejó. En los de armado pregunta sólo si ya hay piezas puestas.
+- Código: src/pantallas/RondasJuego.vue, src/pantallas/ArmadoJuego.vue
+- Pruebas: pruebas/partida.spec.ts, pruebas/armado.spec.ts
 
 ### SES-06 · Observar sin apuro
 Se observa sin límite hasta tocar el botón. Con un límite elegido en Ajustes, el paso avanza solo al cumplirse; la pausa detiene la cuenta.
-- Código: src/pantallas/PantallaJuego.vue
+- Código: src/pantallas/RondasJuego.vue
 - Pruebas: pruebas/partida.spec.ts
+
+### SES-07 · Ejemplo animado
+Antes de jugar, una mano resuelve una ronda fija en el mismo tablero del juego, con «Empezar», «Ver otra vez» y «No mostrar más hoy». Ayuda lo abre cuando se quiera. Con «reducir movimiento» en el teléfono, se leen los pasos sin animar. Por ahora lo tienen los juegos de armado.
+- Código: src/componentes/Ejemplo.vue, src/juegos/armado/ejemplo.ts
+- Pruebas: pruebas/armado.spec.ts
+- Motivo: ver cómo se hace se entiende sin ayuda; leer instrucciones, no siempre.

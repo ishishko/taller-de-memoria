@@ -15,7 +15,7 @@ Cada pieza está en la bandeja o en un solo lugar. Poner una en un lugar ocupado
 ### ARM-02 · Un solo problema por vez
 Al probar se explica un único problema y dónde va esa pieza: primero una que no corresponde a la sección, después una mal puesta y después una que falta. El orden entre piezas lo da la sección. Cada pieza tiene su propia explicación.
 - Código: src/juegos/armado/motor.ts
-- Pruebas: src/juegos/armado/motor.test.ts, pruebas/contenido/armado.test.ts
+- Pruebas: src/juegos/armado/motor.test.ts, pruebas/contenido/armado.test.ts, pruebas/armado.spec.ts
 - Motivo: una lista de errores no dice por dónde empezar.
 
 ### ARM-03 · Lo que está bien queda
@@ -32,9 +32,14 @@ Los objetivos son las piezas del nivel y los aciertos, las que nunca se probaron
 ### ARM-05 · Puesta a punto
 Después de montar, el volante queda desfasado entre 3 y 5 pasos de 12 grados hacia cualquier lado. Se enciende con las dos marcas juntas; en una vuelta completa también lo están.
 - Código: src/juegos/armado/motor.ts
-- Pruebas: src/juegos/armado/motor.test.ts
+- Pruebas: src/juegos/armado/motor.test.ts, pruebas/armado.spec.ts
 
 ### ARM-06 · Los niveles son datos
 Un nivel dice qué piezas se ponen, si se ve la silueta de cada una y qué piezas ajenas se mezclan en la bandeja. Las que no pide ya están puestas. Se puede probar en cualquier momento.
 - Código: src/juegos/armado/motor.ts
 - Pruebas: src/juegos/armado/motor.test.ts, pruebas/contenido/armado.test.ts
+
+### ARM-07 · Sin puntería
+Una pieza se pone arrastrándola, tocándola y después tocando el lugar, o con el teclado. Con el dedo vale el lugar más próximo, hasta 52 px afuera; si se suelta lejos, vuelve a la bandeja.
+- Código: src/juegos/armado/cerca.ts, src/juegos/armado/TableroArmado.vue
+- Pruebas: src/juegos/armado/cerca.test.ts, pruebas/armado.spec.ts

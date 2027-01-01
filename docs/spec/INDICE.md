@@ -14,6 +14,7 @@ Antes de modificar una ruta, leer sus reglas. En la tabla por ruta se lee la fil
 | [Catálogo](catalogo/reglas.md) | Objetos, nombres, siluetas y créditos |
 | [Sesión](sesion/reglas.md) | Etapas, ayudas, pausa y Atrás |
 | [Progresión](progresion/reglas.md) | Niveles, Entrenar hoy y recuerdo diferido |
+| [Sonido](sonido/reglas.md) | Grabaciones, botón de sonido y voz |
 | [Datos](datos/reglas.md) | Qué se guarda, fallas y copias |
 | [Banco de herramientas](juegos/banco/reglas.md) | Reglas del juego |
 | [Pedido de repuestos](juegos/pedido/reglas.md) | Reglas del juego |
@@ -44,14 +45,18 @@ Antes de modificar una ruta, leer sus reglas. En la tabla por ruta se lee la fil
 | src/juegos/embrague/** | juegos/armado/reglas.md, contenido/reglas.md |
 | src/catalogo/** | catalogo/reglas.md |
 | src/sesion/** | sesion/reglas.md |
+| src/sonidos/** | sonido/reglas.md |
 | src/componentes/** | contenido/reglas.md |
 | src/estilos/** | contenido/reglas.md |
 | src/progresion/** | progresion/reglas.md |
 | src/datos/** | datos/reglas.md |
-| src/pantallas/PantallaJuego.vue | sesion/reglas.md, progresion/reglas.md |
+| src/pantallas/RondasJuego.vue | sesion/reglas.md, progresion/reglas.md |
+| src/pantallas/ArmadoJuego.vue | juegos/armado/reglas.md, sesion/reglas.md, sonido/reglas.md |
+| src/componentes/Ejemplo.vue | sesion/reglas.md, datos/reglas.md |
 | src/pantallas/PantallaAjustes.vue | datos/reglas.md |
 | src/App.vue | _transversal/infraestructura/reglas.md |
 | src/** | _transversal/infraestructura/reglas.md |
 | public/** | _transversal/infraestructura/reglas.md |
 | pruebas/** | _transversal/pruebas/reglas.md |
+| scripts/sonidos.py | sonido/reglas.md |
 | scripts/** | _transversal/proceso/reglas.md |

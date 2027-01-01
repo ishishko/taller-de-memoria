@@ -17,3 +17,17 @@ revisar en la dirección publicada las cabeceras, `sw.js` y la vista previa de u
 ### P04 — Sin conexión en iPhone
 Playwright no simula el corte de red en Safari. Falta probar en un iPhone real que abre sin conexión y que se
 agrega a la pantalla de inicio.
+
+### P05 — Ver en Freesound la licencia de dos grabaciones
+El motor diésel ([243783](https://freesound.org/people/fastson/sounds/243783/), de fastson) y los aplausos
+([221567](https://freesound.org/people/AlaskaRobotics/sounds/221567/), de AlaskaRobotics) figuran como CC0 en la lista de
+licencias de ESC-50, pero desde la sesión de trabajo no se pudo abrir su página de origen. Hay que abrir los dos enlaces y
+ver que digan «Creative Commons 0». Si alguno no lo dice, se reemplaza con `scripts/sonidos.py`. Las demás figuran como CC0
+en su página de origen.
+
+### P06 — Escuchar los sonidos en un teléfono
+Están medidos, sin saturación, pero nadie los escuchó todavía en un parlante de teléfono. Se cambian con
+`scripts/sonidos.py`.
+
+### P07 — Revisión de un mecánico
+Que los textos de «Si está mal puesta» y «Dónde va» de los tres ejercicios sean correctos para alguien del oficio.

@@ -44,6 +44,8 @@ export interface Datos {
   practicados: string[]
   ajustes: Ajustes
   recuerdo: RecuerdoPendiente | null
+  /** DAT-06: por juego, el último día local en que se pidió no ver más el ejemplo. Falta en datos viejos. */
+  ejemplos?: Record<string, string>
 }
 
 export type Resultado<T> = { ok: true; valor: T } | { ok: false; motivo: string }
@@ -53,6 +55,6 @@ export const datosVacios = (): Datos => ({
   rondas: [],
   progreso: {},
   practicados: [],
-  ajustes: { sonido: false, limiteObservar: null },
+  ajustes: { sonido: true, limiteObservar: null },
   recuerdo: null,
 })

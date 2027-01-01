@@ -40,6 +40,15 @@ const objeto =
     return Object.fromEntries(claves.map((clave) => [clave, forma[clave](entrada[clave])])) as T
   }
 
+const mapa =
+  <T>(de: Validador<T>): Validador<Record<string, T>> =>
+  (v) =>
+    Object.fromEntries(
+      Object.entries(campos(v))
+        .filter(([clave]) => clave !== '__proto__')
+        .map(([clave, valor]) => [clave, de(valor)]),
+    )
+
 const ronda = objeto<Omit<RegistroRonda, 'duracionMs'>>({
   id: texto,
   fecha,
@@ -64,19 +73,20 @@ const progreso = objeto<Progreso>({ nivel: texto, fijo: booleano, bien: cantidad
 const ajustes = objeto<Ajustes>({ sonido: booleano, limiteObservar: limite })
 const recuerdo = objeto<RecuerdoPendiente>({ objetivos: lista(texto), vistos: lista(texto), listo: booleano })
 
-const datos = objeto<Datos>({
+const base = objeto<Omit<Datos, 'ejemplos'>>({
   version: () => VERSION,
   rondas: lista(registro),
-  progreso: (v) =>
-    Object.fromEntries(
-      Object.entries(campos(v))
-        .filter(([clave]) => clave !== '__proto__')
-        .map(([clave, valor]) => [clave, progreso(valor)]),
-    ),
+  progreso: mapa(progreso),
   practicados: lista(texto),
   ajustes,
   recuerdo: (v) => (v === null ? null : recuerdo(v)),
 })
+
+// DAT-06: es opcional, así los datos y las copias de la versión anterior siguen valiendo.
+const datos: Validador<Datos> = (v) => {
+  const { ejemplos } = campos(v)
+  return ejemplos === undefined ? base(v) : { ...base(v), ejemplos: mapa(texto)(ejemplos) }
+}
 
 /** Valida la estructura entera y migra versiones anteriores. No modifica la entrada. */
 export function validarDatos(entrada: unknown): Resultado<Datos> {

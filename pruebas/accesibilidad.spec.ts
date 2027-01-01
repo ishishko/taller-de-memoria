@@ -1,6 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
-import { abrirNivel, conDatos, cortados, juegos, niveles, sobrante } from './apoyo'
+import { abrirNivel, conDatos, cortados, FINAL, juegos, niveles, sobrante } from './apoyo'
 import { jugarRonda } from './jugadores'
 
 const pantallas = ['/', '/hoy', '/recuerdo', '/ejercicios', '/ejercicios/banco', '/historial', '/ajustes', '/acerca', '/privacidad']
@@ -40,7 +40,7 @@ for (const juego of juegos) {
       await page.locator(selector).click()
     })
     await mirar()
-    await expect(page.getByRole('heading', { name: 'Bien hecho' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: FINAL })).toBeVisible()
     expect([...problemas]).toEqual([])
   })
 }

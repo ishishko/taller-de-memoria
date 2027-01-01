@@ -1,12 +1,12 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
-import { conDatos, juegos, leerDatos, niveles } from './apoyo'
+import { conDatos, deRondas, leerDatos, niveles } from './apoyo'
 import { jugarRonda, porTeclado, porToque } from './jugadores'
 
 const principal = '[data-principal]:enabled'
 const primero = (juego: string) => niveles.find((n) => n.juego === juego)!
 
-for (const juego of juegos) {
+for (const juego of deRondas) {
   const ruta = `/jugar/${juego}/${primero(juego).modalidad}`
 
   test(`SES-01: ${juego} se juega de punta a punta por toque`, async ({ page, hasTouch }) => {

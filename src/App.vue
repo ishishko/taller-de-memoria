@@ -2,6 +2,7 @@
 import { useRegisterSW } from 'virtual:pwa-register/vue'
 import { computed } from 'vue'
 import { RouterView, useRoute } from 'vue-router'
+import { degradados } from './juegos/armado/metal'
 
 const ruta = useRoute()
 const { needRefresh, updateServiceWorker } = useRegisterSW()
@@ -10,6 +11,8 @@ const ofrecerActualizar = computed(() => needRefresh.value && !ruta.meta.partida
 </script>
 
 <template>
+  <!-- Degradados de los dibujos. No se oculta con display: los dibujos dejarían de verse. -->
+  <svg class="degradados" width="0" height="0" aria-hidden="true"><defs v-html="degradados" /></svg>
   <div v-if="ofrecerActualizar" class="version" role="status">
     <p>Hay una versión nueva.</p>
     <button class="boton" type="button" @click="updateServiceWorker(true)">Actualizar</button>
@@ -20,6 +23,10 @@ const ofrecerActualizar = computed(() => needRefresh.value && !ruta.meta.partida
 </template>
 
 <style scoped>
+.degradados {
+  position: absolute;
+}
+
 .version {
   display: grid;
   gap: 0.4rem;

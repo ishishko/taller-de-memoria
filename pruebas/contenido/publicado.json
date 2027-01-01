@@ -68,5 +68,26 @@
     "n3",
     "n4",
     "n5"
+  ],
+  "corte/clasico": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5"
+  ],
+  "distribucion/clasico": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5"
+  ],
+  "embrague/clasico": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5"
   ]
 }
