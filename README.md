@@ -6,8 +6,8 @@ Los resultados no miden tu salud, no sirven para diagnosticar y no reemplazan un
 
 ## Estado
 
-11 juegos de 5 niveles o más, progresión, entrenamiento diario, historial local y uso sin conexión. Tres son de armado:
-un motor en corte, su distribución y el embrague con la puesta a punto, con dibujos y sonidos propios del sitio.
+11 juegos de 5 niveles o más, con ejemplo animado, primera vez guiada y sonidos, progresión, entrenamiento diario, historial local y uso sin conexión. Tres son de armado:
+un motor en corte, su distribución y el embrague con la puesta a punto.
 
 Todo queda en el dispositivo: sin cuentas, analítica, cookies ni recursos de otros dominios.
 

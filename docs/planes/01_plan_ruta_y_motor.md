@@ -1,6 +1,6 @@
 # Plan 01 — Taller de motores y estilo Ruta
 
-**Estado:** aprobado, con D1 a D6 como están recomendadas; en curso
+**Estado:** F1 a F6 implementadas, con D1 a D6 como estaban recomendadas; en revisión
 **Forma de ejecución:** un solo goal y dos PR: primero los tres juegos de motor, después el rediseño
 
 ## 1. Objetivo
@@ -200,6 +200,27 @@ El merge de cada PR lo hace la persona.
 - `docs/prueba-android.md`, `README.md` y pendientes.
 - Se eliminan el plan y el walkthrough de la primera versión, ya publicada.
 
-## 9. Fuera de alcance
+## 9. Resultado
+
+| Fase | Resultado |
+|---|---|
+| F1 a F3, PR 1 | 3 juegos y 15 niveles nuevos; 67 reglas; 964 pruebas de Vitest; 287 de navegador |
+| F4 | Portada con «Jugar», todas las pantallas en estilo Ruta y 41 objetos a color |
+| F5 | Los 8 juegos con ejemplo animado, parlante, sonidos, avance y textos de error nuevos |
+| F6 | Primera vez guiada y ayuda ofrecida en los 11 juegos; 70 reglas; 964 pruebas de Vitest; 337 de navegador |
+
+Sitio completo: 97 kB de código comprimido y 574 KiB para usarlo sin conexión, con 208 kB de sonidos.
+
+**Cambios respecto de lo planeado**
+
+- CON-04 pedía 20 rondas distintas por nivel. Con 3 piezas sólo hay 6 bandejas posibles: ahora pide 20 o, si hay menos,
+  que salgan todas.
+- El error dice «Casi. Mirá cómo era.», porque lo que sigue es una ronda nueva y no la misma.
+- La guía y la ayuda (F6) se hicieron junto con los 8 juegos (F5), porque usan la misma pantalla.
+- Los dibujos anteriores, de Game Icons, se reemplazaron todos por propios.
+
+El detalle está en el [walkthrough](01_Walkthrough_ruta_y_motor.md).
+
+## 10. Fuera de alcance
 
 Conectar las luces y Armar los frenos (sección 2), cuentas, servidor, analítica, dominio propio e indexación.

@@ -55,7 +55,8 @@ Son una guía: la que decide es la verificación.
 
 - **Tarea de Orden de trabajo:** una línea más en `tareas`, en `src/juegos/orden/contenido.ts`. Hasta 26 letras, sin
   orden deducible y sin ser una instrucción de reparación.
-- **Herramienta, repuesto o camión:** la silueta en `src/catalogo/dibujos.ts`, con su origen y autor, y el nombre en
+- **Herramienta, repuesto o camión:** el dibujo en `src/catalogo/dibujos.ts`, propio, a color y sobre una
+  caja de 100×100, con los metales de `src/juegos/armado/metal.ts` (CAT-02); y el nombre en
   `src/catalogo/objetos.ts`. Hasta 10 letras; las herramientas, hasta 8. Aparece en los juegos que usan esa categoría.
 
 ## Una sección de armado
@@ -87,7 +88,8 @@ y el ejemplo ya están: una sección es una carpeta con datos y dibujos.
    `lugares` donde se sueltan, `donde` para el lector de pantalla, el `fondo` y `pose`, que da la posición de cada pieza
    según los grados. Los metales y bulones están en `src/juegos/armado/metal.ts`. Dibujos propios, sin marcas. Un dibujo
    apaisado lleva `ancho: true` y las piezas van abajo.
-4. **`index.ts`:** `id`, un `orden` libre, nombre, descripción, y en `ejemploDeArmado` las piezas del nivel 1 y cuál pone
+4. **`index.ts`:** `id`, un `orden` libre, nombre, descripción, `dibujo` (el objeto del catálogo que lo representa en las
+   listas), y en `ejemploDeArmado` las piezas del nivel 1 y cuál pone
    la mano.
 5. **Pruebas:** los niveles en `publicado.json`, el `id` en `deArmado` (`pruebas/apoyo.ts`) y una línea en
    `pruebas/jugadores.ts` con `armador`.
@@ -105,7 +107,7 @@ npm run build
 npm run verificar:contenido
 ```
 
-Juega 1.000 rondas de cada nivel y mide cada uno en el navegador. Si algo falla, el mensaje dice el juego, la
+No hace falta tocar el ejemplo animado ni la guía: son del juego, no del nivel. Juega 1.000 rondas de cada nivel y mide cada uno en el navegador. Si algo falla, el mensaje dice el juego, la
 modalidad, el nivel y el motivo:
 
 - `se pasa N px de alto`: hay demasiadas piezas para la pantalla.
@@ -115,4 +117,9 @@ modalidad, el nivel y el motivo:
 ## Un juego nuevo
 
 Eso sí es código y necesita plan: una carpeta en `src/juegos/` con `motor.ts`, `contenido.ts`, su vista e
-`index.ts` (CON-01), sus reglas en `docs/spec/juegos/` y su jugador en `pruebas/jugadores.ts`.
+`index.ts` (CON-01), sus reglas en `docs/spec/juegos/` y su jugador en `pruebas/jugadores.ts`. En `index.ts` van
+también:
+
+- `dibujo`: el objeto del catálogo que lo representa en las listas.
+- `ejemplo`: una ronda chica escrita a mano y los toques que la resuelven, con `ejemploDeRonda` (SES-07).
+- `guia`: qué `data-opcion` conviene tocar en cada momento, o `null` si ya se puede confirmar (SES-08).

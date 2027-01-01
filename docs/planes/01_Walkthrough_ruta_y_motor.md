@@ -4,9 +4,11 @@
 
 ### Resultado
 
-Tres juegos de armado, con 15 niveles: Motor en corte, Distribución y Embrague y puesta a punto. Con ellos son 11 juegos.
-Tienen dibujos propios, grabaciones reales, ejemplo animado y voz. El estilo Ruta en el resto del sitio llega en el PR
-siguiente.
+**PR 1.** Tres juegos de armado, con 15 niveles: Motor en corte, Distribución y Embrague y puesta a punto. Con ellos son
+11 juegos. Tienen dibujos propios, grabaciones reales, ejemplo animado y voz.
+
+**PR 2.** Todo el sitio en estilo Ruta: paisaje con camión, carteles viales y objetos a color. Un solo botón para empezar,
+ejemplo animado en los 11 juegos, primera vez guiada y ayuda que se ofrece cuando algo no sale.
 
 ### Interfaz
 
@@ -14,7 +16,10 @@ siguiente.
 |---|---|
 | Juegos de armado | `/jugar/corte/clasico`, `/jugar/distribucion/clasico`, `/jugar/embrague/clasico` |
 
-Las demás rutas no cambian. Los tres aparecen en Elegir ejercicios y en Entrenar hoy.
+Las demás rutas no cambian. Los tres aparecen en Elegir un juego y en Entrenar hoy.
+
+La portada abre con «Jugar», que va directo al próximo juego del día. La pantalla de explicación escrita ya no existe: la
+reemplaza el ejemplo animado.
 
 ### Datos
 
@@ -25,12 +30,13 @@ ejemplo de cada juego. El sonido viene prendido sólo para quien no tenía datos
 
 | Qué | Resultado |
 |---|---|
-| Trazabilidad (`check-spec`) | 67 reglas, 0 errores |
+| Trazabilidad (`check-spec`) | 70 reglas, 0 errores |
 | Motores, datos y contenido (Vitest) | 964 de 964 |
 | `verificar:contenido` | 65 niveles; 1.000 rondas por nivel, y 1.000 armados con errores en cada uno de los 15 nuevos |
-| Navegador, en Chrome | 287 bien; 119 no aplican en escritorio |
+| Navegador, en Chrome | 337 bien; 119 no aplican en escritorio |
 | Niveles de armado jugados en 360×560 | 15 por arrastre, 15 por toque y 15 por teclado |
-| Tamaño | 97 kB de código comprimido; 621 kB para todo el uso sin conexión, 208 de sonidos |
+| Primera vez, tocando sólo lo marcado | Los 11 juegos |
+| Tamaño | 97 kB de código comprimido; 574 KiB para todo el uso sin conexión, 208 kB de sonidos |
 
 ### Camino por fase
 
@@ -41,6 +47,11 @@ ejemplo de cada juego. El sonido viene prendido sólo para quien no tenía datos
   llegar a 7:1, y probar con piezas todavía en la bandeja no cuenta como error.
 - **F3 · Publicación.** La configuración de Cloudflare Workers quedó en `wrangler.jsonc`, comprobada con
   `wrangler deploy --dry-run`.
+- **F4 · Base.** 41 objetos redibujados a color, sin Game Icons ni Inter. Una sola letra, Overpass.
+- **F5 · Los 8 juegos.** La barra, la consigna y el pie son los mismos que en los de armado. El tablero de Control de
+  calidad perdió 42 px de alto y sus casilleros se recalcularon; ninguno baja de 44 px.
+- **F6 · Guía y cierre.** La guía marca un elemento por vez en la pantalla, sin que cada tablero sepa de ella. Lo hecho con
+  ayuda se guarda como tal y no sube de nivel.
 
 ### Estado de cierre
 
@@ -51,19 +62,25 @@ Falta lo que depende de la persona: P01 y P04 a P07 en [pendientes](00_pendiente
 **Preparación:** `npm ci`, `npm run build` y `npm run preview`, o la vista previa del PR. En el teléfono, seguir
 [prueba-android.md](../prueba-android.md).
 
-1. En Elegir ejercicios, abrir Motor en corte y tocar Jugar. Una mano muestra cómo se hace.
-2. Tocar Empezar y arrastrar el pistón al lugar del cigüeñal. Tocar Encender. No arranca y explica un solo problema.
-3. Tocar Arreglarlo. El pistón vuelve a la bandeja.
-4. Poner las tres piezas y tocar Encender. Arranca, se mueve, suena y festeja.
-5. Jugar Distribución en el nivel 5. Poner la correa lisa: explica que no va en la distribución.
-6. Jugar Embrague. Después de Montar, girar el volante hasta juntar las marcas y encender.
-7. Apagar el sonido con la nota musical. Sigue apagado en los demás juegos y en Ajustes.
-8. Marcar No mostrar más hoy. El ejemplo de ese juego no vuelve hasta mañana; Ayuda lo abre igual.
+1. En la portada, tocar Jugar. Una mano muestra cómo se hace. Tocar Empezar.
+2. Jugar la práctica tocando lo marcado con borde amarillo. No lleva puntaje ni se guarda.
+3. Jugar las tres rondas. El camión avanza en cada una y al final hay festejo y «Siguiente juego».
+4. Responder mal dos rondas seguidas. Muestra cómo era y ofrece «Sí, mostrame dónde tocar».
+5. Tocar Volver en medio de una ronda. Pregunta antes de salir y permite seguir, empezar otra ronda o bajar de nivel.
+6. En Elegir un juego, abrir Motor en corte y tocar Jugar.
+7. Tocar Empezar y arrastrar el pistón al lugar del cigüeñal. Tocar Encender. No arranca y explica un solo problema.
+8. Tocar Arreglarlo. El pistón vuelve a la bandeja.
+9. Poner las tres piezas y tocar Encender. Arranca, se mueve, suena y festeja.
+10. Jugar Distribución en el nivel 5. Poner la correa lisa: explica que no va en la distribución.
+11. Jugar Embrague. Después de Montar, girar el volante hasta juntar las marcas y encender.
+12. Apagar el sonido con la nota musical. Sigue apagado en los demás juegos y en Ajustes.
+13. Marcar No mostrar más hoy. El ejemplo de ese juego no vuelve hasta mañana; Ayuda lo abre igual.
 
 **Invariantes**
 
 - Lo que está bien puesto no vuelve a la bandeja.
 - Se explica un solo problema por vez, y se puede probar siempre.
+- La ayuda se ofrece; nunca se da sola ni baja el nivel.
 - El sonido nunca es la única señal y se corta al salir o bloquear el teléfono.
 - El progreso y las copias de la versión anterior siguen valiendo.
 - Nada sale del dispositivo y el sitio sigue sin indexar.

@@ -5,23 +5,27 @@ no da lo esperado, anotar el número de paso, el juego y el nivel.
 
 ## Empezar
 
-1. Abrir la dirección. **Esperado:** Inicio con cuatro cosas a la vista: Entrenar hoy, Elegir ejercicios, Historial y
-   los enlaces de abajo.
-2. Tocar **Entrenar hoy** y **Empezar**. **Esperado:** explicación y una ronda de práctica que dice "sin puntaje".
-3. Terminar las tres rondas. **Esperado:** un resumen y el botón "Volver a Entrenar hoy", con el juego en "✓ Hecho".
+1. Abrir la dirección. **Esperado:** un paisaje con un camión, el botón grande **Jugar** y debajo **Elegir un juego**.
+2. Tocar **Jugar**. **Esperado:** se abre un juego y una mano muestra cómo se hace. Tocar **Empezar**.
+3. Jugar la práctica tocando sólo lo que tiene el borde amarillo. **Esperado:** dice "sin puntaje" y termina en "¡Bien
+   hecho!".
+4. Terminar las tres rondas. **Esperado:** el camión de arriba avanza en cada una; al final, "¡Terminaste las 3 rondas!" y
+   el botón **Siguiente juego**. Con los tres juegos del día hechos dice **Terminar por hoy**.
 
 ## Botón Atrás y pausa
 
-4. Empezar una ronda y tocar **Atrás**. **Esperado:** pregunta "¿Salir del ejercicio?" y el juego queda oculto.
-5. Tocar **Cancelar**. **Esperado:** la ronda sigue igual que antes.
-6. Repetir con el gesto de deslizar desde el borde, si el teléfono lo usa. **Esperado:** lo mismo.
-7. Con una ronda abierta, bloquear el teléfono y desbloquearlo. **Esperado:** "En pausa".
-8. Lo mismo cambiando a otra aplicación y volviendo.
+5. Empezar una ronda y tocar **Atrás**. **Esperado:** pregunta "¿Salir del juego?" y el juego queda oculto.
+6. Tocar **Seguir jugando**. **Esperado:** la ronda sigue igual que antes. Repetir con **Volver** y, si el teléfono lo
+   usa, con el gesto de deslizar desde el borde.
+7. Con una ronda abierta, bloquear el teléfono y desbloquearlo. **Esperado:** "En pausa". Lo mismo cambiando a otra
+   aplicación y volviendo.
 
 ## Los juegos
 
-9. En **Elegir ejercicios**, abrir cada juego, poner el nivel más alto y jugar una ronda. **Esperado:** al observar se
-   ve todo sin desplazar, los nombres se leen y los botones se tocan sin errarle.
+8. En **Elegir un juego**, abrir cada uno, poner el nivel más alto y jugar una ronda. **Esperado:** al observar se
+   ve todo sin desplazar, los dibujos se reconocen, los nombres se leen y los botones se tocan sin errarle.
+9. Responder mal a propósito. **Esperado:** "Casi. Mirá cómo era.". A la segunda ronda seguida con errores ofrece
+   **Sí, mostrame dónde tocar**.
 10. En **Control de calidad**, elegir la modalidad Ojo fino.
 11. Jugar a **Pedido de repuestos** y después a otro juego. **Esperado:** aparece "¿Te acordás del pedido?".
 
@@ -30,7 +34,7 @@ no da lo esperado, anotar el número de paso, el juego y el nivel.
 12. Abrir **Motor en corte** y tocar **Jugar**. **Esperado:** una mano muestra cómo se hace. Marcar **No mostrar más hoy** y
     tocar **Empezar**.
 13. Arrastrar una pieza a un lugar equivocado y tocar **Encender**. **Esperado:** suena el burro, no arranca, dice qué pasa y
-    dónde va; la pieza vuelve y las que estaban bien quedan.
+    dónde va; la pieza vuelve y las que estaban bien quedan. Repetir el mismo error: ofrece **Mostrame dónde va**.
 14. Poner las demás tocando la pieza y después su lugar, y tocar **Encender**. **Esperado:** arranca, se mueve y festeja, con
     motor, aplausos y bocina. Escuchar si el volumen es cómodo y si suena a motor.
 15. Mientras suena, bloquear el teléfono. **Esperado:** se corta.

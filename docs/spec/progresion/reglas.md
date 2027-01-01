@@ -11,7 +11,7 @@ Con dos rondas seguidas de 0,8 o más sin ayudas se pasa al nivel siguiente y la
 - Pruebas: src/progresion/niveles.test.ts, pruebas/recorrido.spec.ts
 
 ### PRO-02 · Bajar se ofrece, nunca es automático
-Con dos rondas seguidas bajo 0,5 se ofrece bajar. Si la persona no quiere, la cuenta vuelve a cero. En pausa siempre se puede bajar. En el primer nivel no se ofrece.
+Con dos rondas seguidas bajo 0,5 se ofrece bajar. Si la persona no quiere, la cuenta vuelve a cero. Al tocar Volver con una ronda en curso siempre se puede bajar. En el primer nivel no se ofrece.
 - Código: src/progresion/niveles.ts, src/progresion/usePartida.ts
 - Pruebas: src/progresion/niveles.test.ts, pruebas/recorrido.spec.ts
 
