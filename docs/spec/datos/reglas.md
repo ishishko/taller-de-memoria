@@ -24,3 +24,8 @@ Si lo guardado está dañado, antes de empezar de nuevo queda una copia aparte. 
 Una copia se valida completa antes de reemplazar los datos: estructura, tipos, números finitos y precisión entre 0 y 1. Si algo falla, se rechaza y los datos actuales no cambian. Una copia de una versión más nueva se rechaza con su motivo.
 - Código: src/datos/copia.ts
 - Pruebas: src/datos/copia.test.ts
+
+### DAT-05 · Conservar los datos
+Al guardar la primera ronda se pide almacenamiento persistente. Ajustes permite descargar una copia, restaurarla y borrar todo, siempre con confirmación antes de reemplazar o borrar.
+- Código: src/datos/useDatos.ts, src/pantallas/PantallaAjustes.vue
+- Pruebas: pruebas/ajustes.spec.ts

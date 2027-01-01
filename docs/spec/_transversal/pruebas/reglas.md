@@ -13,4 +13,9 @@ Las pruebas corren en Chrome con 360×560 y con 1280×800. En GitHub Actions se 
 ### PRU-02 · Accesibilidad automática
 Cada pantalla pasa axe sin errores y su texto base mide 20 px.
 - Código: src/estilos/base.css
-- Pruebas: pruebas/inicio.spec.ts
+- Pruebas: pruebas/inicio.spec.ts, pruebas/accesibilidad.spec.ts
+
+### PRU-03 · Texto agrandado
+Con el tamaño de letra al doble se puede desplazar, pero ningún texto se corta ni aparece desplazamiento de costado.
+- Código: src/estilos/base.css, src/estilos/tablero.css
+- Pruebas: pruebas/accesibilidad.spec.ts

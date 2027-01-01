@@ -65,6 +65,7 @@ const nivelActual = () => modalidad.value?.niveles[posicion.value]?.id ?? ''
 .opciones-lista,
 .nivel {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.5rem;
 }
 

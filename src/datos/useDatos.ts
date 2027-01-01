@@ -46,7 +46,11 @@ export const useDatos = defineStore('datos', () => {
     aviso,
     reemplazar,
     borrarTodo,
-    registrar: (ronda: RegistroRonda) => cambiar((d) => d.rondas.push(ronda)),
+    registrar: (ronda: RegistroRonda) => {
+      cambiar((d) => d.rondas.push(ronda))
+      // DAT-05: pide que el navegador no borre los datos por falta de espacio. Si dice que no, se sigue igual.
+      if (datos.value.rondas.length === 1) void navigator.storage?.persist?.().catch(() => false)
+    },
     practicado: (juego: string) =>
       cambiar((d) => {
         if (!d.practicados.includes(juego)) d.practicados.push(juego)

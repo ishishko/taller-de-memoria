@@ -11,7 +11,7 @@ const visibles = ref(POR_TANDA)
 const recientes = computed(() => [...store.datos.rondas].reverse())
 
 const formatoDia = new Intl.DateTimeFormat('es-AR', { weekday: 'long', day: 'numeric', month: 'long' })
-const formatoHora = new Intl.DateTimeFormat('es-AR', { hour: '2-digit', minute: '2-digit' })
+const formatoHora = new Intl.DateTimeFormat('es-AR', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
 
 const dias = computed(() => {
   const grupos: { dia: string; rondas: RegistroRonda[] }[] = []
@@ -29,8 +29,8 @@ function detalle(ronda: RegistroRonda): string {
   if (ronda.diferido) return 'Recuerdo del pedido'
   if (!juego) return 'Ejercicio retirado'
   const modalidad = buscarModalidad(juego, ronda.modalidad)
-  const nivel = `nivel ${posicionNivel(modalidad, ronda.nivel) + 1}`
-  return juego.modalidades.length > 1 ? `${modalidad.nombre}, ${nivel}` : nivel
+  const numero = `nivel ${posicionNivel(modalidad, ronda.nivel) + 1}`
+  return juego.modalidades.length > 1 ? `${modalidad.nombre}, ${numero}` : numero.replace('n', 'N')
 }
 </script>
 

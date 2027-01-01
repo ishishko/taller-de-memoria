@@ -25,3 +25,13 @@ Node está fijado en `.node-version` y las dependencias, en versiones exactas.
 Una dirección que no existe lleva a Inicio.
 - Código: src/rutas.ts
 - Pruebas: pruebas/inicio.spec.ts
+
+### INF-05 · Funciona sin conexión
+Después de la primera visita, todas las pantallas y los juegos abren sin conexión. Se puede instalar desde Ajustes.
+- Código: vite.config.ts, src/instalacion.ts
+- Pruebas: pruebas/instalable.spec.ts
+
+### INF-06 · Actualizar sin cortar
+Una versión nueva se ofrece fuera de las partidas y se aplica sólo cuando la persona la acepta.
+- Código: src/App.vue, vite.config.ts
+- Pruebas: pruebas/instalable.spec.ts

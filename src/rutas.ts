@@ -13,7 +13,8 @@ import PantallaRecuerdo from './pantallas/PantallaRecuerdo.vue'
 declare module 'vue-router' {
   interface RouteMeta {
     titulo?: string
-    conInicioDetras?: boolean
+    /** Pantalla de juego: cuida la partida en curso. */
+    partida?: boolean
   }
 }
 
@@ -30,7 +31,7 @@ export const rutas = createRouter({
       path: '/jugar/:juego/:modalidad',
       component: PantallaJuego,
       props: true,
-      meta: { titulo: 'Juego', conInicioDetras: true },
+      meta: { titulo: 'Juego', partida: true },
     },
     { path: '/historial', component: PantallaHistorial, meta: { titulo: 'Historial' } },
     { path: '/ajustes', component: PantallaAjustes, meta: { titulo: 'Ajustes' } },

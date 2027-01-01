@@ -87,6 +87,7 @@ const elegir = (anden: number) =>
 
 .anden strong {
   margin: auto 0;
+  font-size: min(1rem, 26cqi);
 }
 
 .anden__numero {

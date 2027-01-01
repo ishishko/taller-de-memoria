@@ -43,7 +43,9 @@ Antes de modificar una ruta, leer sus reglas. En la tabla por ruta se lee la fil
 | src/estilos/** | contenido/reglas.md |
 | src/progresion/** | progresion/reglas.md |
 | src/datos/** | datos/reglas.md |
-| src/pantallas/PantallaJuego.vue | sesion/reglas.md |
+| src/pantallas/PantallaJuego.vue | sesion/reglas.md, progresion/reglas.md |
+| src/pantallas/PantallaAjustes.vue | datos/reglas.md |
+| src/App.vue | _transversal/infraestructura/reglas.md |
 | src/** | _transversal/infraestructura/reglas.md |
 | public/** | _transversal/infraestructura/reglas.md |
 | pruebas/** | _transversal/pruebas/reglas.md |

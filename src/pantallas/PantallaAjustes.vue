@@ -5,6 +5,7 @@ import Pagina from '../componentes/Pagina.vue'
 import { exportar, importar } from '../datos/copia'
 import type { Datos } from '../datos/modelo'
 import { useDatos } from '../datos/useDatos'
+import { esIphone, instalada, instalar, puedeInstalar } from '../instalacion'
 
 const store = useDatos()
 const mensaje = ref('')
@@ -80,6 +81,17 @@ function borrar() {
 
     <p class="mensaje" role="status">{{ mensaje }}</p>
 
+    <section v-if="!instalada" class="tarjeta bloque">
+      <h2>Tenerlo en la pantalla de inicio</h2>
+      <p>Se abre como una aplicación y funciona sin conexión.</p>
+      <button v-if="puedeInstalar" class="boton" type="button" @click="instalar">Instalar</button>
+      <p v-else-if="esIphone">
+        En Safari, tocá Compartir y después "Agregar a inicio". Además evita que el iPhone borre tus datos si pasás
+        una semana sin entrar.
+      </p>
+      <p v-else>En el menú del navegador, elegí "Instalar" o "Agregar a la pantalla principal".</p>
+    </section>
+
     <section class="tarjeta bloque">
       <h2>Copia de seguridad</h2>
       <p>Guarda tu historial y tus niveles en un archivo, para restaurarlos acá o en otro dispositivo.</p>
@@ -108,6 +120,7 @@ function borrar() {
 <style scoped>
 .bloque {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.6rem;
 }
 

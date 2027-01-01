@@ -342,6 +342,7 @@ const total = computed(() => ({
 
 .juego__cabecera {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
   min-height: 48px;
@@ -349,7 +350,7 @@ const total = computed(() => ({
 }
 
 .juego__cabecera h1 {
-  flex: 1;
+  flex: 1 1 8rem;
   min-width: 0;
   font-size: 0.9rem;
 }
@@ -398,6 +399,7 @@ const total = computed(() => ({
 .bloque,
 .juego__resumen {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.6rem;
 }
 
@@ -406,15 +408,20 @@ ol,
   padding-left: 1.2rem;
 }
 
-/* El pie acompaña al desplazarse, así el botón principal siempre está a mano. */
 .juego__pie {
-  position: sticky;
-  bottom: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   padding: 8px 16px;
   background: var(--color-fondo);
+}
+
+/* El pie queda a mano al desplazarse, salvo con letra muy grande: ahí taparía el juego (PRU-03). */
+@media (min-height: 24em) {
+  .juego__pie {
+    position: sticky;
+    bottom: 0;
+  }
 }
 
 .juego__pie .boton {
