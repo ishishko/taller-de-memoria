@@ -13,7 +13,7 @@
     "preview": "vite preview",
     "prueba:web": "playwright test",
     "prueba": "vitest run",
-    "verificar:contenido": "vitest run --project contenido && playwright test pruebas/contenido.spec.ts"
+    "verificar:contenido": "vitest run --project contenido && playwright test pruebas/contenido.spec.ts --project=chrome-celular"
   },
   "dependencies": {
     "pinia": "4.1.1",

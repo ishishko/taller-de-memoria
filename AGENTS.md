@@ -54,8 +54,8 @@ El detalle está en [docs/README.md](docs/README.md). Una tarea nueva no empieza
 6. **Revisión:** la persona prueba y manda devoluciones de a una. Se registran en el plan y se verifican con
    el nivel 1. La verificación completa se repite una sola vez, cuando la persona cierra la revisión.
 
-**Contenido diario:** sumar niveles, modalidades u objetos sin cambiar reglas no necesita plan. Ver la
-sección 2 del plan vigente.
+**Contenido diario:** sumar niveles, modalidades u objetos sin cambiar reglas no necesita plan. Ver
+[docs/contenido.md](docs/contenido.md).
 
 ### Implementaciones grandes: subagentes y TDD
 

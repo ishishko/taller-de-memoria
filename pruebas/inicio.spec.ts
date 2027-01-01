@@ -1,5 +1,7 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
+import { conDatos, juegos } from './apoyo'
+import { jugarRonda } from './jugadores'
 
 test('INF-01, INF-02: Inicio carga con la CSP, sin errores ni pedidos a otros dominios', async ({ page, baseURL }) => {
   const errores: string[] = []
@@ -42,4 +44,32 @@ test('INF-04: una dirección desconocida lleva a Inicio', async ({ page }) => {
   await page.goto('/no-existe')
   await expect(page).toHaveURL('/')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+})
+
+test('INF-04: un juego desconocido lleva a la lista de ejercicios', async ({ page }) => {
+  await page.goto('/jugar/no-existe/clasico')
+  await expect(page.getByRole('heading', { name: 'Elegir ejercicios' })).toBeVisible()
+})
+
+test('INF-01, INF-02: todo el recorrido, sin errores, pedidos a otros dominios ni cookies', async ({ page, baseURL }) => {
+  test.slow()
+  const problemas: string[] = []
+  page.on('console', (mensaje) => mensaje.type() === 'error' && problemas.push(mensaje.text()))
+  page.on('pageerror', (error) => problemas.push(error.message))
+  page.on('request', (pedido) => {
+    if (new URL(pedido.url()).origin !== baseURL) problemas.push(pedido.url())
+  })
+  await conDatos(page, {})
+  for (const ruta of ['/', '/hoy', '/recuerdo', '/ejercicios', '/historial', '/ajustes', '/acerca', '/privacidad']) {
+    const respuesta = await page.goto(ruta)
+    expect(respuesta?.headers()['x-robots-tag'] ).toContain('noindex')
+    await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/)
+  }
+  for (const juego of juegos) {
+    await page.goto(`/jugar/${juego}/clasico`)
+    await page.locator('[data-principal]').click()
+    await jugarRonda(page, juego, (s) => page.locator(s).click())
+  }
+  expect(problemas).toEqual([])
+  expect(await page.context().cookies()).toEqual([])
 })

@@ -111,3 +111,17 @@ test('PRO-05: el recuerdo aparece después de Pedido y otro juego, y no mueve el
   await page.goto('/historial')
   await expect(page.getByText('Recuerdo del pedido')).toBeVisible()
 })
+
+test('CON-01: una modalidad nueva se elige, se juega y tiene progreso e historial propios', async ({ page }) => {
+  await conDatos(page, {})
+  await page.goto('/ejercicios/control')
+  await page.getByRole('radio', { name: /Ojo fino/ }).check()
+  await page.getByRole('link', { name: 'Jugar' }).click()
+  await clic(page)(principal)
+  await jugarRonda(page, 'control', clic(page))
+  await expect(page.getByRole('heading', { name: 'Bien hecho' })).toBeVisible()
+  const { progreso: guardado } = await leerDatos(page)
+  expect(Object.keys(guardado)).toEqual(['control/ojo-fino'])
+  await page.goto('/historial')
+  await expect(page.getByText('Ojo fino, nivel 1')).toBeVisible()
+})

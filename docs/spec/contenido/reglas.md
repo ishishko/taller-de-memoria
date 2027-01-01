@@ -8,7 +8,7 @@ prefijo: CON
 ### CON-01 · Un juego es una carpeta
 Cada carpeta de `src/juegos` con un `index.ts` es un juego completo: motor, contenido y vista. Se registra sola; sumar un juego no toca la sesión, el registro ni los otros juegos.
 - Código: src/juegos/registro.ts, src/juegos/contratos.ts
-- Pruebas: pruebas/contenido/contenido.test.ts
+- Pruebas: pruebas/contenido/contenido.test.ts, pruebas/recorrido.spec.ts
 
 ### CON-02 · Motor puro con azar por parámetro
 El motor no usa Vue, DOM, fecha ni `Math.random`. Con la misma semilla genera la misma ronda.

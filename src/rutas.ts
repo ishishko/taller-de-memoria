@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { buscarJuego } from './juegos/registro'
 import PantallaAcerca from './pantallas/PantallaAcerca.vue'
 import PantallaAjustes from './pantallas/PantallaAjustes.vue'
 import PantallaEjercicio from './pantallas/PantallaEjercicio.vue'
@@ -31,6 +32,8 @@ export const rutas = createRouter({
       path: '/jugar/:juego/:modalidad',
       component: PantallaJuego,
       props: true,
+      // INF-04: un juego que no existe lleva a la lista.
+      beforeEnter: (a) => (buscarJuego(String(a.params.juego)) ? true : '/ejercicios'),
       meta: { titulo: 'Juego', partida: true },
     },
     { path: '/historial', component: PantallaHistorial, meta: { titulo: 'Historial' } },
