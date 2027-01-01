@@ -68,7 +68,7 @@ Juega 1.000 rondas de cada nivel y mide cada uno en el navegador. Si algo falla,
 modalidad, el nivel y el motivo:
 
 - `se pasa N px de alto`: hay demasiadas piezas para la pantalla.
-- `hay que agregarlo`: falta en `publicado.json`.
+- `Hay que agregarlos`: falta en `publicado.json`.
 - `sigue existiendo`: se borró o renombró un `id` publicado.
 
 ## Un juego nuevo
