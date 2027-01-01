@@ -130,21 +130,24 @@ no aparece. Nunca habla solo.
 
 ## 4. Sonido
 
-Todos se generan por código en el momento: no hay archivos, ni licencias de terceros, ni pedidos a otros sitios. Usan
-síntesis FM, la técnica del chip de sonido del Sega, en estéreo y con algo de ambiente.
+Son grabaciones reales, mezcladas y servidas desde el sitio: 8 archivos MP3, unos 210 KB en total. Todas tienen licencia
+CC0, que permite usarlas y modificarlas sin pedir permiso ni nombrar al autor; igual se nombran en Acerca de.
 
-| Sonido | Cuándo |
-|---|---|
-| Golpe corto de metal | Al tomar una pieza o elegir una opción |
-| Encastre de dos golpes | Al colocar una pieza |
-| Trinquete | Al girar el volante en la puesta a punto |
-| Burro de arranque | Al tocar Encender |
-| Motor de cuatro cilindros | Cuando arranca: acelera y queda regulando, unos 6 segundos |
-| Dos notas suaves | «Casi, probá de nuevo» |
-| Festejo con bronces, bajo y batería, y bocina de camión | Al terminar bien |
+| Sonido | Cuándo | Origen |
+|---|---|---|
+| Golpe corto de metal | Al tomar una pieza o elegir una opción | Kenney, RPG Audio |
+| Encastre de dos golpes | Al colocar una pieza | Kenney, Impact Sounds y RPG Audio |
+| Llave de trinquete | Al girar el volante en la puesta a punto | OpenGameArt, «68 workshop sounds» |
+| Burro de arranque | Al tocar Encender | El mismo motor diésel, girado despacio, con un zumbido generado |
+| Motor diésel | Cuando arranca: acelera y queda regulando | Freesound 243783, fastson |
+| Golpe y dos notas de marimba | «Casi, probá de nuevo» | VSCO 2 Community Edition y Kenney |
+| Fanfarria con trompetas, trombones, timbales, redoblante y platillo | Al terminar bien | VSCO 2 Community Edition |
+| Aplausos y gritos de festejo | Con el final de la fanfarria | Freesound 221567, AlaskaRobotics |
+| Bocina de aire | Al final del festejo | Freesound 278176, kangaroovindaloo (es de una locomotora) |
 
-- Si no alcanza para lo que se busca, el paso siguiente son grabaciones de uso libre, servidas desde el sitio y con su
-  licencia en Acerca de.
+- Los sonidos entran en la copia para usar sin conexión.
+- El guion que arma la mezcla se guarda en `scripts/`, para cambiar un sonido sin rehacer todo.
+- Antes de sumarlos se vuelve a comprobar la licencia en la página de origen de cada uno.
 - Nunca es la única señal: todo se ve y se lee también.
 - Se apaga con un toque desde cualquier juego y desde Ajustes; queda recordado.
 - Se corta al salir, al bloquear el teléfono o al cambiar de aplicación.
